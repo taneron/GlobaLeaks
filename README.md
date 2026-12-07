@@ -9,50 +9,44 @@ This repository contains a customized version of GlobaLeaks with visual/UI modif
 - [GlobaLeaks Official Documentation](https://docs.globaleaks.org/)
 
 ## Quick Start: UI Update Flow
- 
-### On Build Server
- 
+
+The custom client must be built from the same GlobaLeaks version that runs on
+the server (`dpkg -l globaleaks`). This branch is based on **v5.0.101**.
+
+### Build
+
 ```bash
 cd client
-npm install          # First time only
-grunt build
-zip -r js.zip build/js/*
+CYPRESS_INSTALL_BINARY=0 npm ci
+npx grunt build
+tar -C build -czf ../globaleaks-client-pilger.tar.gz .
 ```
- 
-### Transfer to Local Machine
- 
+
+### Deploy on the production server
+
+Deploy the whole client folder, not only `js/`: the custom stylesheet is
+compiled into `css/styles.css` and `index.html` carries the noindex tag.
+
 ```bash
-# Download js.zip from build server
-scp -i ~/.ssh/your_key user@build-server:~/GlobaLeaks/client/js.zip ~/Downloads/
+scp globaleaks-client-pilger.tar.gz admin@production-server:~/
+ssh admin@production-server
+sudo mv /usr/share/globaleaks/client /usr/share/globaleaks/client-stock-$(date +%Y%m%d)
+sudo mkdir /usr/share/globaleaks/client
+sudo tar -C /usr/share/globaleaks/client -xzf ~/globaleaks-client-pilger.tar.gz
+sudo chown -R root:root /usr/share/globaleaks/client
+sudo chmod -R u=rwX,go=rX /usr/share/globaleaks/client
 ```
- 
-### Upload to Production Server
- 
-```bash
-scp -i ~/.ssh/your_key ~/Downloads/js.zip admin@production-server:~/js.zip
-```
- 
-### Deploy on Production Server
- 
-```bash
-# Backup current files
-sudo cp -r /usr/share/globaleaks/client/js /usr/share/globaleaks/client/js-old
- 
-# Remove old files
-sudo rm /usr/share/globaleaks/client/js/*
- 
-# Extract new files
-unzip ~/js.zip -d /usr/share/globaleaks/client/js
- 
-# Move to correct location
-sudo mv /usr/share/globaleaks/client/js/build/js/* /usr/share/globaleaks/client/js/
- 
-# Clean up
-rm -rf /usr/share/globaleaks/client/js/build
-```
- 
+
+### Upgrading GlobaLeaks
+
+`apt upgrade` of the `globaleaks` package overwrites the client with the stock
+one, so the package is kept on hold (`sudo apt-mark hold globaleaks`). To
+upgrade: merge the new upstream tag into `pilger` (via PR), build, then
+`apt-mark unhold globaleaks && apt install globaleaks && apt-mark hold globaleaks`
+and deploy the new client right away.
+
 ---
- 
+
 ## Customizations in This Version
  
 ### Custom Pages Added
@@ -67,7 +61,9 @@ rm -rf /usr/share/globaleaks/client/js/build
 ### Files Modified
 - `client/app/src/app.routes.ts` - Added custom routes
 - `client/app/src/shared/partials/footer/footer.component.html` - Simplified footer
-- `client/app/additional.styles.css` - Custom CSS overrides
+- `client/app/tenant-css/` - Reference copies (2026-12-08) of the CSS uploaded per tenant in the admin UI. The live files are stored in the GlobaLeaks data directory and migrate with it; `additional.styles*.css` are older drafts of them
+- `client/app/css/hinweisgeberschutz.css` - Global CSS overrides, bundled into `styles.css` via `client/angular.json`
+- `client/app/index.html` - noindex/nofollow meta tag
 - `client/app/src/pages/pilgermair/` - Custom page components
  
 ---
