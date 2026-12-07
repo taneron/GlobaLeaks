@@ -6,13 +6,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Tibetan (http://app.transifex.com/otf/globaleaks/language/bo/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Tibetan <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/bo/>\n"
+"Language: bo\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: bo\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -37,14 +40,12 @@ msgid "Access requested"
 msgstr "ལྟ་སྤྱོད་རེ་ཞུ་ཟིན།"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོའི་ལྟ་སྤྱོད་དེ་བདག་གཉེར་བར་རེ་ཞུ་ཟིན་འདུག"
 
 msgid "Account recovery key"
 msgstr "ཐོ་ཁོངས་བསྐྱར་གསོའི་མཐེབ།"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "བྱེད་སྒོ།"
@@ -91,16 +92,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "འབྱོར་ཡུལ་ལ་སྙན་ཐོ་བསུབ་དུ་འཇུག"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "གསང་སྒྲོག་པ་ལ་སྙན་ཐོའི་སྟེང་ཟུར་སྣོན་སྣོན་དུ་འཇུག"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "གསང་སྒྲོག་པ་ལ་མཆན་འབྲི་རུ་འཇུག"
 
 msgid "Allow users to sign up"
 msgstr "སྤྱོད་པ་པོར་ཐོ་འགོད་བྱེད་དུ་འཇུག"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "གསང་སྒྲོག་པ་ལ་སོ་སོའི་འབྱོར་ཡུལ་འདེམས་སུ་འཇུག"
 
 msgid "Allowed IP addresses"
@@ -160,7 +161,7 @@ msgstr "བཀའ་འཁྲོལ།"
 msgid "Authorize"
 msgstr "བཀའ་འཁྲོལ་བྱ།"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོའི་ཆེད་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་བྱ།"
 
 msgid "Authorized"
@@ -323,7 +324,7 @@ msgstr "ཁས་ལེན་བྱས་མེད།"
 msgid "Deny"
 msgstr "ཁས་ལེན་མི་བྱ།"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོའི་ཆེད་ལྟ་སྤྱོད་ཁས་ལེན་མི་བྱ།"
 
 msgid "Description"
@@ -446,6 +447,9 @@ msgstr "ནུས་ལྡན་ཟིན།"
 msgid "Enter a name for the copy"
 msgstr "འདྲ་བཤུས་དེར་མིང་ཞིག་འཇུག"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "རིམ་པ་གཉིས་བཀའ་འཁྲོལ་གསང་རྟགས་འཇུག"
 
@@ -512,7 +516,7 @@ msgstr ""
 msgid "Footer"
 msgstr "ཞབས་མཆན།"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -567,7 +571,7 @@ msgstr ""
 msgid "Group of questions"
 msgstr "དྲི་བའི་སྡེ་ཁག"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "ཁྱེད་ཀྱིས་ཞུ་གཏུག་ཅིག་སྔ་ས་ནས་རྒྱག་ཟིན་ནམ། ཁྱེད་ཀྱི་འབྱོར་འཛིན་འཇུག"
 
 msgid "Hidden"
@@ -582,6 +586,7 @@ msgstr "མཐོ་པོ།"
 msgid "Hint"
 msgstr "བརྡ་སྟོན།"
 
+#, fuzzy
 msgid "Home"
 msgstr "མདུན་ངོས།"
 
@@ -693,6 +698,9 @@ msgstr "གླེང་སྟེགས་དེ་ Tor མེད་པའི་�
 
 msgid "License"
 msgstr "ཆོག་མཆན་ལག་ཁྱེར།"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "ནང་རོལ་སྤྱོད་པ་པོའི་ཐོ་འགོད་ལྟ་སྤྱོད།"
@@ -845,6 +853,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "འབྱོར་ཡུལ་གཅིག་གམ་མང་བ་ཡིས་ད་དུང་ཡང་ནང་འཛུལ་ཐོག་མ་དེ་ལག་བསྟར་བྱེད་མི་འདུག འདིའི་དོན་ནི། ཁོང་ཚོར་སྙན་ཞུ་མི་འབྱོར་བ་ཡིན།"
 
+msgid "Open"
+msgstr "ཁ་འབྱེད་"
+
 msgid "Opened"
 msgstr "སྒོ་ཕྱེ་ཟིན།"
 
@@ -941,7 +952,7 @@ msgstr "དྲི་བའི་སྡེ་ཚན།"
 msgid "Question templates"
 msgstr "དྲི་བའི་མ་དཔེ།"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "ཐོབ་རུང་གསང་སྒྲོག་པ་རྟོགས་ཆེད་དྲི་བ།"
 
 msgid "Questionnaire"
@@ -955,6 +966,9 @@ msgstr "དྲི་ཚན།"
 
 msgid "Questions"
 msgstr "དྲི་བ།"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -992,7 +1006,7 @@ msgstr "རྒྱུན་གཏན་བརྗོད་ཚུལ།"
 msgid "Regular expression validator"
 msgstr "རྒྱུན་གཏན་བརྗོད་ཚུལ་འཐད་ལྡན་ཡོ་ཆས།"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "སྙན་ཐོ་འདིའི་ཆེད་ཁྱེད་ཀྱི་འབྱོར་འཛིན་དྲན་པར་བྱ།"
 
 msgid "Reminder date"
@@ -1022,7 +1036,7 @@ msgstr "སྙན་ཐོའི་གནས་བབ།"
 msgid "Reports"
 msgstr "སྙན་ཐོ།"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོའི་ཆེད་ལྟ་སྤྱོད་རེ་ཞུ་བྱ།"
 
 msgid "Request date"
@@ -1067,7 +1081,7 @@ msgstr "རྒྱུ་ཆ་རྙེད་མི་འདུག"
 msgid "Restrict access to specific IP addresses"
 msgstr "དམིགས་བཀར་ IP ཁ་བྱང་དག་ལ་ལྟ་སྤྱོད་དམ་བསྒྲགས་བྱ།"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1241,7 +1255,13 @@ msgstr "ཞུ་འབུལ་ནུས་འཇོམས་ཟིན།"
 msgid "Submit"
 msgstr "ཞུ་འབུལ།"
 
+msgid "Submit a report"
+msgstr "སྙན་ཞུ་ཞིག་ཞུ་གཏུག་བྱ།"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1315,10 +1335,12 @@ msgid ""
 "deselected:"
 msgstr "གཤམ་འཁོད་འབྱོར་ཡུལ་རྣམས་ལ་ཁྱེད་ཀྱི་སྙན་ཐོ་འབྱོར་བ་དང་། མི་འདེམས་པ་བྱེད་མི་ཐུབ་པ་ཡིན།:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "ཁྱེད་ཀྱི་གསང་སྒྲོག་སྟེགས་བུ་བསྐྲུན་པར་གཤམ་འཁོད་རིམ་པ་ཅན་གྱི་རྒྱུད་རིམ་གྱིས་ལམ་སྟོན་བྱེད་ཀྱི་རེད། "
+msgstr ""
+"ཁྱེད་ཀྱི་གསང་སྒྲོག་སྟེགས་བུ་བསྐྲུན་པར་གཤམ་འཁོད་རིམ་པ་ཅན་གྱི་རྒྱུད་རིམ་གྱིས་ལམ་སྟོན་བྱེད་ཀྱི་རེད། "
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1351,7 +1373,7 @@ msgstr "མཁོ་སྤྲོད་བྱས་པའི་བསྐྱར་
 msgid "The provided reset token is invalid or expired."
 msgstr "མཁོ་སྤྲོད་བྱས་པའི་བསྐྱར་སྒྲིག་ཊོ་ཀེན་དེ་མི་འཐད་པའམ་དུས་ཡོལ་ཟིན་འདུག"
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "འབྱོར་འཛིན་དེ་འཐད་ལྡན་མིན་པའམ་ཞུ་གཏུག་དེ་དུས་ཡོལ་ཟིན་པ་གང་རུང་ཡིན་སྲིད། "
 
 msgid "The specified input is not valid."
@@ -1375,10 +1397,10 @@ msgstr "སྤྱོད་པ་པོ་ལ་ནང་འཛུལ་རྗེ
 msgid "The validation link is either incorrect or has expired."
 msgstr "འཐད་ལྡན་མཐུད་ཁ་དེ་ནོར་བའམ་དུས་ཡོལ་ཟིན་འདུག"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "གསང་སྒྲོག་པ་ཡིས་གསར་སྒྱུར་མཐའ་མ་དེ་ཀློག་ཟིན་འདུག"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "གསང་སྒྲོག་པ་ཡིས་གསར་སྒྱུར་མཐའ་མ་དེ་ད་དུང་ཀློག་མི་འདུག"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1465,8 +1487,8 @@ msgid "Use as default"
 msgstr "རང་སོར་ཡོད་པའི་ཚུལ་དུ་བེད་སྤྱོད་བྱ།"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "ནང་འཛུལ་ཆེད་གནས་ ༡༦ ཅན་གྱི་འབྱོར་འཛིན་བེད་སྤྱོད་བྱ། འདི་ཡིས་ང་ཚོས་ཁྱེད་ལ་བསྐུར་བའི་འཕྲིན་ཐུང་གང་ཡང་བལྟ་ཐུབ་པར་བྱེད་པ་དང་། ད་དུང་ཆ་འཕྲིན་འཕར་མ་ཡང་སྣོན་ཐུབ་པ་ཡིན།"
 
 msgid "Use the first site for administrative purposes only"
@@ -1517,12 +1539,17 @@ msgstr "ཡིག་ཆ་(རྣམས་) ཡར་འཇུག་ཟིན་
 msgid "Warning"
 msgstr "ཉེན་བརྡ།"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "འབྱོར་ཡུལ་རྣམས་ཀྱི་སོ་སོའི་གསང་ཡིག་བརླག་པའི་གནས་སྟངས་སུ། གཞི་གྲངས་རྣམས་བོར་བརླག་མེད་པར་སྲུང་སྐྱོབ་བྱེད་པར་འདོད་ན་གདམ་ག་འདི་འདེམས་རྒྱུར་ང་ཚོས་སློབ་སྟོན་བྱེད་ཀྱི་ཡོད། ཕྱོགས་གཞན་ཞིག་ཏུ། གལ་ཏེ་ཁྱེད་ཀྱིས་འབྱོར་ཡུལ་ཁོ་ནས་ཞུ་འབུལ་ལྟ་སྤྱོད་ཆོག་པའི་མ་ལག་ཅིག་སྒྲིག་བཀོད་བྱེད་པ་འདོད་ན། ང་ཚོད་ཁྱད་ཆོས་འདི་བེད་སྤྱོད་མི་བྱེད་པའི་སློབ་སྟོན་བྱེད་ཀྱི་ཡོད། "
+msgstr ""
+"འབྱོར་ཡུལ་རྣམས་ཀྱི་སོ་སོའི་གསང་ཡིག་བརླག་པའི་གནས་སྟངས་སུ། གཞི་གྲངས་རྣམས་བོར་བརླག་མེད་པར་སྲུང་སྐྱོབ་བྱེད་"
+"པར་འདོད་ན་གདམ་ག་འདི་འདེམས་རྒྱུར་ང་ཚོས་སློབ་སྟོན་བྱེད་ཀྱི་ཡོད། ཕྱོགས་གཞན་ཞིག་ཏུ། གལ་ཏེ་ཁྱེད་ཀྱིས་འབྱོར་ཡུལ"
+"་ཁོ་ནས་ཞུ་འབུལ་ལྟ་སྤྱོད་ཆོག་པའི་མ་ལག་ཅིག་སྒྲིག་བཀོད་བྱེད་པ་འདོད་ན། ང་ཚོད་ཁྱད་ཆོས་འདི་བེད་སྤྱོད་མི་བྱེད་པའི"
+"་སློབ་སྟོན་བྱེད་ཀྱི་ཡོད། "
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1540,10 +1567,10 @@ msgstr "ཞན་པོ།"
 msgid "Welcome!"
 msgstr "བྱོན་པ་ལེགས།"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "གསང་སྒྲོག་པ།"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "གསང་སྒྲོག་པའི་ལྟ་སྤྱོད་མཐའ་མ།"
 
 msgid "Whistleblowing Policy"
@@ -1563,7 +1590,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "ཁྱེད་ཉིད་མིང་མེད་མིན་པའི་སྒོ་ནས་ཞབས་ཞུ་ཡོ་ཆས་སྟེང་སྦྲེལ་མཐུད་བྱེད་བཞིན་པ་དང་། ཞབས་ཞུ་ཡོ་ཆས་འདི་ཡིས་མིང་མེད་ཞུ་འབུལ་ཁོ་ན་རམ་འདེགས་བྱེད་ཀྱི་ཡོད།"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1589,6 +1616,7 @@ msgstr "ཁྱེད་ཀྱི་གློག་འཕྲིན་ཁ་བྱ
 msgid "Your report was successful."
 msgstr "ཁྱེད་ཀྱི་སྙན་ཐོ་ལེགས་གྲུབ་ཟིན།"
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "ཁྱེད་ཀྱི་གསང་སྒྲོག་པའི་གླེང་སྟེགས་དེ་ཕལ་ཆེར་གྲ་སྒྲིག་རེད་འདུག"
 
@@ -1612,9 +1640,6 @@ msgstr "ཨང་གྲངས་ཁོ་ན་འཇུག་རོགས་ག
 
 msgid "seconds"
 msgstr "སྐར་ཆ།"
-
-msgid "File a report"
-msgstr "སྙན་ཞུ་ཞིག་ཞུ་གཏུག་བྱ།"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1731,8 +1756,10 @@ msgstr "འཚམས་འདྲི་བཅས།"
 msgid "Account activation"
 msgstr "ཐོ་ཁོངས་ནུས་ལྡན་བཟོ་ཚུལ།"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
-msgstr "ཁྱེད་ཀྱི་གསང་སྒྲོག་པའི་གླེང་སྟེགས་དེ་ད་ལྟ་འདིའི་སྟེང་ལྟ་སྤྱོད་ཐུབ་པ་ཡིན།:"
+msgstr ""
+"ཁྱེད་ཀྱི་གསང་སྒྲོག་པའི་གླེང་སྟེགས་དེ་ད་ལྟ་འདིའི་སྟེང་ལྟ་སྤྱོད་ཐུབ་པ་ཡིན།:"
 
 msgid "To log in, visit:"
 msgstr "ནང་འཛུལ་བྱེད་པར། འདིའི་སྟེང་བསྐྱོད།:"
@@ -1745,22 +1772,6 @@ msgstr "གླེང་སྟེགས་འདི་རང་འགུལ་ག
 
 msgid "Access instructions"
 msgstr "ལྟ་སྤྱོད་བཀོད་ཁྱབ།"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "ཉེ་ཆར་ཤེས་རྟོགས་བྱུང་བའི་བྱེད་སྒོའི་གྲངས་ཚད་དེ་རྒྱུན་གཏན་ལས་མཐོ་བ་མངོན་གྱི་འདུག"
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "འདི་ནི་འཐབ་རྒོལ་གྱི་རྟགས་ཤིག་ཡིན། (དཔེར་ན། མི་ཞིག་གིས་ཁྱེད་ཀྱི་ཞབས་ཞུའི་ཡོ་ཆས་སྟེང་འབྲེལ་མེད་ཆ་འཕྲིན་འཇུག་གི་ཡོད་པ་ལྟ་བུ།) ཡང་ན། ཁྱེད་ཀྱི་ལས་འཆར་གྱི་འཕེལ་རིམ་མངོན་གྱུར་རྐྱེན་པས་སྤྱོད་སྟངས་འཕར་ཆ་ཙམ་ཞིག་ཡིན་སྲིད་པ་རེད། "
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "དེ་ནི་ཁྲིམས་མཐུན་ཡིན་མིན་གཏན་འབེབས་བྱེད་པར་གནད་དོན་དཔྱད་ཞིབ་བྱ།"
-
-msgid "The activities with unusual stats are:"
-msgstr "རྒྱུན་གཏན་མིན་པའི་རྣམ་གྲངས་རིག་པའི་བྱེད་སྒོ་དག་ནི།:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1781,14 +1792,6 @@ msgid ""
 msgstr "GlobaLeaks འཕྲུལ་རིག་ནང་གྲུབ་ཆ་ཞིབ་བཤེར་བྱེད་པའི་ཞབས་ཞུ་ཡོ་ཆས་གནས་བབ་འཚུད་པ་ཡིན། དེ་ཡིས་གལ་ཏེ་གང་ཞིག་ལ་ཁྱེད་ཀྱི་དོ་སྣང་དགོས་སྐབས་ཉེན་བརྡ་གཏོང་བ་ཡིན། "
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "ཆ་འཕྲིན་མང་བའི་ཆེད། འཛིན་སྐྱོང་མཐུད་ཁ་སྟེང་ནང་འཛུལ་བྱེད་དེ། \"མ་ལག་རྣམ་གྲངས་རིག་པ་\" དང་ \"མིང་མེད་\" སྡེ་ཚན་སྟེང་བལྟ།"
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "{NodeName} ནང་སྤྱི་འགྲེ་མིན་པ་ཤེས་རྟོགས་ཟིན།"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "འདི་ནི་གཤམ་གྱི་སྤྱོད་པ་པོའི་ PGP མཐེབ་དེ་དུས་ཡོལ་ཟིན་རྒྱུ་ཡིན་པའམ། སྔ་ས་ནས་དུས་ཡོལ་ཟིན་པའི་གནས་ཚུལ་སྙན་སེང་ཞུས་པའི་གློག་འཕྲིན་ཞིག་ཡིན། "
@@ -1801,6 +1804,7 @@ msgstr "འཐད་ལྡན་ PGP མཐེབ་ཞིག་མེད་པ�
 msgid "PGP key expiration alert"
 msgstr "PGP མཐེབ་དུས་ཡོལ་ཉེན་བརྡ།"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "གསང་སྒྲོག་པའི་དྲ་ཚིགས་གསར་པ་ཞིག་དེབ་སྐྱེལ་བྱེད་འདུག"
 
@@ -1816,6 +1820,7 @@ msgstr "མིང་།: {Name}"
 msgid "Email: {Email}"
 msgstr "གློག་འཕྲིན།: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "གསང་སྒྲོག་པའི་དྲ་ཚིགས་གསར་པ་དེབ་སྐྱེལ་ཟིན།"
 
@@ -1853,6 +1858,7 @@ msgstr "ནས།: {Author}"
 msgid "Date: {EventTime}"
 msgstr "ཚེས་གྲངས།: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "ནས།: གསང་སྒྲོག་པ།"
 
@@ -1894,42 +1900,48 @@ msgstr "མ་ལག་གིས་མུ་མཐུད་ནས་འབད་
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS ལག་འཁྱེར་བསྐྱར་བཟོ་མི་ཐུབ།"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "བདག་གཉེར་བ་ཞིག་གིས་ཁྱེད་ལ་སྙན་ཐོའི་ {TipNum} ཆེད་གསང་སྒྲོག་ངོ་བོ་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་སྤྲད་ཡོད་པའི་གློག་འཕྲིན་བརྡ་ཐོ་ཞིག་ཡིན། "
+msgstr ""
+"བདག་གཉེར་བ་ཞིག་གིས་ཁྱེད་ལ་སྙན་ཐོའི་ {TipNum} ཆེད་གསང་སྒྲོག་ངོ་བོ་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་སྤྲད་ཡོད་པའི་གློག་"
+"འཕྲིན་བརྡ་ཐོ་ཞིག་ཡིན། "
 
 msgid "The report can be accessed at:"
 msgstr "སྙན་ཐོ་དེ་འདིའི་སྟེང་ལྟ་སྤྱོད་བྱེད་ཐུབ།:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོའི་སྟེང་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་ཟིན།"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "བདག་གཉེར་བ་ཞིག་གིས་ཁྱེད་ལ་སྙན་ཐོའི་ {TipNum} ཆེད་གསང་སྒྲོག་ངོ་བོ་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་སྤྲད་མེད་པའི་གློག་འཕྲིན་བརྡ་ཐོ་ཞིག་ཡིན། "
+msgstr ""
+"བདག་གཉེར་བ་ཞིག་གིས་ཁྱེད་ལ་སྙན་ཐོའི་ {TipNum} ཆེད་གསང་སྒྲོག་ངོ་བོ་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་སྤྲད་མེད་པའི་གློག་"
+"འཕྲིན་བརྡ་ཐོ་ཞིག་ཡིན། "
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོའི་སྟེང་ལྟ་སྤྱོད་བཀའ་འཁྲོལ་མི་འདུག"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "འབྱོར་ཡུལ་ཞིག་གིས་ཁྱེད་ལ་སྙན་ཐོའི་ {TipNum} ཆེད་གསང་སྒྲོག་པའི་ངོ་བོ་ལྟ་སྤྱོད་ཐད་རེ་ཞུ་བྱས་པའི་གློག་འཕྲིན་བརྡ་ཐོ་ཞིག་ཡིན། "
 
 msgid "The request can be accessed at:"
 msgstr "རེ་ཞུ་དེ་འདིའི་སྟེང་ལྟ་སྤྱོད་བྱེད་ཐུབ།:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "གསང་སྒྲོག་པའི་ངོ་བོ་ལ་ལྟ་སྤྱོད་ཀྱི་རེ་ཞུ་གསར་པ།"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "སྙན་ཐོ་ {TipNum} ཆེད་གསང་སྒྲོག་པ་ཡིས་སོ་སོའི་ངོ་བོ་མཁོ་སྤྲོད་བྱས་པའི་གློག་འཕྲིན་བརྡ་ཐོ་ཞིག་ཡིན།"
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "གསང་སྒྲོག་པས་སོ་སོའི་ངོ་བོ་མཁོ་སྤྲོད་བྱས་འདུག"
 
 msgid ""
@@ -2033,3 +2045,6 @@ msgstr "ལས་འགན།: {Role}"
 
 msgid "Password: {Password}"
 msgstr "གསང་ཡིག།: {Password}"
+
+msgid "Reset password"
+msgstr "གསང་ཡིག་སྒྲིག་བཀོད་བྱ།"

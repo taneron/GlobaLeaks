@@ -1,8 +1,7 @@
-import {Component, ElementRef, Input, OnInit, ViewChild, inject} from "@angular/core";
+import {Component, ElementRef, OnInit, inject, input, viewChild} from "@angular/core";
 import {NgForm} from "@angular/forms";
-import Flow from "@flowjs/flow.js";
 import type {FlowFile} from "@flowjs/flow.js";
-import {FlowDirective} from "@flowjs/ngx-flow";
+import {FlowConfig} from "@flowjs/ngx-flow";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {NodeResolver} from "@app/shared/resolvers/node.resolver";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
@@ -10,19 +9,17 @@ import {UtilsService} from "@app/shared/services/utils.service";
 import {AppConfigService} from "@app/services/root/app-config.service";
 import {preferenceResolverModel} from "@app/models/resolvers/preference-resolver-model";
 import {AdminFile} from "@app/models/component-model/admin-file";
-import {NgClass} from "@angular/common";
 import {AdminFileComponent} from "@app/shared/partials/admin-file/admin-file.component";
 import {SwitchComponent} from "@app/shared/components/switch/switch.component";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
 import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: "src-tab2",
     templateUrl: "./tab2.component.html",
     standalone: true,
-    imports: [NgbTooltipModule, NgClass, AdminFileComponent, SwitchComponent, TranslatorPipe, OrderByPipe, TranslateModule]
+    imports: [NgbTooltipModule, AdminFileComponent, SwitchComponent, OrderByPipe, TranslatePipe]
 })
 export class Tab2Component implements OnInit {
   private appConfigService = inject(AppConfigService);
@@ -31,14 +28,20 @@ export class Tab2Component implements OnInit {
   private nodeResolver = inject(NodeResolver);
   private authenticationService = inject(AuthenticationService);
 
-  @Input() contentForm: NgForm;
-  @ViewChild("flowAdvanced", {static: true}) flowAdvanced: FlowDirective;
-  @ViewChild("uploader") uploaderInput: ElementRef;
+  readonly contentForm = input<NgForm>();
+  readonly flowAdvanced = viewChild<FlowConfig>("flowAdvanced");
+  readonly uploaderInput = viewChild<ElementRef>("uploader");
 
   files: FlowFile[] = [];
   files_names: string[] = [];
   special_files_names = ['css', 'favicon', 'logo', 'script'];
-  flow: FlowDirective;
+
+  // The table lists the files uploaded beside the special ones, which have a place of their own
+  // above it: with none of them there is nothing to list, and no table either
+  get customFiles(): FlowFile[] {
+    return this.files.filter(file => this.special_files_names.indexOf(file.name) === -1);
+  }
+  flow: FlowConfig;
   preferenceData: preferenceResolverModel;
   authenticationData: AuthenticationService;
   permissionStatus = false;
@@ -80,22 +83,22 @@ export class Tab2Component implements OnInit {
   onFileSelected(files: FileList | null) {
     if (files && files.length > 0) {
       const file = files[0];
-      const flowJsInstance = this.utilsService.getFlowInstance();
+      const flowJsInstance = this.utilsService.getFlowInstance({
+        target: "api/admin/files/custom",
+        allowDuplicateUploads: true,
+        singleFile: true,
+        query: {fileSizeLimit: this.nodeResolver.dataModel.maximum_filesize * 1024 * 1024}
+      });
 
-      flowJsInstance.opts.target = "api/admin/files/custom";
-      flowJsInstance.opts.allowDuplicateUploads = true;
-      flowJsInstance.opts.singleFile = true;
-      flowJsInstance.opts.query = {fileSizeLimit: this.nodeResolver.dataModel.maximum_filesize * 1024 * 1024};
-      flowJsInstance.opts.headers = {"X-Session": this.authenticationService.session.id};
-      
-      flowJsInstance.on("fileSuccess", (_) => {
-        this.appConfigService.reinit(false);
+      flowJsInstance.on("fileSuccess", () => {
+        this.appConfigService.reinit();
         this.updateFiles();
       });
 
-      flowJsInstance.on("fileError", (_) => {
-        if (this.uploaderInput) {
-          this.uploaderInput.nativeElement.value = "";
+      flowJsInstance.on("fileError", () => {
+        const uploaderInput = this.uploaderInput();
+        if (uploaderInput) {
+          uploaderInput.nativeElement.value = "";
         }
       });
 
@@ -128,25 +131,21 @@ export class Tab2Component implements OnInit {
   }
 
   togglePermissionUploadFiles(): void {
-    if (!this.authenticationData.session.permissions.can_upload_files) {
-      this.utilsService.runAdminOperation("enable_user_permission_file_upload", {}, false).subscribe({
-        next: (_) => {
-          this.authenticationData.session.permissions.can_upload_files = true;
-          this.permissionStatus = true;
-        },
-        error: (_) => {
-          this.authenticationData.session.permissions.can_upload_files = false;
-          this.togglePermissionUploadFiles();
-          this.permissionStatus = false;
-        }
-      });
-    } else {
-      this.utilsService.runAdminOperation("disable_user_permission_file_upload", {}, false).subscribe(
-        () => {
-          this.authenticationData.session.permissions.can_upload_files = false;
-          this.permissionStatus = false;
-        }
-      );
-    }
+    // The switch shows the permission actually held by the session: the state
+    // changes only once the operation, which is authorized by the password
+    // confirmation, has succeeded. A rejected or dismissed confirmation
+    // therefore leaves the switch where it was.
+    const enable = !this.authenticationData.session.permissions.can_upload_files;
+    const operation = enable ? "enable_user_permission_file_upload" : "disable_user_permission_file_upload";
+
+    this.utilsService.runAdminOperation(operation, {}, false).subscribe({
+      next: () => {
+        this.authenticationData.session.permissions.can_upload_files = enable;
+        this.permissionStatus = enable;
+      },
+      error: () => {
+        this.permissionStatus = this.authenticationData.session.permissions.can_upload_files;
+      }
+    });
   }
 }

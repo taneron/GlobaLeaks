@@ -1,9 +1,11 @@
 """
 Utilities and basic TestCases.
 """
+import base64
 import json
 import mimetypes
 import os
+import secrets
 import shutil
 
 from datetime import timedelta
@@ -12,10 +14,9 @@ from nacl.encoding import Base32Encoder, Base64Encoder
 
 from urllib.parse import urlsplit  # pylint: disable=import-error
 
-from sqlalchemy import exists, func
 
 from twisted.internet.address import IPv4Address
-from twisted.internet.defer import inlineCallbacks, returnValue, Deferred
+from twisted.internet.defer import inlineCallbacks, Deferred
 from twisted.internet.task import Clock
 from twisted.python.failure import Failure
 from twisted.trial import unittest
@@ -23,13 +24,13 @@ from twisted.web.test.requesthelper import DummyRequest
 
 from . import TEST_DIR
 
-from globaleaks import db, models, orm, event, jobs, __version__, DATABASE_VERSION
+from globaleaks import db, models, orm, jobs, __version__, DATABASE_VERSION
 from globaleaks.db.appdata import load_appdata
 from globaleaks.orm import transact, tw
 from globaleaks.handlers.base import BaseHandler
 from globaleaks.handlers.admin.context import create_context, get_context
-from globaleaks.handlers.admin.field import db_create_field
-from globaleaks.handlers.admin.questionnaire import db_get_questionnaire
+from globaleaks.handlers.admin.field import create_field, db_create_field
+from globaleaks.handlers.admin.questionnaire import db_get_questionnaire, create_questionnaire
 from globaleaks.handlers.admin.step import db_create_step
 from globaleaks.handlers.admin.tenant import create as create_tenant, db_wizard
 from globaleaks.handlers.admin.user import create_user
@@ -43,10 +44,15 @@ from globaleaks.rest.api import JSONEncoder
 from globaleaks.sessions import initialize_submission_session, Sessions
 from globaleaks.settings import Settings
 from globaleaks.state import State, TenantState
-from globaleaks.utils import tempdict, token
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+
+from globaleaks.utils import dpop as dpop_utils
+from globaleaks.utils import tempdict
 from globaleaks.utils.crypto import GCE, generateRandomKey, sha256
 from globaleaks.utils.securetempfile import SecureTemporaryFile
-from globaleaks.utils.utility import datetime_now, datetime_never, uuid4
+from globaleaks.utils.utility import datetime_now, uuid4
 from globaleaks.utils.log import log
 
 GCE.options['OPSLIMIT'] = 1
@@ -57,6 +63,8 @@ VALID_PASSWORD = 'ACollectionOfDiplomaticHistorySince_1966_ToThe_Pr esentDay#'
 VALID_SALT = GCE.generate_salt()
 VALID_KEY = GCE.derive_key(VALID_PASSWORD, VALID_SALT)
 VALID_HASH = sha256(Base64Encoder.decode(VALID_KEY.encode()))
+# Step-up confirmation payload: the valid key as the client encodes it (UTF-16-LE, base64)
+VALID_CONFIRMATION = base64.b64encode(VALID_KEY.encode('utf-16-le')).decode()
 VALID_BASE64_IMG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII='
 INVALID_PASSWORD = 'antani'
 
@@ -70,15 +78,12 @@ USER_BKP_KEY, USER_REC_KEY = GCE.generate_recovery_key(USER_PRV_KEY)
 USER_REC_KEY_PLAIN = GCE.asymmetric_decrypt(USER_PRV_KEY, Base64Encoder.decode(USER_REC_KEY))
 USER_REC_KEY_PLAIN = Base32Encoder.encode(USER_REC_KEY_PLAIN).replace(b'=', b'').decode('utf-8')
 
-USER_ESCROW_PRV_KEY = Base64Encoder.encode(GCE.asymmetric_encrypt(USER_PUB_KEY, ESCROW_PRV_KEY))
-
 GCE_orig_generate_key = GCE.generate_key
 GCE_orig_generate_keypair = GCE.generate_keypair
 
 TOKEN = b"61af2d7fb2796730c9fb9e357ed4c0f9c87d8c6f6976c4ca3731238db43e87b0"
 TOKEN_SALT = b"eed1d4c5a8e97f4f953d4bddd62957ac5f9e94af6a025c6b95300d72ba41b57e"
 TOKEN_ANSWER = b"61af2d7fb2796730c9fb9e357ed4c0f9c87d8c6f6976c4ca3731238db43e87b0:142"
-
 
 def mock_nullfunction(*args, **kwargs):
     return
@@ -122,7 +127,7 @@ for k, fname in HTTPS_DATA.items():
         HTTPS_DATA[k] = fd.read()
 
 
-class FakeThreadPool(object):
+class FakeThreadPool:
     """
     A fake L{twisted.python.threadpool.ThreadPool}, running functions inside
     the main thread instead for easing tests.
@@ -132,7 +137,7 @@ class FakeThreadPool(object):
         success = True
         try:
             result = func(*args, **kw)
-        except:
+        except Exception:
             result = Failure()
             success = False
 
@@ -141,8 +146,8 @@ class FakeThreadPool(object):
 
 def init_state():
     Settings.set_devel_mode()
+    Settings.set_test_kdf()
     Settings.disable_notifications = True
-    Settings.failed_login_attempts.clear()
     Settings.working_path = os.path.abspath('./working_path')
 
     Settings.eval_paths()
@@ -153,8 +158,10 @@ def init_state():
     orm.set_thread_pool(FakeThreadPool())
 
     State.settings.enable_api_cache = False
+    State.RateLimit.enabled = False
+
     State.tenants[1] = TenantState()
-    State.tenants[1].cache.hostname = 'www.globaleaks.org'
+    State.tenants[1].cache.hostname = 'globaleaks.org'
     State.tenants[1].cache.encryption = True
 
     State.init_environment()
@@ -171,6 +178,76 @@ def get_token():
     return TOKEN_ANSWER
 
 
+# A fixed ECDSA P-256 key pair used to produce valid DPoP proofs (RFC 9449) for
+# the test suite; sessions forged by request() are bound to its thumbprint.
+DPOP_PRV_KEY = ec.generate_private_key(ec.SECP256R1())
+_dpop_pub = DPOP_PRV_KEY.public_key().public_numbers()
+DPOP_JWK = {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": dpop_utils.b64url_encode(_dpop_pub.x.to_bytes(32, 'big')),
+    "y": dpop_utils.b64url_encode(_dpop_pub.y.to_bytes(32, 'big'))
+}
+DPOP_JKT = dpop_utils.jwk_thumbprint(DPOP_JWK)
+
+
+def make_dpop_proof(method, path, session_id=None):
+    """Build a valid DPoP proof signed with the test key for the given request."""
+    header = {"typ": "dpop+jwt", "alg": "ES256", "jwk": DPOP_JWK}
+    payload = {
+        "htm": method,
+        "htu": path,
+        "iat": dpop_utils.now_epoch(),
+        "jti": secrets.token_hex(16)
+    }
+
+    if session_id is not None:
+        payload["ath"] = dpop_utils.compute_ath(session_id)
+
+    signing_input = dpop_utils.b64url_encode(json.dumps(header).encode()) + "." + \
+                    dpop_utils.b64url_encode(json.dumps(payload).encode())
+
+    der = DPOP_PRV_KEY.sign(signing_input.encode(), ec.ECDSA(hashes.SHA256()))
+    r, s = decode_dss_signature(der)
+    sig = dpop_utils.b64url_encode(r.to_bytes(32, 'big') + s.to_bytes(32, 'big'))
+
+    return (signing_input + "." + sig).encode()
+
+
+def dpop_htu(request):
+    """Reconstruct the htu (request path only) the backend computes for a request."""
+    return request.path.decode()
+
+
+# Bind every session created during the tests to the test DPoP key, so that the
+# strict per-request enforcement is satisfied even for sessions created directly
+# via Sessions.new (i.e. bypassing request()).
+_orig_sessions_new = Sessions.new
+
+
+def _test_sessions_new(tid, user_id, user_tid, user_role, cc='', ek='', dpop_jkt=''):
+    return _orig_sessions_new(tid, user_id, user_tid, user_role, cc, ek, dpop_jkt or DPOP_JKT)
+
+
+Sessions.new = _test_sessions_new
+
+
+def forge_nested_answers(field_id, depth=3000):
+    """
+    Build an answers payload where field_id is recursively nested `depth`
+    times: the denial-of-service shape that, once persisted, exhausts the
+    recursion limit when a recipient opens, exports or redacts the report.
+    """
+    answers = {}
+    cur = answers
+    for _ in range(depth):
+        child = {}
+        cur[field_id] = [child]
+        cur = child
+
+    return answers
+
+
 def get_dummy_step():
     return {
         'id': '',
@@ -184,7 +261,7 @@ def get_dummy_step():
     }
 
 
-def get_dummy_field():
+def get_dummy_field(type='checkbox'):
     return {
         'id': '',
         'instance': 'template',
@@ -194,7 +271,7 @@ def get_dummy_field():
         'fieldgroup_id': '',
         'label': 'antani',
         'placeholder': '',
-        'type': 'checkbox',
+        'type': type,
         'description': 'field description',
         'hint': 'field hint',
         'multi_entry': False,
@@ -276,13 +353,18 @@ class MockDict:
             'contexts': []
         }
 
+        self.dummyQuestionnaire = {
+            'id': 'test',
+            'name': 'test'
+        }
+
         self.dummyContext = {
             'id': '',
             'name': 'Already localized name',
             'description': 'Already localized desc',
             'order': 0,
             'receivers': [],
-            'questionnaire_id': 'default',
+            'questionnaire_id': 'test',
             'additional_questionnaire_id': '',
             'select_all_receivers': True,
             'tip_timetolive': 20,
@@ -297,7 +379,6 @@ class MockDict:
             'context_id': '',
             'answers': {},
             'receivers': [],
-            'removed_files': [],
             'mobile': False
         }
 
@@ -312,7 +393,8 @@ class MockDict:
             'disclaimer_text': '',
             'whistleblowing_question': '',
             'whistleblowing_button': '',
-            'hostname': 'www.globaleaks.org',
+            'homepage': '/',
+            'hostname': 'globaleaks.org',
             'rootdomain': 'antani.gov',
             'email': 'email@dummy.net',
             'languages_supported': [],  # ignored
@@ -323,7 +405,6 @@ class MockDict:
             'allow_indexing': False,
             'disable_submissions': False,
             'disable_privacy_badge': False,
-            'timezone': 0,
             'default_language': 'en',
             'default_questionnaire': 'default',
             'admin_language': 'en',
@@ -370,7 +451,7 @@ class MockDict:
 
         self.dummyNetwork = {
             'anonymize_outgoing_connections': True,
-            'hostname': 'www.globaleaks.org',
+            'hostname': 'globaleaks.org',
             'https_admin': True,
             'https_analyst': True,
             'https_custodian': True,
@@ -456,10 +537,14 @@ def check_confirmation(self):
     return
 
 
+# Most handler tests do not exercise the confirmation of sensitive operations;
+# the check is replaced with a no-op and restored via self.patch() by the
+# tests that verify it.
+BaseHandler.real_check_confirmation = BaseHandler.check_confirmation
 BaseHandler.check_confirmation = check_confirmation
 
 
-def forge_request(uri=b'https://www.globaleaks.org/', tid=1,
+def forge_request(uri=b'https://globaleaks.org/', tid=1,
                   headers=None, body='', args=None, client_addr=b'127.0.0.1', method=b'GET'):
     """
     Creates a twisted.web.Request compliant request that is from an external
@@ -486,12 +571,13 @@ def forge_request(uri=b'https://www.globaleaks.org/', tid=1,
     request.uri = uri
     request.path = path
     request.args = args
+    request.nonce = base64.b64encode(secrets.token_bytes(16))
     request._serverName = host
 
     request.code = 200
     request.hostname = b''
     request.headers = None
-    request.client_ip = client_addr
+    request.client_ip = client_addr.decode()
     request.client_ua = b''
     request.client_using_mobile = False
     request.client_using_tor = False
@@ -528,7 +614,7 @@ def forge_request(uri=b'https://www.globaleaks.org/', tid=1,
 
     request.headers = request.getAllHeaders()
 
-    class fakeBody(object):
+    class fakeBody:
         def read(self):
             ret = body
             if isinstance(ret, dict):
@@ -538,9 +624,6 @@ def forge_request(uri=b'https://www.globaleaks.org/', tid=1,
                 ret = ret.encode()
 
             return ret
-
-        def close(self):
-            pass
 
     request.content = fakeBody()
 
@@ -578,9 +661,6 @@ class TestGL(unittest.TestCase):
 
         yield db.refresh_tenant_cache()
 
-        self.state.reset_minutely()
-        self.state.reset_hourly()
-
         self.internationalized_text = load_appdata()['node']['whistleblowing_button']
 
     @transact
@@ -601,6 +681,7 @@ class TestGL(unittest.TestCase):
         self.dummyWizard = dummyStuff.dummyWizard
         self.dummySignup = dummyStuff.dummySignup
         self.dummyNetwork = dummyStuff.dummyNetwork
+        self.dummyQuestionnaire = dummyStuff.dummyQuestionnaire
         self.dummyContext = dummyStuff.dummyContext
         self.dummySubmission = dummyStuff.dummySubmission
         self.dummyAdmin = self.get_dummy_user('admin', 'admin')
@@ -643,24 +724,36 @@ class TestGL(unittest.TestCase):
         return {**new_r, **new_u}
 
     def fill_random_field_recursively(self, answers, field):
-        field_type = field['type']
+        value = {'value': ''}
 
+        field_type = field['type']
         if field_type == 'checkbox':
             value = {}
             for option in field['options']:
-                value[option['id']] = 'True'
-        elif field_type == 'selectbox':
+                value[option['id']] = True
+        elif field_type in {'selectbox', 'multichoice'}:
             value = {'value': field['options'][0]['id']}
         elif field_type == 'date':
-            value = {'value': datetime_now()}
+            value = {'value': datetime_now().isoformat()}
+        elif field_type == 'daterange':
+            value = {'value': '1741734000000:1742425200000'}
         elif field_type == 'tos':
-            value = {'value': 'True'}
+            value = {'value': True}
+        elif field_type in {'fileupload', 'voice'}:
+            pass
         elif field_type == 'fieldgroup':
             value = {}
             for child in field['children']:
                 self.fill_random_field_recursively(value, child)
         else:
-            value = {'value': ''.join(chr(x) for x in range(0x400, 0x4FF))}
+            text = ''.join(chr(x) for x in range(0x400, 0x4FF))
+            try:
+                max_len = int(field.get('attrs', {}).get('max_len', {}).get('value'))
+            except (TypeError, ValueError):
+                max_len = -1
+            if 0 <= max_len < len(text):
+                text = text[:max_len]
+            value = {'value': text}
 
         answers[field['id']] = [value]
 
@@ -696,15 +789,13 @@ class TestGL(unittest.TestCase):
         else:
             receipt = GCE.generate_receipt()
 
-        returnValue({
+        return {
             'context_id': context_id,
             'receivers': context['receivers'],
-            'removed_files': [],
             'identity_provided': False,
-            'score': 0,
             'answers': answers,
             'receipt': receipt
-        })
+        }
 
     def get_dummy_attachment(self, name=None, content=None):
         return get_dummy_attachment(name=name, content=content)
@@ -722,14 +813,6 @@ class TestGL(unittest.TestCase):
         for _ in range(n):
             session.files.append(self.get_dummy_attachment())
 
-    def pollute_events(self, number_of_times=10):
-        for _ in range(number_of_times):
-            for event_obj in event.events_monitored:
-                for x in range(2):
-                    e = event.Event(event_obj, timedelta(seconds=1.0 * x))
-                    self.state.tenants[1].RecentEventQ.append(e)
-                    self.state.tenants[1].EventQ.append(e)
-
     @transact
     def get_rtips(self, session):
         ret = []
@@ -740,6 +823,22 @@ class TestGL(unittest.TestCase):
             ret.append(serializers.serialize_rtip(session, i, r, 'en'))
 
         return ret
+
+    @transact
+    def add_redaction(self, session, itip_id, reference_id, temporary_redaction, entry='0'):
+        redaction = models.Redaction()
+        redaction.internaltip_id = itip_id
+        redaction.reference_id = reference_id
+        redaction.entry = entry
+        redaction.temporary_redaction = temporary_redaction
+        redaction.permanent_redaction = []
+        session.add(redaction)
+
+    @transact
+    def set_redaction_privileges(self, session, user_id, value):
+        user = session.query(models.User).get(user_id)
+        user.can_mask_information = value
+        user.can_redact_information = value
 
     @transact
     def get_wbfiles(self, session, rtip_id):
@@ -768,6 +867,10 @@ class TestGL(unittest.TestCase):
         return [{'id': rfile.id} for rfile in session.query(models.ReceiverFile)
                                                        .filter(models.ReceiverFile.internaltip_id == wbtip_id)]
 
+    @transact
+    def set_user_enabled(self, session, user_id, enabled):
+        session.query(models.User).filter(models.User.id == user_id).one().enabled = enabled
+
     def db_test_model_count(self, session, model, n):
         self.assertEqual(session.query(model).count(), n)
 
@@ -779,13 +882,21 @@ class TestGL(unittest.TestCase):
     def get_model_count(self, session, model):
         return session.query(model).count()
 
+    def write_reset_token(self, token, user_id):
+        """Seed a password-reset token on the ramdisk as the backend expects it."""
+        token_path = os.path.abspath(os.path.join(State.settings.ramdisk_path, sha256(token).decode()))
+        with open(token_path, "w") as f:
+            f.write(user_id)
+
 
 class TestGLWithPopulatedDB(TestGL):
-    complex_field_population = False
     population_of_recipients = 2
     population_of_submissions = 2
     population_of_attachments = 2
     population_of_tenants = 3
+
+    # Seed a legacy report so the tenant starts in server-side hashing mode.
+    wb_legacy_receipt_seed = False
 
     @inlineCallbacks
     def setUp(self):
@@ -837,26 +948,60 @@ class TestGLWithPopulatedDB(TestGL):
 
         yield self.mock_users_keys()
 
+        # fill_data/create 'test' questionnaire'
+        self.dummyQuestionnaire = yield create_questionnaire(1, None, self.dummyQuestionnaire, 'en')
+
+        # create a first step including every type of question
+        step = get_dummy_step()
+        step['questionnaire_id'] = self.dummyQuestionnaire['id']
+        step = yield tw(db_create_step, 1, step, 'en')
+        fieldgroup_id = ''
+        for t in models.field_types:
+            field = get_dummy_field(t)
+            field['step_id'] = step['id']
+            field = yield create_field(1, field, 'en')
+            if t == 'fieldgroup':
+                fieldgroup_id = field['id']
+
+        # create children fields for the fieldgroup created
+        for t in models.field_types:
+            field = get_dummy_field(t)
+            field['fieldgroup_id'] = fieldgroup_id
+            field = yield create_field(1, field, 'en')
+
+        # create a second step including the whistleblower identity question
+        step = get_dummy_step()
+        step['questionnaire_id'] = self.dummyQuestionnaire['id']
+        step = yield tw(db_create_step, 1, step, 'en')
+        yield self.add_whistleblower_identity_field_to_step(step['id'])
+
         # fill_data/create_context
         self.dummyContext['receivers'] = [self.dummyReceiver_1['id'], self.dummyReceiver_2['id']]
         self.dummyContext = yield create_context(1, None, self.dummyContext, 'en')
 
-        self.dummyQuestionnaire = yield tw(db_get_questionnaire, 1, self.dummyContext['questionnaire_id'], 'en')
-
-        self.dummyQuestionnaire['steps'].append(get_dummy_step())
-        self.dummyQuestionnaire['steps'][1]['questionnaire_id'] = self.dummyContext['questionnaire_id']
-        self.dummyQuestionnaire['steps'][1]['label'] = 'Whistleblower identity'
-        self.dummyQuestionnaire['steps'][1]['order'] = 1
-        self.dummyQuestionnaire['steps'][1] = yield tw(db_create_step, 1, self.dummyQuestionnaire['steps'][1], 'en')
-
-        if self.complex_field_population:
-            yield self.add_whistleblower_identity_field_to_step(self.dummyQuestionnaire['steps'][1]['id'])
-
+        # fill_data create_tenant
         for i in range(1, self.population_of_tenants):
             name = 'tenant-' + str(i+1)
             t = yield create_tenant({'mode': 'default', 'name': name, 'active': True, 'subdomain': name})
             yield tw(db_wizard, t['id'], '127.0.0.1', self.dummyWizard)
             yield self.set_hostnames(i)
+
+        if self.wb_legacy_receipt_seed:
+            yield self.mock_whistleblower_legacy_receipt_mode()
+
+    @transact
+    def mock_whistleblower_legacy_receipt_mode(self, session):
+        itip = models.InternalTip()
+        itip.tid = 1
+        itip.context_id = self.dummyContext['id']
+        itip.progressive = -1
+        _, itip.receipt_hash = GCE.calculate_key_and_hash(GCE.generate_receipt(), VALID_SALT)
+        session.add(itip)
+
+    @transact
+    def clear_whistleblower_legacy_receipt_seed(self, session):
+        # Drop the seed once real server-hashed reports keep the tenant in mode.
+        session.query(models.InternalTip).filter(models.InternalTip.progressive == -1).delete()
 
     @transact
     def add_whistleblower_identity_field_to_step(self, session, step_id):
@@ -877,7 +1022,7 @@ class TestGLWithPopulatedDB(TestGL):
 
     @inlineCallbacks
     def perform_submission_actions(self, session_id):
-        receipt = GCE.generate_receipt()
+        receipt = self.dummyReceipt = GCE.generate_receipt()
         if self.clientside_hashing:
             receipt = GCE.derive_key(receipt, VALID_SALT)
 
@@ -887,11 +1032,9 @@ class TestGLWithPopulatedDB(TestGL):
         self.dummySubmission['receivers'] = self.dummyContext['receivers']
         self.dummySubmission['identity_provided'] = False
         self.dummySubmission['answers'] = yield self.fill_random_answers(self.dummyContext['questionnaire_id'])
-        self.dummySubmission['score'] = 0
-        self.dummySubmission['removed_files'] = []
         self.dummySubmission['receipt'] = receipt
 
-        itip_id = yield create_submission(1, self.dummySubmission, session, True, False)
+        yield create_submission(1, self.dummySubmission, session, True, False)
 
     @inlineCallbacks
     def perform_post_submission_actions(self):
@@ -916,6 +1059,9 @@ class TestGLWithPopulatedDB(TestGL):
         self.perform_submission_uploads(session.id)
         yield self.perform_submission_actions(session.id)
 
+        if self.wb_legacy_receipt_seed:
+            yield self.clear_whistleblower_legacy_receipt_seed()
+
     @inlineCallbacks
     def perform_full_submission_actions(self):
         """Populates the DB with tips, comments, and files"""
@@ -924,15 +1070,23 @@ class TestGLWithPopulatedDB(TestGL):
             self.perform_submission_uploads(session.id)
             yield self.perform_submission_actions(session.id)
 
+        if self.wb_legacy_receipt_seed:
+            yield self.clear_whistleblower_legacy_receipt_seed()
+
         yield self.perform_post_submission_actions()
 
     @transact
-    def set_itip_expiration(self, session, date):
+    def set_itips_expiration(self, session, date):
         session.query(models.InternalTip).update({'expiration_date': date})
 
     @transact
-    def set_itips_near_to_expire(self, session):
+    def set_itips_expiration_as_near_to_expire(self, session):
         date = datetime_now() + timedelta(hours=self.state.tenants[1].cache.notification.tip_expiration_threshold - 1)
+        session.query(models.InternalTip).update({'expiration_date': date})
+
+    @transact
+    def set_itips_expiration_as_expired(self, session):
+        date = datetime_now()
         session.query(models.InternalTip).update({'expiration_date': date})
 
 
@@ -955,7 +1109,7 @@ class TestHandler(TestGLWithPopulatedDB):
     def setUp(self):
         return TestGL.setUp(self)
 
-    def request(self, body='', uri=b'https://www.globaleaks.org/', tid=1,
+    def request(self, body='', uri=b'https://globaleaks.org/', tid=1,
                 user_id=None, role=None, multilang=False, headers=None, token=False, permissions=None, properties=None,
                 client_addr=b'127.0.0.1',
                 handler_cls=None, attachment=None,
@@ -986,10 +1140,10 @@ class TestHandler(TestGLWithPopulatedDB):
                 user_id = self.dummyCustodian['id']
 
         if role is not None:
-            if role == 'whistlebower':
-                session = initialize_submission_session(1)
+            if role == 'whistleblower' and user_id == None:
+                session = initialize_submission_session(1, dpop_jkt=DPOP_JKT)
             else:
-                session = Sessions.new(tid, user_id, 1, role, USER_PRV_KEY, USER_ESCROW_PRV_KEY if role == 'admin' else '')
+                session = Sessions.new(tid, user_id, 1, role, USER_PRV_KEY, role == 'admin', dpop_jkt=DPOP_JKT)
 
             if permissions:
                 session.permissions = permissions
@@ -1002,6 +1156,19 @@ class TestHandler(TestGLWithPopulatedDB):
         # during unit tests a token is always provided to any handler
         headers[b'x-token'] = get_token()
 
+        # Attach a valid DPoP proof (RFC 9449) bound to the session the request
+        # carries (created above for a role, or referenced via a manually passed
+        # X-Session header) so that the strict per-request enforcement is
+        # satisfied. Session-binding handlers (login, submission) consume a proof
+        # without a session.
+        dpop_session_id = None
+        if session is not None:
+            dpop_session_id = session.id
+        else:
+            raw_sid = headers.get(b'x-session', headers.get('x-session'))
+            if raw_sid is not None:
+                dpop_session_id = raw_sid.decode() if isinstance(raw_sid, bytes) else raw_sid
+
         if handler_cls is None:
             handler_cls = self._handler
 
@@ -1013,13 +1180,21 @@ class TestHandler(TestGLWithPopulatedDB):
                                 method=b'GET',
                                 tid=tid)
 
-        x = api.APIResourceWrapper()
+        # Attach the proof after forging the request so the htu is derived from
+        # the same request path the backend reconstructs.
+        request.headers[b'dpop'] = make_dpop_proof('GET', dpop_htu(request), session_id=dpop_session_id)
 
-        if not getattr(handler_cls, 'decorated', False):
+        api.APIResourceWrapper()
+
+        # Use the same guard attribute as the production decoration path
+        # (APIResourceWrapper, invoked above) so that registry handlers are not
+        # decorated twice; double decoration would run check_dpop twice and
+        # reject the second pass as a jti replay.
+        if not getattr(handler_cls, '_decorated', False):
+            handler_cls._decorated = True
             for method in ['get', 'post', 'put', 'delete']:
                 if getattr(handler_cls, method, None) is not None:
                     decorators.decorate_method(handler_cls, method)
-                    handler_cls.decorated = True
 
         handler = handler_cls(self.state, request, **kwargs)
 
@@ -1048,9 +1223,6 @@ class TestCollectionHandler(TestHandler):
 
     @inlineCallbacks
     def test_get(self):
-        if not self._test_desc:
-            return
-
         data = self.get_dummy_request()
 
         yield self._test_desc['create'](1, self.session, data, 'en')
@@ -1062,9 +1234,6 @@ class TestCollectionHandler(TestHandler):
 
     @inlineCallbacks
     def test_post(self):
-        if not self._test_desc:
-            return
-
         data = self.get_dummy_request()
 
         for k, v in self._test_desc['data'].items():
@@ -1093,9 +1262,6 @@ class TestInstanceHandler(TestHandler):
 
     @inlineCallbacks
     def test_get(self):
-        if not self._test_desc:
-            return
-
         data = self.get_dummy_request()
 
         data = yield self._test_desc['create'](1, self.session, data, 'en')
@@ -1107,9 +1273,6 @@ class TestInstanceHandler(TestHandler):
 
     @inlineCallbacks
     def test_put(self):
-        if not self._test_desc:
-            return
-
         data = self.get_dummy_request()
 
         data = yield self._test_desc['create'](1, self.session, data, 'en')
@@ -1128,9 +1291,6 @@ class TestInstanceHandler(TestHandler):
 
     @inlineCallbacks
     def test_delete(self):
-        if not self._test_desc:
-            return
-
         data = self.get_dummy_request()
 
         data = yield self._test_desc['create'](1, self.session, data, 'en')

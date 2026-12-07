@@ -1,8 +1,7 @@
 <div class="config-section">
-  <div>
-    <span>{{'Report statuses'|translate}}</span>
-    <button class="btn btn-sm btn-primary show-add-user-btn" (click)="toggleAddStatus()">
-      <i class="fa-solid fa-plus"></i>
+  <div class="mb-3">
+    <button type="button" class="btn btn-primary show-add-user-btn" (click)="toggleAddStatus()">
+      <i class="fas fa-plus"></i>
       <span>{{'Add'|translate}}</span>
     </button>
   </div>
@@ -14,22 +13,22 @@
             <span>{{'Label'|translate}}</span>
             <span class="text-danger" ngbTooltip="{{'This field is mandatory' | translate}}">*</span>
           </label>
-          <div [ngClass]="{'is-invalid': newSubmissionStatus?.errors?.['required']}">
-            <input name="name" class="form-control" [(ngModel)]="newSubmissionsStatus.label" type="text" required />
+          <div [class.is-invalid]="newSubmissionStatus?.errors?.['required']">
+            <input id="new-submission-status-label" name="name" class="form-control" [(ngModel)]="newSubmissionsStatus.label" type="text" required />
           </div>
         </div>
         <div class="form-group">
           <button id="add-btn" class="btn btn-primary" [disabled]="newSubmissionStatus.invalid" (click)="addSubmissionStatus(); toggleAddStatus()" type="submit">
-            <i class="fa-solid fa-plus"></i>
+            <i class="fas fa-plus"></i>
             <span>{{'Add'|translate}}</span>
           </button>
         </div>
       </div>
     </div>
   }
-  @for (submissions_status of appDataServices.submissionStatuses; track submissions_status; let index = $index; let first = $first; let last = $last) {
+  @for (submissions_status of appDataServices.submissionStatuses; track submissions_status; let index = $index) {
     <div>
-      <src-substatusmanager [submissionsStatus]="submissions_status" [submissionStatuses]="appDataServices.submissionStatuses" [index]="index" [first]="first" [last]="last"></src-substatusmanager>
+      <src-substatusmanager [submissionsStatus]="submissions_status" [submissionStatuses]="appDataServices.submissionStatuses" [index]="index" (deleted)="onDelete($event)"></src-substatusmanager>
     </div>
   }
 </div>

@@ -1,6 +1,9 @@
+import re
+
 from twisted.internet.defer import inlineCallbacks
 from globaleaks import models
 from globaleaks.handlers import signup
+from globaleaks.handlers.admin import tenant
 from globaleaks.models.config import db_set_config_variable
 from globaleaks.orm import transact, tw
 from globaleaks.rest import errors
@@ -9,7 +12,12 @@ from globaleaks.tests import helpers
 
 @transact
 def get_signup_token(session):
-    return session.query(models.Subscriber.activation_token).first()[0]
+    # The raw activation token is delivered via email only (the DB stores
+    # the SHA-256 of the token). Extract it back from the scheduled mail.
+    mail = session.query(models.Mail) \
+                  .order_by(models.Mail.creation_date.desc()).first()
+    match = re.search(r'activation\?token=([A-Za-z0-9]+)', mail.body)
+    return match.group(1)
 
 
 class TestSignup(helpers.TestHandler):
@@ -25,6 +33,18 @@ class TestSignup(helpers.TestHandler):
 
         handler = self.request(self.dummySignup)
         yield handler.post()
+
+    @inlineCallbacks
+    def test_post_rejects_existing_tenant_subdomain(self):
+        yield tw(db_set_config_variable, 1, 'enable_signup', True)
+
+        # An administrator-created tenant already owns the requested subdomain
+        yield tenant.create({'active': True, 'mode': 'default',
+                             'name': 'victim', 'subdomain': self.dummySignup['subdomain']})
+
+        # A public signup must not be able to hijack the same subdomain
+        handler = self.request(self.dummySignup)
+        yield self.assertFailure(handler.post(), errors.ForbiddenOperation)
 
 
 class TestSignupActivation(helpers.TestHandler):

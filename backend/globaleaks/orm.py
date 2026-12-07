@@ -1,11 +1,9 @@
 import random
 import time
-import warnings
 import sqlite3
-import threading
 
 from sqlalchemy import create_engine, event
-from sqlalchemy.exc import OperationalError, SAWarning
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import sessionmaker
 
 from twisted.internet import reactor
@@ -27,11 +25,6 @@ SQLITE_READ=20
 SQLITE_SELECT=21
 SQLITE_TRANSACTION=22
 SQLITE_UPDATE=23
-
-THREAD_LOCAL = threading.local()
-
-
-warnings.filterwarnings('ignore', '.', SAWarning)
 
 
 def make_db_uri(db_file):
@@ -64,15 +57,27 @@ def get_engine(db_uri=None, foreign_keys=True, orm_lockdown=True):
                                                      'length',
                                                      'lower',
                                                      'min',
-                                                     'max']):
+                                                     'max',
+                                                     'substr']):
             return sqlite3.SQLITE_OK
         else:
             return sqlite3.SQLITE_DENY
 
     @event.listens_for(engine, "connect")
     def do_connect(conn, connection_record):
+        conn.execute('PRAGMA journal_mode=DELETE')
+        conn.execute('PRAGMA synchronous=FULL')
+        conn.execute('PRAGMA cache_size=-32000')
+        conn.execute('PRAGMA secure_delete=ON')
         conn.execute('PRAGMA trusted_schema=OFF')
         conn.execute('PRAGMA temp_store=MEMORY')
+        conn.execute('PRAGMA dqs_ddl=0')
+        conn.execute('PRAGMA dqs_dml=0')
+
+        if hasattr(conn, 'setconfig'):  # Python 3.12+
+            conn.setconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_TRIGGER, False)
+            conn.setconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_VIEW, False)
+            conn.setconfig(sqlite3.SQLITE_DBCONFIG_DEFENSIVE, True)
 
         if foreign_keys:
             conn.execute('PRAGMA foreign_keys=ON')
@@ -141,7 +146,7 @@ def db_log(session, **kwargs):
     session.add(entry)
 
 
-class transact(object):
+class transact:
     """
     Class decorator for managing transactions.
     """
@@ -169,10 +174,7 @@ class transact(object):
         Wrap provided function calling it inside a thread and
         passing the ORM session to it.
         """
-        global THREAD_LOCAL
-        session = getattr(THREAD_LOCAL, 'session', None)
-        if not session:
-            session = THREAD_LOCAL.session = get_session()
+        session = get_session()
 
         retries = 0
 
@@ -196,8 +198,8 @@ class transact(object):
                     if retries >= _ORM_TRANSACTION_RETRIES:
                         raise Exception("Transaction failed with too many retries")
 
-                    time.sleep(0.2 * random.uniform(1, 2 ** retries))
-                except:
+                    time.sleep(0.2 * random.uniform(1, 2 ** retries))  # noqa: S311 - non-crypto backoff jitter
+                except Exception:
                     session.rollback()
                     raise
                 else:

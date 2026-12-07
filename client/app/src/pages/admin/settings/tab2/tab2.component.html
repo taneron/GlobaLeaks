@@ -7,7 +7,7 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-md-12" [ngClass]="{'container-disabled': !canUploadFiles()}">
+    <div class="col-md-12" [class.container-disabled]="!canUploadFiles()">
       <div class="form-group">
         <div>
           @for (admin_file of admin_files; track admin_file) {
@@ -17,38 +17,38 @@
         <div class="mb-2">
           <div>{{ 'Files' | translate }}</div>
           <div class="uploadfile file-custom">
-            <span class="custom-file">
-              <input #uploader id="customFile" type="file" [style.display]="'none'" class="custom-file-input" (change)="onFileSelected(uploader.files)" />
+            <span>
+              <input #uploader id="customFile" type="file" [style.display]="'none'" (change)="onFileSelected(uploader.files)" />
               <label class="btn btn-sm btn-primary" for="customFile">
-                <i class="fa-solid fa-upload"></i>
+                <i class="fas fa-upload"></i>
                 <span>{{ 'Upload' | translate }}</span>
               </label>
             </span>
           </div>
         </div>
-        <div class="table-responsive">
-          <table class="table table-striped" id="fileList">
-            <tbody id="fileListBody">
-              @for (file of files | orderBy:'name'; track file) {
-	        @if (special_files_names.indexOf(file.name) === -1) {
-                <tr>
-                  <td id="file_name">{{file.name}}</td>
-                  <td>
-                    <a class="btn btn-sm btn-primary" [href]="'s/' + file.name" [download]="file.name">
-                      <i class="fa-solid fa-download"></i>
-                      <span>{{ 'Download' | translate }}</span>
-                    </a>
-                    <button class="btn btn-sm btn-danger" (click)="deleteFile('api/admin/files/' + file.id)">
-                      <i class="fa-solid fa-trash"></i>
-                      <span>{{ 'Delete' | translate }}</span>
-                    </button>
-                  </td>
-                </tr>
-		}
-              }
-            </tbody>
-          </table>
-        </div>
+        @if (customFiles.length) {
+          <div class="table-responsive">
+            <table class="table table-striped" id="fileList">
+              <tbody id="fileListBody">
+                @for (file of customFiles | orderBy:'name'; track file) {
+                  <tr>
+                    <td class="fileName">{{file.name}}</td>
+                    <td>
+                      <a class="btn btn-sm btn-primary" [href]="'s/' + file.name" [download]="file.name">
+                        <i class="fas fa-download"></i>
+                        <span>{{ 'Download' | translate }}</span>
+                      </a>
+                      <button type="button" class="btn btn-sm btn-danger" (click)="deleteFile('api/admin/files/' + file.id)">
+                        <i class="fas fa-trash"></i>
+                        <span>{{ 'Delete' | translate }}</span>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
       </div>
     </div>
   </div>

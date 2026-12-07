@@ -4,13 +4,17 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Serbian (Latin) (Montenegro) (http://app.transifex.com/otf/globaleaks/language/sr_ME@latin/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Montenegrin <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/sr_ME@latin/>\n"
+"Language: sr_ME@latin\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: sr_ME@latin\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -35,14 +39,12 @@ msgid "Access requested"
 msgstr "Pristup je zatražen"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Od čuvara je zatražen pristup identitetu uzbunjivača."
 
 msgid "Account recovery key"
 msgstr "Ključ za oporavak naloga"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Aktivnosti"
@@ -89,16 +91,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Dozvoli primaocu da briše prijave"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Dozvoli uzbunjivaču da dodaje priloge u prijavu"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Dozvolite uzbunjivaču da piše komentare"
 
 msgid "Allow users to sign up"
 msgstr "Dozvoli korisnicima da se registruju"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Dozvoli uzbunjivačima da odaberu primaoce"
 
 msgid "Allowed IP addresses"
@@ -158,7 +160,7 @@ msgstr "Ovlašćenje"
 msgid "Authorize"
 msgstr "Odobri"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Odobrite pristup identitetu uzbunjivača"
 
 msgid "Authorized"
@@ -321,7 +323,7 @@ msgstr "Odbijen"
 msgid "Deny"
 msgstr "Zabrani"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Zabranite pristup identitetu uzbunjivača"
 
 msgid "Description"
@@ -444,6 +446,9 @@ msgstr "Omogućeno"
 msgid "Enter a name for the copy"
 msgstr "Unesite naziv kopije"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Unesite kôd za dvostruku potvrdu identiteta"
 
@@ -490,7 +495,7 @@ msgid "Filename"
 msgstr "Naziv datoteke"
 
 msgid "Files"
-msgstr "Dаtоtеkе"
+msgstr "Datoteke"
 
 msgid "Files attached by recipients"
 msgstr "Datoteke koje su priložili primaoci"
@@ -510,7 +515,7 @@ msgstr ""
 msgid "Footer"
 msgstr "Podnožje stranice"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -565,7 +570,7 @@ msgstr "Odobri pristup"
 msgid "Group of questions"
 msgstr "Grupa pitanja"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Da li ste već podnijeli prijavu? Unesite svoju potvrdu prijema."
 
 msgid "Hidden"
@@ -580,6 +585,7 @@ msgstr "Visoko"
 msgid "Hint"
 msgstr "Podsjetnik"
 
+#, fuzzy
 msgid "Home"
 msgstr "Početna stranica"
 
@@ -691,6 +697,9 @@ msgstr "Dozvoli da platforma bude dostupna bez Tor-a"
 
 msgid "License"
 msgstr "Licenca"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Evidentiraj pristupe internih korisnika"
@@ -843,6 +852,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Jedan ili više primalaca još nijesu izvršili prvo prijavljivanje. To znači da oni neće primati prijave."
 
+msgid "Open"
+msgstr "Отворено"
+
 msgid "Opened"
 msgstr "Otvoreno"
 
@@ -939,7 +951,7 @@ msgstr "Grupa pitanja"
 msgid "Question templates"
 msgstr "Obrasci za pitanja"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Pitanje za pronalaženje potencijalnih uzbunjivača"
 
 msgid "Questionnaire"
@@ -953,6 +965,9 @@ msgstr "Upitnici"
 
 msgid "Questions"
 msgstr "Pitanja"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "Nоvinаri"
@@ -990,7 +1005,7 @@ msgstr "Regularni izraz"
 msgid "Regular expression validator"
 msgstr "Validator regularnog izraza"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Zapamtite svoju potvrdu prijema za ovu prijavu."
 
 msgid "Reminder date"
@@ -1020,7 +1035,7 @@ msgstr "Statusi prijava"
 msgid "Reports"
 msgstr "Prijave"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Zatražite pristup identitetu uzbunjivača"
 
 msgid "Request date"
@@ -1065,7 +1080,7 @@ msgstr "Resurs nije pronađen"
 msgid "Restrict access to specific IP addresses"
 msgstr "Ograniči pristup na određene IP adrese"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1239,7 +1254,13 @@ msgstr "Podnesci su onemogućeni"
 msgid "Submit"
 msgstr "Pošalji"
 
+msgid "Submit a report"
+msgstr "Podnesi prijavu"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1313,10 +1334,13 @@ msgid ""
 "deselected:"
 msgstr "Sljedeći primaoci će primiti vašu prijavu i nije ih moguće poništiti:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Sljedeća postupna procedura vodiće vas kroz kreiranje platforme za uzbunjivanje."
+msgstr ""
+"Sljedeća postupna procedura vodiće vas kroz kreiranje platforme za "
+"uzbunjivanje."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1349,7 +1373,7 @@ msgstr "Navedeni ključ za oporavak je nevažeći."
 msgid "The provided reset token is invalid or expired."
 msgstr "Navedeni token za resetovanje je nevažeći ili je istekao."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Potvrda prijema je nevažeća ili je prijava istekla."
 
 msgid "The specified input is not valid."
@@ -1373,10 +1397,10 @@ msgstr "Korisnik će biti primoran da promijeni lozinku pri sljedećoj prijavi."
 msgid "The validation link is either incorrect or has expired."
 msgstr "Veza za validaciju je netačna ili je istekla."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Uzbunjivač je već pročitao posljednje ažuriranje"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Uzbunjivač još nije pročitao posljednje ažuriranje"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1463,8 +1487,8 @@ msgid "Use as default"
 msgstr "Koristi kao podrazumijevanu vrijednost"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Za prijavljivanje koristite potvrdu prijema od 16 cifara. Omogućiće vam da vidite sve poruke koje smo vam poslali, kao i da unesete dodatne informacije."
 
 msgid "Use the first site for administrative purposes only"
@@ -1515,12 +1539,17 @@ msgstr "Čeka se da se završi otpremanje datoteka."
 msgid "Warning"
 msgstr "Upozorenje"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Savjetujemo da izaberete ovu opciju ako želite da zaštitite podatke od gubitka u situaciji kada primaoci izgube svoje lozinke. S druge strane, ne bismo savjetovali korišćenje ove funkcije ako želite da podesite sistem u kome samo primaoci mogu da pristupaju podnescima."
+msgstr ""
+"Savjetujemo da izaberete ovu opciju ako želite da zaštitite podatke od "
+"gubitka u situaciji kada primaoci izgube svoje lozinke. S druge strane, ne "
+"bismo savjetovali korišćenje ove funkcije ako želite da podesite sistem u "
+"kome samo primaoci mogu da pristupaju podnescima."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1538,10 +1567,10 @@ msgstr "Slabo"
 msgid "Welcome!"
 msgstr "Dobro došli!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Uzbunjivаč"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Posljednji pristup uzbunjivača"
 
 msgid "Whistleblowing Policy"
@@ -1561,7 +1590,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Povezujete se sa serverom bez anonimnosti, a ovaj server podržava samo anonimne prijave"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1587,6 +1616,7 @@ msgstr "Vaša nova adresa e-pošte je potvrđena."
 msgid "Your report was successful."
 msgstr "Vaša prijava je bila uspješna."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Vaša platforma za uzbunjivanje je skoro spremna!"
 
@@ -1610,9 +1640,6 @@ msgstr "Unesite samo brojeve."
 
 msgid "seconds"
 msgstr "sekunde"
-
-msgid "File a report"
-msgstr "Podnesi prijavu"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1729,6 +1756,7 @@ msgstr "Srdačan pozdrav,"
 msgid "Account activation"
 msgstr "Aktivacija naloga"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Vaša platforma za uzbunjivanje sada je dostupna na:"
 
@@ -1743,22 +1771,6 @@ msgstr "Platforma će se automatski izbrisati:"
 
 msgid "Access instructions"
 msgstr "Uputstva za pristup"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Izgleda da je broj nedavno otkrivenih aktivnosti veći nego obično."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Ovo bi mogao biti znak napada (na primjer, neko je na vaš server unio mnoštvo lažnih informacija) ili samo porast upotrebe zbog povećane vidljivosti vašeg projekta."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Istražite ovo pitanje da biste utvrdili da li je legitimno ili ne."
-
-msgid "The activities with unusual stats are:"
-msgstr "Aktivnosti sa neobičnom statistikom su:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1779,14 +1791,6 @@ msgid ""
 msgstr "Tehnologija GlobaLeaks uključuje komponentu za provjeru statusa servera koja će vas upozoriti u slučaju da na nešto treba naročito da obratite pažnju."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Da biste se detaljnije informisali, prijavite se u interfejs za administraciju i pogledajte odjeljke „Statistika sistema“ i „Nepravilnosti“."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Anomalija je otkrivena u {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Ovo je e-poruka koja vas obavještava da će PGP ključ sljedećih korisnika isteći ili je već istekao:"
@@ -1799,6 +1803,7 @@ msgstr "Bez važećeg PGP ključa, sistem neće moći da im šalje šifrovana
 msgid "PGP key expiration alert"
 msgstr "Upozorenje o isteku PGP ključa"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Registrovana je nova lokacija za uzbunjivanje."
 
@@ -1814,6 +1819,7 @@ msgstr "Naziv: {Name}"
 msgid "Email: {Email}"
 msgstr "E-pošta: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Registrovana je nova lokacija za uzbunjivače"
 
@@ -1851,6 +1857,7 @@ msgstr "Od: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Datum: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Od: Uzbunjivаč"
 
@@ -1892,42 +1899,48 @@ msgstr "Sistem će nastaviti da pokušava."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Obnavljanje HTTPS sertifikata nije uspjelo"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Ovo je e-poruka sa obavještenjem da vas je čuvar ovlastio za pristup identitetu koji podnosi prijavu {TipNum}."
+msgstr ""
+"Ovo je e-poruka sa obavještenjem da vas je čuvar ovlastio za pristup "
+"identitetu koji podnosi prijavu {TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "Prijavi se može pristupiti na:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Odobren je pristup identitetu uzbunjivača"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Ovo je e-poruka sa obavještenjem da vam je čuvar odbio pristup identitetu koji podnosi prijavu {TipNum}."
+msgstr ""
+"Ovo je e-poruka sa obavještenjem da vam je čuvar odbio pristup identitetu "
+"koji podnosi prijavu {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Pristup identitetu uzbunjivača je odbijen"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Ovo je e-poruka s obavještenjem da je primalac zatražio pristup identitetu uzbunjivača za prijavu {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "Zahtjevu se može pristupiti na:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Novi zahtjev za pristup identitetu uzbunjivača"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Ovo je e-poruka s obavještenjem da je uzbunjivač za prijavu {TipNum} otkrio svoj identitet."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Uzbunjivač je otkrio svoj identitet"
 
 msgid ""
@@ -2031,3 +2044,6 @@ msgstr "Uloga: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Lozinka: {Password}"
+
+msgid "Reset password"
+msgstr "Postavi lozinku"

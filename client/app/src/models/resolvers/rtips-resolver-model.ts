@@ -24,16 +24,12 @@ export interface rtipResolverModel {
   score: number;
   status: string;
   substatus: string;
-  file_count: number;
   receiver_count: number;
-  comment_count: number;
   accessible: boolean;
   data: Data;
 }
 
-export interface Answers {
-  [key: string]: {
+export type Answers = Record<string, {
     required_status: boolean;
     value: string;
-  }[];
-}
+  }[]>;

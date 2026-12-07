@@ -5,7 +5,7 @@
 import re
 import uuid
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from twisted.internet import reactor
 from twisted.internet.defer import Deferred
@@ -13,12 +13,15 @@ from twisted.internet.defer import Deferred
 
 def get_distribution_codename():
     try:
-        with open("/etc/os-release", "r") as fd:
+        with open("/etc/os-release", "r", encoding="utf-8") as fd:
             for line in fd:
                 key, value = line.split("=")
                 if key == "VERSION_CODENAME":
                     return value.strip().strip("\"")
-    except:
+    except (OSError, ValueError):
+        # OSError: file missing or unreadable
+        # ValueError: a malformed (e.g. empty / comment-only) line unpacks to !=2 items;
+        # the os-release(5) spec permits such lines.
         pass
 
     return ""
@@ -29,6 +32,17 @@ def uuid4():
     This function returns a uuid4.
     """
     return str(uuid.uuid4())
+
+
+def is_uuid4(s: str) -> bool:
+    """
+    This function returns true if the argument is a uuid4
+    """
+    try:
+        val = uuid.UUID(s, version=4)
+    except ValueError:
+        return False
+    return str(val) == s and val.version == 4
 
 
 def deferred_sleep(timeout):
@@ -61,7 +75,7 @@ def datetime_now():
     """
     :return: a utc datetime object representing a null date
     """
-    return datetime.utcnow()
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def datetime_never():
@@ -75,7 +89,7 @@ def get_expiration(days):
     """
     :return: a utc datetime object representing an expiration time calculated as the current date + N days
     """
-    date = datetime.utcnow()
+    date = datetime.now(timezone.utc).replace(tzinfo=None)
     return datetime(year=date.year, month=date.month, day=date.day, hour=23, minute=59, second=59) + timedelta(days)
 
 
@@ -117,6 +131,18 @@ def datetime_to_day_str(date, tz=0):
     return date.strftime("%d/%m/%Y")
 
 
+def parse_ISO8601(isodate):
+    """
+    Parse the date/time portion of an ISO 8601 string into a datetime.
+    """
+    return datetime(year=int(isodate[0:4]),
+                    month=int(isodate[5:7]),
+                    day=int(isodate[8:10]),
+                    hour=int(isodate[11:13]),
+                    minute=int(isodate[14:16]),
+                    second=int(isodate[17:19]))
+
+
 def ISO8601_to_pretty_str(isodate, tz=0):
     """
     convert a ISO8601 in pretty formatted str format
@@ -124,12 +150,7 @@ def ISO8601_to_pretty_str(isodate, tz=0):
     if isodate is None:
         isodate = datetime_null().isoformat()
 
-    date = datetime(year=int(isodate[0:4]),
-                    month=int(isodate[5:7]),
-                    day=int(isodate[8:10]),
-                    hour=int(isodate[11:13]),
-                    minute=int(isodate[14:16]),
-                    second=int(isodate[17:19]))
+    date = parse_ISO8601(isodate)
 
     if tz != 0:
         tz_i, tz_d = divmod(tz, 1)
@@ -147,12 +168,7 @@ def ISO8601_to_day_str(isodate, tz=0):
     if isodate is None:
         isodate = datetime_null().isoformat()
 
-    date = datetime(year=int(isodate[0:4]),
-                    month=int(isodate[5:7]),
-                    day=int(isodate[8:10]),
-                    hour=int(isodate[11:13]),
-                    minute=int(isodate[14:16]),
-                    second=int(isodate[17:19]))
+    date = parse_ISO8601(isodate)
 
     return datetime_to_day_str(date, tz)
 

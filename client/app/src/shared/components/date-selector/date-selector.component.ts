@@ -1,17 +1,24 @@
-import {Component, EventEmitter, Input, Output} from "@angular/core";
+import {Component, input, output} from "@angular/core";
 import {NgbDate, NgbDatepickerModule} from "@ng-bootstrap/ng-bootstrap";
 import {FormsModule} from "@angular/forms";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
-  selector: "ngbd-datepicker-range",
+  selector: "src-date-selector",
   standalone: true,
-  imports: [NgbDatepickerModule, FormsModule],
+  imports: [NgbDatepickerModule, FormsModule, TranslatePipe],
   templateUrl: "./date-selector.component.html"
 })
 export class DateRangeSelectorComponent {
   hoveredDate: NgbDate | null = null;
-  @Output() emitDateSelection: EventEmitter<{ fromDate: string | null; toDate: string | null }> = new EventEmitter();
-  @Input() currentDates: { fromDate: NgbDate | null, toDate: NgbDate | null } | null;
+  readonly emitDateSelection = output<{
+    fromDate: string | null;
+    toDate: string | null;
+}>();
+  readonly currentDates = input<{
+    fromDate: NgbDate | null;
+    toDate: NgbDate | null;
+} | null>();
   fromDate: NgbDate | null = null;
   toDate: NgbDate | null = null;
 

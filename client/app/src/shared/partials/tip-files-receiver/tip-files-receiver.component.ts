@@ -1,4 +1,5 @@
-import {Component, Input, OnInit, inject} from "@angular/core";
+import {CollapsiblePanelComponent} from "@app/shared/components/collapsible-panel/collapsible-panel.component";
+import {Component, inject, input} from "@angular/core";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {AppDataService} from "@app/app-data.service";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
@@ -9,9 +10,8 @@ import {WbFile} from "@app/models/app/shared-public-model";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
 import {MaskService} from "@app/shared/services/mask.service";
 import {RedactionData} from "@app/models/component-model/redaction";
-import {NgClass, DatePipe} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {DatePipe} from "@angular/common";
+import {TranslatePipe} from "@ngx-translate/core";
 import {ByteFmtPipe} from "@app/shared/pipes/byte-fmt.pipe";
 import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
 import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
@@ -21,9 +21,9 @@ import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
     selector: "src-tip-files-receiver",
     templateUrl: "./tip-files-receiver.component.html",
     standalone: true,
-    imports: [NgClass, DatePipe, TranslateModule, TranslatorPipe, ByteFmtPipe, OrderByPipe, NgbTooltipModule]
+    imports: [CollapsiblePanelComponent, DatePipe, TranslatePipe, ByteFmtPipe, OrderByPipe, NgbTooltipModule]
 })
-export class TipFilesReceiverComponent implements OnInit {
+export class TipFilesReceiverComponent {
   protected maskService = inject(MaskService);
   protected preferenceResolver = inject(PreferenceResolver);
   protected modalService = inject(NgbModal);
@@ -33,19 +33,37 @@ export class TipFilesReceiverComponent implements OnInit {
   protected tipService = inject(ReceiverTipService);
   protected appDataService = inject(AppDataService);
 
-  @Input() fileUploadUrl: string;
-  @Input() redactMode: boolean;
+  readonly fileUploadUrl = input<string>();
+  readonly redactMode = input(false);
 
   collapsed = false;
-
-  ngOnInit(): void {
-  }
 
   getSortedWBFiles(data: WbFile[]): WbFile[] {
     return data;
   }
 
-  redactFileOperation(operation: string, content_type: string, file: any) {
+  displayName(file: WbFile): string {
+    // Privileged recipients receive the real name from the server; cover it
+    // with the same placeholder used elsewhere while outside the masking editor.
+    if (this.maskService.isMasked(file.ifile_id, this.tipService.tip) && !this.redactMode() &&
+        (this.preferenceResolver.dataModel?.can_mask_information ||
+         this.preferenceResolver.dataModel?.can_redact_information)) {
+      return String.fromCharCode(0x2591).repeat(file.name.length);
+    }
+
+    return file.name;
+  }
+
+  canAccessFile(file: WbFile): boolean {
+    // The content is reachable when the file is not masked, or when a
+    // privileged recipient views it inside the masking editor (redact mode).
+    return !this.maskService.isMasked(file.ifile_id, this.tipService.tip) ||
+      (this.redactMode() &&
+        (this.preferenceResolver.dataModel?.can_mask_information ||
+         this.preferenceResolver.dataModel?.can_redact_information));
+  }
+
+  redactFileOperation(operation: string, content_type: string, file: any, tip_id: string) {
     const redactionData:RedactionData= {
       reference_id: file.ifile_id,
       internaltip_id: this.tipService.tip.id,
@@ -64,9 +82,9 @@ export class TipFilesReceiverComponent implements OnInit {
 
     if (redaction) {
       redactionData.id = redaction.id;
-      this.tipService.updateRedaction(redactionData);
+      this.tipService.updateRedaction(redactionData, tip_id);
     } else {
-      this.tipService.newRedaction(redactionData);
+      this.tipService.newRedaction(redactionData, tip_id);
     }
   }
 }

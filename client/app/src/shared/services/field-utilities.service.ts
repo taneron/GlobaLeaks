@@ -11,9 +11,6 @@ import {Constants} from "@app/shared/constants/constants";
 })
 export class FieldUtilitiesService {
 
-  constructor() {
-  }
-
   parseQuestionnaire(questionnaire: any, parsedFields: ParsedFields) {
     questionnaire.steps.forEach((step: Step)=> {
       parsedFields = this.parseFields(step.children, parsedFields);
@@ -87,56 +84,13 @@ export class FieldUtilitiesService {
     return rows;
   }
 
-  calculateScore(scope: any, field: any, entry: any) {
-    let i;
-
-    if (["selectbox", "multichoice"].indexOf(field.type) > -1) {
-      for (i = 0; i < field.options.length; i++) {
-        if (entry["value"] === field.options[i].id) {
-          if (field.options[i].score_type === "addition") {
-            scope.points_to_sum += field.options[i].score_points;
-          } else if (field.options[i].score_type === "multiplier") {
-            scope.points_to_mul *= field.options[i].score_points;
-          }
-        }
-      }
-    } else if (field.type === "checkbox") {
-      for (i = 0; i < field.options.length; i++) {
-        if (entry[field.options[i].id]) {
-          if (field.options[i].score_type === "addition") {
-            scope.points_to_sum += field.options[i].score_points;
-          } else if (field.options[i].score_type === "multiplier") {
-            scope.points_to_mul *= field.options[i].score_points;
-          }
-        }
-      }
-    } else if (field.type === "fieldgroup") {
-      field.children.forEach((field: any) => {
-        entry[field.id]?.forEach((entry: any) => {
-          this.calculateScore(scope, field, entry);
-        });
-      });
-
-      return;
-    }
-
-    const score = scope.points_to_sum * scope.points_to_mul;
-    if (scope.context) {
-      if (score < scope.context.score_threshold_medium) {
-        scope.score = 1;
-      } else if (score < scope.context.score_threshold_high) {
-        scope.score = 2;
-      } else {
-        scope.score = 3;
-      }
-    }
-  }
-
-  updateAnswers(scope: any, parent: any, list: any, answers: any) {
+  updateAnswers(scope: any, parent: any, list: any, answers: any, partOfWhistleblowerIdentity: boolean) {
     let entry, option, i, j;
 
+    partOfWhistleblowerIdentity = partOfWhistleblowerIdentity || (parent && parent.template_id === 'whistleblower_identity');
+
     list.forEach((field: any) => {
-      if (this.isFieldTriggered(parent, field, scope.answers, scope.score)) {
+      if (this.isFieldTriggered(parent, field, scope.answers, scope.submission && scope.submission.submission.identity_provided, partOfWhistleblowerIdentity)) {
         if (!(field.id in answers)) {
           answers[field.id] = [{}];
         }
@@ -148,20 +102,14 @@ export class FieldUtilitiesService {
 
       if (field.id in answers) {
         for (i = 0; i < answers[field.id].length; i++) {
-          this.updateAnswers(scope, field, field.children, answers[field.id][i]);
+          this.updateAnswers(scope, field, field.children, answers[field.id][i], partOfWhistleblowerIdentity);
         }
       } else {
-        this.updateAnswers(scope, field, field.children, {});
+        this.updateAnswers(scope, field, field.children, {}, partOfWhistleblowerIdentity);
       }
 
       if (!field.enabled) {
         return;
-      }
-
-      if (scope.appDataService?.public.node.enable_scoring_system) {
-        scope.answers[field.id]?.forEach((entry: any) => {
-          this.calculateScore(scope, field, entry);
-        })
       }
 
       for (i = 0; i < answers[field.id].length; i++) {
@@ -190,6 +138,12 @@ export class FieldUtilitiesService {
         }
 
         if (["checkbox", "selectbox", "multichoice"].indexOf(field.type) > -1) {
+          // A checkbox accepts more than one answer at a time: the recipients
+          // it triggers are the ones of every box ticked, taken together. The
+          // fields answered with a single option contribute that option alone,
+          // so the same sum leaves them unchanged.
+          const triggered: string[] = [];
+
           for (j = 0; j < field.options.length; j++) {
             option = field.options[j];
             option.set = false;
@@ -208,10 +162,16 @@ export class FieldUtilitiesService {
                 scope.block_submission = true;
               }
 
-              if (scope.submissionService && option.trigger_receiver.length) {
-                scope.submissionService.override_receivers = option.trigger_receiver;
+              for (const receiver of option.trigger_receiver) {
+                if (triggered.indexOf(receiver) === -1) {
+                  triggered.push(receiver);
+                }
               }
             }
+          }
+
+          if (scope.submission && triggered.length) {
+            scope.submission.override_receivers = triggered;
           }
         }
       }
@@ -220,31 +180,33 @@ export class FieldUtilitiesService {
 
   onAnswersUpdate(scope: any) {
     scope.block_submission = false;
-    scope.score = 0;
-    scope.points_to_sum = 0;
-    scope.points_to_mul = 1;
 
     if (!scope.questionnaire) {
       return;
     }
 
-    if (scope.submissionService) {
-      scope.submissionService.override_receivers = [];
+    if (scope.submission) {
+      scope.submission.override_receivers = [];
     }
 
     scope.questionnaire.steps.forEach((step: any) => {
-      step.enabled = this.isFieldTriggered(null, step, scope.answers, scope.score);
-      this.updateAnswers(scope, step, step.children, scope.answers);
+      step.enabled = this.isFieldTriggered(null, step, scope.answers, scope.submission && scope.submission.submission.identity_provided, false);
+      this.updateAnswers(scope, step, step.children, scope.answers, false);
     });
 
-    if (scope.context) {
-      scope.submissionService.submission.score = scope.score;
-      scope.submissionService.blocked = scope.block_submission;
+    for (const key in scope.uploads) {
+      if (!scope.uploads[key].field.enabled) {
+        delete scope.uploads[key];
+      }
+    }
+
+    if (scope.submission) {
+      scope.submission.blocked = scope.block_submission;
     }
   }
 
 
-  isFieldTriggered(parent: any, field: any, answers: Answers | WhistleblowerIdentity, score: number) {
+  isFieldTriggered(parent: any, field: any, answers: Answers | WhistleblowerIdentity, identity_provided: boolean, partOfIdentityQuestion: boolean) {
     let count = 0;
     let i;
 
@@ -254,7 +216,7 @@ export class FieldUtilitiesService {
       return false;
     }
 
-    if (field.triggered_by_score > score) {
+    if (partOfIdentityQuestion && !identity_provided) {
       return false;
     }
 
@@ -290,7 +252,6 @@ export class FieldUtilitiesService {
   }
 
   parseFields(fields: any, parsedFields: any) {
-
     fields.forEach((field: any) =>{
       parsedFields = this.parseField(field, parsedFields);
     });

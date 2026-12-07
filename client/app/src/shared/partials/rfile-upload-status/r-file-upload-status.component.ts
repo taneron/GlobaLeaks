@@ -1,22 +1,20 @@
-import {Component, EventEmitter, Input, Output, inject} from "@angular/core";
+import {Component, inject, input, output} from "@angular/core";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {AppDataService} from "@app/app-data.service";
 import {Transfer} from "@flowjs/ngx-flow";
-import {NgClass, NgStyle} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 import {ByteFmtPipe} from "@app/shared/pipes/byte-fmt.pipe";
 
 @Component({
     selector: "src-rfile-upload-status",
     templateUrl: "./r-file-upload-status.component.html",
     standalone: true,
-    imports: [NgClass, NgStyle, TranslateModule, TranslatorPipe, ByteFmtPipe]
+    imports: [TranslatePipe, ByteFmtPipe]
 })
 export class RFileUploadStatusComponent {
   protected utilsService = inject(UtilsService);
   protected appDataService = inject(AppDataService);
-  @Output() dataToParent: EventEmitter<any> = new EventEmitter<any>();
-  @Input() file: Transfer;
-  @Input() formUploader: boolean;
+  readonly updated = output<string | null>();
+  readonly file = input.required<Transfer>();
+  readonly formUploader = input<boolean>();
 }

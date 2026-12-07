@@ -6,12 +6,30 @@ import copy
 from datetime import datetime
 
 from globaleaks.models import config_desc
-from globaleaks.models.enums import *
-from globaleaks.models.properties import *
+from globaleaks.models.enums import EnumFieldAttrType, EnumFieldInstance, \
+    EnumFieldOptionScoreType, EnumUserRole, EnumVisibility
+from globaleaks.models.properties import JSON, Boolean, CheckConstraint, \
+    Column, DateTime, Enum, ForeignKeyConstraint, Integer, UnicodeText, \
+    UniqueConstraint, declarative_base, declared_attr, uuid4
 from globaleaks.utils.utility import datetime_now, datetime_never, datetime_null
 
 
-class LocalizationEngine(object):
+field_types = [
+  'inputbox',
+  'textarea',
+  'selectbox',
+  'multichoice',
+  'checkbox',
+  'fileupload',
+  'tos',
+  'date',
+  'daterange',
+  'voice',
+  'fieldgroup'
+]
+
+
+class LocalizationEngine:
     """
     This Class can manage all the localized strings inside one ORM object
     """
@@ -23,7 +41,6 @@ class LocalizationEngine(object):
         self._localized_strings = {key: getattr(obj, key) for key in self._localized_keys}
 
     def acquire_multilang_dict(self, obj):
-        self._localized_strings = {}
         self._localized_strings = {key: obj.get(key, '') for key in self._localized_keys}
 
     def singlelang_to_multilang_dict(self, obj, language):
@@ -74,7 +91,7 @@ def get_localized_values(dictionary, obj, keys, language):
 Base = declarative_base()
 
 
-class Model(object):
+class Model:
     """
     Base ORM model
     """
@@ -633,7 +650,7 @@ class _InternalTip(Model):
         return (UniqueConstraint('tid', 'progressive'),
                 UniqueConstraint('tid', 'receipt_hash'),
                 ForeignKeyConstraint(['tid'], ['tenant.id'], ondelete='CASCADE', deferrable=True, initially='DEFERRED'),
-                ForeignKeyConstraint(['context_id'], ['context.id'], ondelete='CASCADE', deferrable=True, initially='DEFERRED'))
+                ForeignKeyConstraint(['context_id'], ['context.id'], deferrable=True, initially='DEFERRED'))
 
 
 class _InternalTipAnswers(Model):
@@ -759,8 +776,9 @@ class _ReceiverTip(Model):
 
     @declared_attr
     def __table_args__(self):
-        return (ForeignKeyConstraint(['receiver_id'], ['user.id'], ondelete='CASCADE', deferrable=True, initially='DEFERRED'),
-                ForeignKeyConstraint(['internaltip_id'], ['internaltip.id'], ondelete='CASCADE', deferrable=True, initially='DEFERRED'))
+        return (UniqueConstraint('internaltip_id', 'receiver_id'),
+                ForeignKeyConstraint(['internaltip_id'], ['internaltip.id'], ondelete='CASCADE', deferrable=True, initially='DEFERRED'),
+                ForeignKeyConstraint(['receiver_id'], ['user.id'], ondelete='CASCADE', deferrable=True, initially='DEFERRED'))
 
 
 class _Redaction(Model):

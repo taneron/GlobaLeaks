@@ -1,12 +1,12 @@
-import {Component} from "@angular/core";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {Component, ChangeDetectionStrategy} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: "src-password-reset-requested",
     templateUrl: "./password-reset-requested.component.html",
     standalone: true,
-    imports: [TranslateModule, TranslatorPipe]
+    imports: [TranslatePipe]
 })
 export class PasswordRequestedComponent {
 

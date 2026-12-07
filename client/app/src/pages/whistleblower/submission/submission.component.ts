@@ -1,4 +1,5 @@
-import {Component, OnInit, QueryList, ViewChild, ViewChildren, inject} from "@angular/core";
+import {Component, OnInit, inject, viewChild, viewChildren} from "@angular/core";
+import {RenderSchedulerService} from "@app/shared/services/render-scheduler.service";
 import {ActivatedRoute} from '@angular/router';
 import {AppDataService} from "@app/app-data.service";
 import {WhistleblowerLoginResolver} from "@app/shared/resolvers/whistleblower-login.resolver";
@@ -10,20 +11,17 @@ import {NgForm, FormsModule} from "@angular/forms";
 import {AppConfigService} from "@app/services/root/app-config.service";
 import {Context, Questionnaire, Receiver} from "@app/models/app/public-model";
 import {Answers} from "@app/models/receiver/receiver-tip-data";
-import {Field} from "@app/models/resolvers/field-template-model";
 import Flow from "@flowjs/flow.js";
 import {TitleService} from "@app/shared/services/title.service";
 import {Router} from "@angular/router";
 import {WhistleblowerSubmissionService} from "@app/pages/whistleblower/whistleblower-submission.service";
-import {NgClass} from "@angular/common";
 import {ContextSelectionComponent} from "../context-selection/context-selection.component";
 import {ReceiverSelectionComponent} from "../receiver-selection/receiver-selection.component";
 import {NgFormChangeDirective} from "@app/shared/directive/ng-form-change.directive";
 import {MarkdownComponent} from "ngx-markdown";
 import {FormComponent} from "../form/form.component";
 import {RFilesUploadStatusComponent} from "@app/shared/partials/rfiles-upload-status/r-files-upload-status.component";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 import {StripHtmlPipe} from "@app/shared/pipes/strip-html.pipe";
 import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
 import {HttpService} from "@app/shared/services/http.service";
@@ -35,9 +33,10 @@ import {firstValueFrom} from "rxjs";
     templateUrl: "./submission.component.html",
     providers: [SubmissionService],
     standalone: true,
-    imports: [ContextSelectionComponent, FormsModule, NgClass, ReceiverSelectionComponent, NgFormChangeDirective, MarkdownComponent, FormComponent, RFilesUploadStatusComponent, TranslateModule, TranslatorPipe, StripHtmlPipe, OrderByPipe]
+    imports: [ContextSelectionComponent, FormsModule, ReceiverSelectionComponent, NgFormChangeDirective, MarkdownComponent, FormComponent, RFilesUploadStatusComponent, TranslatePipe, StripHtmlPipe, OrderByPipe]
 })
 export class SubmissionComponent implements OnInit {
+  private renderScheduler = inject(RenderSchedulerService);
   private route = inject(ActivatedRoute);
   protected whistleblowerSubmissionService = inject(WhistleblowerSubmissionService);
   private titleService = inject(TitleService);
@@ -45,26 +44,23 @@ export class SubmissionComponent implements OnInit {
   private appConfigService = inject(AppConfigService);
   private whistleblowerLoginResolver = inject(WhistleblowerLoginResolver);
   protected authenticationService = inject(AuthenticationService);
-  private appDataService = inject(AppDataService);
+  protected appDataService = inject(AppDataService);
   private utilsService = inject(UtilsService);
   private fieldUtilitiesService = inject(FieldUtilitiesService);
   private httpService = inject(HttpService);
   private cryptoService = inject(CryptoService);
-  submissionService = inject(SubmissionService);
+  submission = inject(SubmissionService);
 
-  @ViewChild("submissionForm") public submissionForm: NgForm;
-  @ViewChildren("stepForm") stepForms: QueryList<NgForm>;
-
+  public readonly submissionForm = viewChild<NgForm>("submissionForm");
+  readonly stepForms = viewChildren<NgForm>("stepForm");
   _navigation = -1;
   answers: Answers = {};
-  identity_provided = false;
-  context_id = "";
   context: Context | undefined = undefined;
   receiversOrderPredicate: string;
   validate: boolean[] = [];
   score = 0;
   done: boolean;
-  uploads: { [key: string]: any } = {};
+  uploads: Record<string, any> = {};
   questionnaire: Questionnaire;
   contextsOrderPredicate: string = this.appDataService.public.node.show_contexts_in_alphabetical_order ? "name" : "order";
   selectable_contexts: Context[];
@@ -76,7 +72,7 @@ export class SubmissionComponent implements OnInit {
 
   constructor() {
     this.selectable_contexts = [];
-    this.receivedData = this.submissionService.getSharedData();
+    this.receivedData = this.submission.getSharedData();
 
     this.appConfigService.setPage("submissionpage");
     this.whistleblowerLoginResolver.resolve()
@@ -91,7 +87,7 @@ export class SubmissionComponent implements OnInit {
   }
 
   firstStepIndex() {
-    return this.submissionService.context.allow_recipients_selection ? -1 : 0;
+    return this.submission.context.allow_recipients_selection ? -1 : 0;
   };
 
   prepareSubmission(context: any) {
@@ -101,12 +97,12 @@ export class SubmissionComponent implements OnInit {
 
     this.context = context;
     this.questionnaire = context.questionnaire;
-    this.submissionService.create(context.id);
+    this.submission.create(context.id);
     this.fieldUtilitiesService.onAnswersUpdate(this);
     this.utilsService.scrollToTop();
 
     this.show_steps_navigation_bar = this.context?.allow_recipients_selection || this.questionnaire.steps.length > 1;
-    this.receiversOrderPredicate = this.submissionService.context.show_receivers_in_alphabetical_order ? "name" : "";
+    this.receiversOrderPredicate = this.submission.context.show_receivers_in_alphabetical_order ? "name" : "";
 
     if (this.context?.allow_recipients_selection) {
       this.navigation = -1;
@@ -116,10 +112,10 @@ export class SubmissionComponent implements OnInit {
   }
 
   selectable() {
-    if (this.submissionService.context.maximum_selectable_receivers === 0) {
+    if (this.submission.context.maximum_selectable_receivers === 0) {
       return true;
     }
-    return Object.keys(this.submissionService.selected_receivers).length < this.submissionService.context.maximum_selectable_receivers;
+    return Object.keys(this.submission.selected_receivers).length < this.submission.context.maximum_selectable_receivers;
   };
 
   switchSelection(receiver: Receiver) {
@@ -127,10 +123,10 @@ export class SubmissionComponent implements OnInit {
       return;
     }
 
-    if (this.submissionService.selected_receivers[receiver.id]) {
-      delete this.submissionService.selected_receivers[receiver.id];
+    if (this.submission.selected_receivers[receiver.id]) {
+      delete this.submission.selected_receivers[receiver.id];
     } else if (this.selectable()) {
-      this.submissionService.selected_receivers[receiver.id] = true;
+      this.submission.selected_receivers[receiver.id] = true;
     }
   };
 
@@ -139,18 +135,19 @@ export class SubmissionComponent implements OnInit {
   }
 
   initializeSubmission() {
-    let context = null;
-
     this.selectable_contexts = this.appDataService.public.contexts.filter(context => !context.hidden);
 
     if (this.appDataService.context_id) {
-      context = this.appDataService.public.contexts.find(context => context.id === this.appDataService.context_id);
+      // A context identifier addresses a specific context, possibly one that is
+      // hidden from the public listing. Resolve it on demand: knowledge of the
+      // identifier is the capability granting access to such contexts.
+      this.appConfigService.loadContext(this.appDataService.context_id).subscribe(context => {
+        if (context) {
+          this.prepareSubmission(context);
+        }
+      });
     } else if (this.selectable_contexts.length === 1) {
-      context = this.selectable_contexts[0];
-    }
-
-    if (context) {
-      this.prepareSubmission(context);
+      this.prepareSubmission(this.selectable_contexts[0]);
     }
   }
 
@@ -189,7 +186,7 @@ export class SubmissionComponent implements OnInit {
   };
 
   areReceiversSelected() {
-    return Object.keys(this.submissionService.selected_receivers).length > 0 || Object.keys(this.submissionService.override_receivers).length > 0;
+    return Object.keys(this.submission.selected_receivers).length > 0 || Object.keys(this.submission.override_receivers).length > 0;
   };
 
   hasNextStep() {
@@ -201,7 +198,7 @@ export class SubmissionComponent implements OnInit {
     if (this.questionnaire) {
 
       for (let i = 0; i < this.questionnaire.steps.length; i++) {
-        if (this.fieldUtilitiesService.isFieldTriggered(null, this.questionnaire.steps[i], this.answers, this.score)) {
+        if (this.fieldUtilitiesService.isFieldTriggered(null, this.questionnaire.steps[i], this.answers, this.submission.submission.identity_provided, false)) {
           last_enabled = i;
         }
       }
@@ -211,16 +208,7 @@ export class SubmissionComponent implements OnInit {
   };
 
   uploading() {
-    let uploading = false;
-    if (this.uploads && this.done) {
-      for (const key in this.uploads) {
-        if (this.uploads[key].flowJs && this.uploads[key].flowJs.isUploading()) {
-          uploading = true;
-        }
-      }
-    }
-
-    return uploading;
+    return this.done && this.utilsService.isUploading(this.uploads);
   }
 
   calculateEstimatedTime() {
@@ -275,9 +263,9 @@ export class SubmissionComponent implements OnInit {
   }
 
   completeSubmission() {
-    this.receivedData = this.submissionService.getSharedData();
+    this.receivedData = this.submission.getSharedData();
     if (this.receivedData !== null && this.receivedData !== undefined && this.receivedData.length > 0) {
-       this.receivedData.forEach((item :Flow)=> {
+       this.receivedData.forEach((item: Flow)=> {
         item.upload();
        });
     }
@@ -289,20 +277,14 @@ export class SubmissionComponent implements OnInit {
       return;
     }
 
-    this.submissionService.submission.answers = this.answers;
+    this.submission.submission.answers = this.answers;
 
     this.utilsService.resumeFileUploads(this.uploads);
     this.done = true;
 
-    const intervalId = setInterval(async () => {
-      if (this.uploads) {
-        for (const key in this.uploads) {
-
-          if (this.uploads[key].flowFile && this.uploads[key].flowFile.isUploading()) {
-            return;
-          }
-        }
-      }
+    const intervalId = setInterval(() => {
+      // Upload progress is polled outside change detection: render it.
+      this.renderScheduler.schedule();
 
       if (this.uploading()) {
         return;
@@ -310,32 +292,38 @@ export class SubmissionComponent implements OnInit {
 
       clearInterval(intervalId);
 
-      this.authenticationService.session.receipt = this.cryptoService.generateReceipt();
-
-      const res = await firstValueFrom(this.httpService.requestAuthType(JSON.stringify({'username': "" /* whistleblower */ })));
-
-      if (res.type == 'key') {
-        this.appDataService.updateShowLoadingPanel(true);
-        this.submissionService.submission.receipt = await this.cryptoService.hashArgon2(this.authenticationService.session.receipt, res.salt);
-        this.appDataService.updateShowLoadingPanel(false);
-      } else {
-        this.submissionService.submission.receipt = this.authenticationService.session.receipt;
-      }
-
-      this.submissionService.submit().subscribe({
-        next: (response) => {
-          this.router.navigate(["/"]).then();
-          this.titleService.setPage("receiptpage");
-        }
-      });
+      void this.finalizeSubmission();
     }, 1000);
+  }
+
+  private async finalizeSubmission() {
+    const receipt = this.cryptoService.generateReceipt();
+
+    const res = await firstValueFrom(this.httpService.requestAuthType(JSON.stringify({'username': "" /* whistleblower */ })));
+
+    if (res.type == 'key') {
+      this.appDataService.updateShowLoadingPanel(true);
+      this.submission.submission.receipt = await this.cryptoService.hashArgon2(receipt, res.salt);
+      this.appDataService.updateShowLoadingPanel(false);
+    } else {
+      this.submission.submission.receipt = receipt;
+    }
+
+    this.authenticationService.session.receipt = receipt;
+
+    this.submission.submit().subscribe({
+      next: () => {
+        this.router.navigate(["/"]).then();
+        this.titleService.setPage("receiptpage");
+      }
+    });
   }
 
   runValidation() {
     this.validate[this.navigation] = true;
     this.areReceiversSelectedValue = this.areReceiversSelected();
 
-    if (this.submissionService.context.allow_recipients_selection && !this.areReceiversSelectedValue) {
+    if (this.submission.context.allow_recipients_selection && !this.areReceiversSelectedValue) {
       this.navigation = -1;
     }
 
@@ -343,8 +331,9 @@ export class SubmissionComponent implements OnInit {
   }
 
   resetForm() {
-    if (this.submissionForm) {
-      this.submissionForm.reset();
+    const submissionForm = this.submissionForm();
+    if (submissionForm) {
+      submissionForm.reset();
     }
   }
 

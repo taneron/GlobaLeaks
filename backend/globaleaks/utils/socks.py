@@ -9,6 +9,7 @@
 #
 # code concept from https://github.com/habnabit/txsocksx
 
+import contextlib
 import struct
 
 from twisted.internet import defer, interfaces
@@ -89,10 +90,8 @@ class SOCKS5ClientProtocol(ProtocolWrapper):
         self.transport.write(struct.pack("!BBBBB", 5, 1, 0, 3, len(self._host)) + self._host + struct.pack("!H", self._port))
         self.wrappedProtocol.makeConnection(self)
 
-        try:
+        with contextlib.suppress(defer.AlreadyCalledError):
             self._connectedDeferred.callback(self.wrappedProtocol)
-        except Exception:
-            pass
 
         self.state = 1
 
@@ -131,10 +130,7 @@ class SOCKS5ClientFactory(WrappingFactory):
         pass
 
     def unregisterProtocol(self, p):
-        try:
-            del self.protocols[p]
-        except Exception:
-            pass
+        self.protocols.pop(p, None)
 
     def _cancel(self, d):
         self.proto.sender.transport.abortConnection()
@@ -142,7 +138,7 @@ class SOCKS5ClientFactory(WrappingFactory):
 
 
 @implementer(interfaces.IStreamClientEndpoint)
-class SOCKS5ClientEndpoint(object):
+class SOCKS5ClientEndpoint:
     def __init__(self, host, port, proxyEndpoint):
         self.host = host
         self.port = port
@@ -154,7 +150,7 @@ class SOCKS5ClientEndpoint(object):
 
 
 @implementer(interfaces.IStreamClientEndpoint)
-class TLSWrapClientEndpoint(object):
+class TLSWrapClientEndpoint:
     _wrapper = tls.TLSMemoryBIOFactory
 
     def __init__(self, contextFactory, wrappedEndpoint):
@@ -173,12 +169,14 @@ _Agent = Agent
 
 
 @implementer(IAgentEndpointFactory, IAgent)
-class SOCKS5Agent(object):
+class SOCKS5Agent:
     endpointFactory = SOCKS5ClientEndpoint
     _tlsWrapper = TLSWrapClientEndpoint
 
-    def __init__(self, reactor, contextFactory=BrowserLikePolicyForHTTPS(),
+    def __init__(self, reactor, contextFactory=None,
                  connectTimeout=None, bindAddress=None, pool=None, proxyEndpoint=None, endpointArgs=None):
+        if contextFactory is None:
+            contextFactory = BrowserLikePolicyForHTTPS()
         if endpointArgs is None:
             endpointArgs = {}
         if not IPolicyForHTTPS.providedBy(contextFactory):

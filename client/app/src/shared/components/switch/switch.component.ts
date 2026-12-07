@@ -1,18 +1,18 @@
-import {Component, Input, Output, EventEmitter} from '@angular/core';
+import {Component, input, model, output, ChangeDetectionStrategy} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {TranslateModule} from '@ngx-translate/core';
-import {TranslatorPipe} from '@app/shared/pipes/translate';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'app-switch',
     templateUrl: './switch.component.html',
     standalone: true,
-    imports: [FormsModule, TranslateModule, TranslatorPipe]
+    imports: [FormsModule, TranslatePipe]
 })
 export class SwitchComponent {
-  @Input() label: string = 'Switch';
-  @Input() isChecked: boolean = false;
-  @Input() can_upload_files:boolean
-  @Output() switchChange = new EventEmitter<boolean>();
+  readonly label = input('Switch');
+  readonly isChecked = input(false);
+  readonly can_upload_files = model<boolean>();
+  readonly switchChange = output<boolean>();
 
 }

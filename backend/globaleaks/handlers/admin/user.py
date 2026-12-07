@@ -8,12 +8,14 @@ from globaleaks.handlers.user import parse_pgp_options, \
                                      user_serialize_user
 from globaleaks.handlers.user.reset_password import db_generate_password_reset_token
 from globaleaks.models import fill_localized_keys
+from globaleaks.models.config import db_get_protected_users
 from globaleaks.orm import db_del, db_get, db_log, transact, tw
 from globaleaks.rest import errors, requests
+from globaleaks.sessions import Sessions
 from globaleaks.state import State
 from globaleaks.transactions import db_get_user
 from globaleaks.utils.crypto import GCE, generateRandomPassword, sha256
-from globaleaks.utils.utility import datetime_now, datetime_null, uuid4
+from globaleaks.utils.utility import datetime_null, uuid4
 
 
 def db_create_user(session, tid, user_session, request, language):
@@ -76,6 +78,7 @@ def db_create_user(session, tid, user_session, request, language):
 
     if request.get('send_activation_link', False):
         token = db_generate_password_reset_token(session, user)
+        db_log(session, tid=tid, type='send_password_reset_email', user_id=user_session.user_id, object_id=user.id)
     else:
         token = None
 
@@ -88,7 +91,7 @@ def db_create_user(session, tid, user_session, request, language):
         user.crypto_bkp_key, user.crypto_rec_key = GCE.generate_recovery_key(cc)
 
         if user_session and token:
-            set_tmp_key(user_session, user, token, cc)
+            set_tmp_key(session, user_session, user, token, cc)
 
     if not crypto_escrow_pub_key_tenant_1 and not crypto_escrow_pub_key_tenant_n:
         return user
@@ -103,8 +106,9 @@ def db_create_user(session, tid, user_session, request, language):
 
 
 def db_delete_user(session, tid, user_session, user_id):
-    current_user = db_get(session, models.User, models.User.id == user_session.user_id)
-    user_to_be_deleted = db_get(session, models.User, models.User.id == user_id)
+    db_get(session, models.User, models.User.id == user_session.user_id)
+
+    user_to_be_deleted = db_get(session, models.User, (models.User.tid == tid, models.User.id == user_id))
 
     if user_session.user_id == user_id:
         # Prevent users to delete themeselves
@@ -112,8 +116,16 @@ def db_delete_user(session, tid, user_session, user_id):
     elif user_to_be_deleted.crypto_escrow_prv_key and not user_session.ek:
         # Prevent users to delete privileged users when escrow keys could be invalidated
         raise errors.ForbiddenOperation
+    elif user_to_be_deleted.id in db_get_protected_users(session, tid):
+        # Prevent deletion of protected users
+        raise errors.ForbiddenOperation
 
     db_del(session, models.User, (models.User.tid == tid, models.User.id == user_id))
+
+    # Revoke the deleted user's active sessions (self-deletion is already
+    # prevented above, so this never affects the operator's own session).
+    Sessions.revoke(tid, user_id)
+
     db_log(session, tid=tid, type='delete_user', user_id=user_session.user_id, object_id=user_id)
 
 
@@ -146,6 +158,11 @@ def db_admin_update_user(session, tid, user_session, user_id, request, language)
     """
     fill_localized_keys(request, models.User.localized_keys, language)
 
+    protected_users = db_get_protected_users(session, tid)
+    if user_id in protected_users and user_session.user_id not in protected_users:
+        # Prevent non-protected operators from editing protected users
+        raise errors.ForbiddenOperation
+
     user = db_get_user(session, tid, user_id)
     user.can_redact_information = request['can_redact_information']
     user.can_mask_information = request['can_mask_information']
@@ -162,6 +179,12 @@ def db_admin_update_user(session, tid, user_session, user_id, request, language)
     parse_pgp_options(user, request)
 
     user.update(request)
+
+    # Revoke the target user's active sessions so that the reconfiguration
+    # (e.g. account disabling or role change) takes effect immediately rather
+    # than after idle session expiration; never revoke the operator's own.
+    if user_session.user_id != user_id:
+        Sessions.revoke(tid, user_id)
 
     return user_serialize_user(session, user, language)
 
@@ -231,4 +254,6 @@ class UserInstance(BaseHandler):
         """
         Delete the specified user.
         """
+        self.check_confirmation()
+
         return tw(db_delete_user, self.request.tid, self.session, user_id)

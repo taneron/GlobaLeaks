@@ -27,9 +27,11 @@ subdomain_regexp_or_empty = r'^[0-9a-z\-]+$|^$'
 url_regexp = r'^https?:\/\/([0-9a-z\-]+)\.([^\n])*$'
 url_regexp_or_empty = r'^https?:\/\/([0-9a-z\-]+)\.([^\n])*$|^$'
 tip_operation_regexp = r'^(postpone|set)$'
+token_regexp = r'^[a-f0-9]{64}$'
 short_text_regexp = r'^.{1,255}$'
 short_text_regexp_or_empty = r'^.{0,255}$'
 languages_list_regexp = r'^([a-zA-Z-]+)?(,\s*[a-zA-Z-]+)*$'
+homepage_regexp = r'^/(submission)?$'
 
 field_instance_regexp = (r'^('
                          'instance|'
@@ -120,7 +122,6 @@ SubmissionDesc = {
     'receivers': [uuid_regexp],
     'identity_provided': bool,
     'answers': dict,
-    'score': int,
     'receipt': str
 }
 
@@ -171,6 +172,12 @@ CommentDesc = {
     'visibility': str
 }
 
+InsertedReportDesc = {
+    'context_id': uuid_regexp,
+    'answers': dict,
+    'receipt': str
+}
+
 OpsDesc = {
     'operation': str,
     'args': dict,
@@ -200,11 +207,11 @@ AdminNodeDesc = {
     'footer_whistleblowing_policy': str,
     'disclaimer_text': str,
     'rootdomain': hostname_regexp_or_empty,
+    'homepage': homepage_regexp,
     'whistleblowing_question': str,
     'whistleblowing_button': str,
     'languages_enabled': [str],
     'languages_supported': list,
-    'timezone': int,
     'default_language': str,
     'default_questionnaire': str,
     'maximum_filesize': int,
@@ -239,7 +246,6 @@ AdminNodeDesc = {
     'log_level': str,
     'log_accesses_of_internal_users': bool,
     'two_factor': bool,
-    'encryption': bool,
     'adminonly': bool,
     'custom_support_url': url_regexp_or_empty,
     'pgp': bool,
@@ -325,7 +331,6 @@ AdminFieldDesc = {
     'attrs': dict,
     'options': [AdminFieldOptionDesc],
     'children': list,
-    'triggered_by_score': int,
     'triggered_by_options': list
 }
 
@@ -341,7 +346,6 @@ AdminStepDesc = {
     'children': [AdminFieldDesc],
     'questionnaire_id': key_regexp_or_empty,
     'order': int,
-    'triggered_by_score': int,
     'triggered_by_options': list
 }
 
@@ -498,12 +502,12 @@ WizardDesc = {
     'admin_username': str,
     'admin_name': str,
     'admin_password': str,
-    'admin_mail_address': str,
+    'admin_mail_address': email_regexp_or_empty,
     'admin_escrow': bool,
     'receiver_username': str,
     'receiver_name': str,
     'receiver_password': str,
-    'receiver_mail_address': str,
+    'receiver_mail_address': email_regexp_or_empty,
     'profile': r'^(default)$',
     'skip_admin_account_creation': bool,
     'skip_recipient_account_creation': bool,
@@ -527,7 +531,6 @@ SignupDesc = {
 
 SupportDesc = {
     'mail_address': email_regexp,
-    'url': url_regexp_or_empty,
     'text': str
 }
 
@@ -536,7 +539,7 @@ PasswordReset1Desc = {
 }
 
 PasswordReset2Desc = {
-    'reset_token': str,
+    'reset_token': token_regexp,
     'recovery_key': str,
     'auth_code': str
 }

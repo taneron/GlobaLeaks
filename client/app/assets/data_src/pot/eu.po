@@ -23,13 +23,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Jose Manuel Diaz Bossini, 2023\n"
-"Language-Team: Basque (http://app.transifex.com/otf/globaleaks/language/eu/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Basque <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/eu/>\n"
+"Language: eu\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: eu\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -54,14 +57,12 @@ msgid "Access requested"
 msgstr "Sarbidea eskatu da"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Salatzailearen identitatera sarbidea eskatu zaio jagoleari."
 
 msgid "Account recovery key"
 msgstr "Kontua berreskuratzeko kodea:"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Jarduerak"
@@ -108,16 +109,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Hartzaileei salaketak ezabatzen utzi"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Salatzaileari salaketari eranskin gehiago gehitzea ahalbidetu"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Salatzaileei iruzkinak idaztea ahalbidetu"
 
 msgid "Allow users to sign up"
 msgstr "Utzi erabiltzaileei erregistratzen"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Ahalbidetu salatzaileek haien hartzaileak hautatzea"
 
 msgid "Allowed IP addresses"
@@ -177,7 +178,7 @@ msgstr "Baimena"
 msgid "Authorize"
 msgstr "Baimendu"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Salatzailearen identitatera sarbidea baimendu "
 
 msgid "Authorized"
@@ -340,7 +341,7 @@ msgstr "Ukatua"
 msgid "Deny"
 msgstr "Ukatu"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Salatzailearen identitatera sarbidea ukatu "
 
 msgid "Description"
@@ -463,6 +464,9 @@ msgstr "Gaitua"
 msgid "Enter a name for the copy"
 msgstr "Idatzi izena kopiarentzat"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Sartu autentifikazio kodea bi urratsetan"
 
@@ -529,7 +533,7 @@ msgstr "Kode fiskala"
 msgid "Footer"
 msgstr "Orriaren oina"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -584,7 +588,7 @@ msgstr "Eman sarbidea"
 msgid "Group of questions"
 msgstr "Galdera-sorta"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Aurkeztu duzu salaketa? Sartu jarraipenerako kodea."
 
 msgid "Hidden"
@@ -599,6 +603,7 @@ msgstr "Altua"
 msgid "Hint"
 msgstr "Iradokizuna"
 
+#, fuzzy
 msgid "Home"
 msgstr "Nagusia"
 
@@ -710,6 +715,9 @@ msgstr "Plataforma Tor gabe irisgarria izateari uztea"
 
 msgid "License"
 msgstr "Lizentzia"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Erregistratu barne-erabiltzaileen sarbideak"
@@ -862,6 +870,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Hartzaile batek edo gehiagok ez du egin lehenengo saio-hasiera. Horrek esan nahi du ezingo dutela salaketarik kudeatu."
 
+msgid "Open"
+msgstr "Ireki"
+
 msgid "Opened"
 msgstr "Irekita"
 
@@ -958,7 +969,7 @@ msgstr "Galdera-sorta"
 msgid "Question templates"
 msgstr "Galderen txantiloia"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Salatzaile potentzialei egiteko galdera"
 
 msgid "Questionnaire"
@@ -972,6 +983,9 @@ msgstr "Galdekizunak"
 
 msgid "Questions"
 msgstr "Galderak"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -1009,7 +1023,7 @@ msgstr "Adierazpen erregularra"
 msgid "Regular expression validator"
 msgstr "Esamolde erregularren balioztatzailea"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Arren, gorde kode hau, aurrerago zure salaketaren egoeran sartzeko beharko duzu."
 
 msgid "Reminder date"
@@ -1039,7 +1053,7 @@ msgstr "Salaketa baten egoerak"
 msgid "Reports"
 msgstr "Salaketak"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Salatzailearen identitatera sarbidea eskatu "
 
 msgid "Request date"
@@ -1084,7 +1098,7 @@ msgstr "Baliabidea ez da aurkitu"
 msgid "Restrict access to specific IP addresses"
 msgstr "Sarbidea IP helbide zehatzei murriztu"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1258,7 +1272,13 @@ msgstr "Salaketak jasotzea desgaituta"
 msgid "Submit"
 msgstr "Entregatu"
 
+msgid "Submit a report"
+msgstr "Aurkeztu salaketa."
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1332,10 +1352,13 @@ msgid ""
 "deselected:"
 msgstr "Hurrengo hartzaileek zure txostena jasoko dute eta ezingo dira deshautatuak izan:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Hurrengo prozedurak urratsez urrats eramango zaitu salaketak jasotzeko plataforma sortzeko."
+msgstr ""
+"Hurrengo prozedurak urratsez urrats eramango zaitu salaketak jasotzeko "
+"plataforma sortzeko."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1368,7 +1391,7 @@ msgstr "Sartutako berreskuratzeko kodea ez da balizkoa."
 msgid "The provided reset token is invalid or expired."
 msgstr "Emandako token baliogabetua edo iraungi du."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Kodea baliogabetu da edo salaketak iraungi du"
 
 msgid "The specified input is not valid."
@@ -1392,10 +1415,10 @@ msgstr "Erabiltzaileak nahitaez aldatu beharko du pasahitza hurrengoan saioa has
 msgid "The validation link is either incorrect or has expired."
 msgstr "Balioztatzeko esteka okerra da edo iraungi du."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Salatzaileak irakurri du azken eguneratzea. "
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Salatzaileak ez du irakurri azken eguneratzea. "
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1482,8 +1505,8 @@ msgid "Use as default"
 msgstr "Lehenetsi gisa erabili"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Erabili 16 digituko kodea saioa hasteko. Bidaliko dizkizugun mezu guztiak ikusi eta informazio osagarria gehitzea ahalbidetuko dizu."
 
 msgid "Use the first site for administrative purposes only"
@@ -1534,12 +1557,17 @@ msgstr "Fitxategiak igotzen bukatzearen zain."
 msgid "Warning"
 msgstr "Oharra"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Aukera hau hautatzea gomendatzen dugu hartzaileek haien pasahitzak galduz gero datuak galtzea saihestu nahi bada. Bestetik, hobe da ez erabiltzea hartzaileei salaketetan sartzea bakarrik utziko zaien sistema bat ezarri nahi bada."
+msgstr ""
+"Aukera hau hautatzea gomendatzen dugu hartzaileek haien pasahitzak galduz "
+"gero datuak galtzea saihestu nahi bada. Bestetik, hobe da ez erabiltzea "
+"hartzaileei salaketetan sartzea bakarrik utziko zaien sistema bat ezarri "
+"nahi bada."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1557,10 +1585,10 @@ msgstr "Ahula"
 msgid "Welcome!"
 msgstr "Ongi etorri!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Salatzailea"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Salatzailearen azken sarrera"
 
 msgid "Whistleblowing Policy"
@@ -1580,7 +1608,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Zerbitzarira modu ez anonimoan ari zara konektatzen, eta zerbitzari honek entrega anonimoak bakarrik erabil ditzake"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1606,6 +1634,7 @@ msgstr "Zure helbide elektroniko berria balioztatu dugu."
 msgid "Your report was successful."
 msgstr "Zure salaketa behar bezala aurkeztu da."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Salaketak jasotzeko plataforma ia prest dago!"
 
@@ -1629,9 +1658,6 @@ msgstr "Arren, zenbakiak bakarrik sartu."
 
 msgid "seconds"
 msgstr "segundo"
-
-msgid "File a report"
-msgstr "Aurkeztu salaketa."
 
 msgid "Select a reporting channel:"
 msgstr "Hautatu salaketen kanala:"
@@ -1748,6 +1774,7 @@ msgstr "Adeitasunez,"
 msgid "Account activation"
 msgstr "Kontua aktibatzea"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Salatzaileen plataforma hemen dago orain erabilgarri:"
 
@@ -1762,22 +1789,6 @@ msgstr "Plataforma automatikoki ezabatuko da:"
 
 msgid "Access instructions"
 msgstr "Sartzeko jarraibideak"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Azken aldian detektatutako jardueren kopurua ohikoa baino handiagoa dela dirudi."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Eraso baten adierazlea izan daiteke (esaterako, zure zerbitzarian flood eraso baten ondorioz) edo zure proiektuaren gehiegizko erabileraren ondorioz."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Aztertu gaia legitimoa den ala ez jakiteko."
-
-msgid "The activities with unusual stats are:"
-msgstr "Ezohiko estatistikak dituzten jarduerak hauek dira:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1798,14 +1809,6 @@ msgid ""
 msgstr "GlobaLeaks teknologiak zerbaitek zure arreta behar duenean abisua bidaliko dizu zerbitzariaren egoera egiaztatuko duen osagaiaren bitartez."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Gehiago jakiteko, hasi saioa Administrazioaren interfazean eta irakurri “Sistemaren estatistikak” eta “Anomaliak” atalak."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Anomalia hauteman da {NodeName} atalean"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Posta honen bidez hurrengo erabiltzaileen PGP gakoa iraungiko duela edo iraungi duela jakinarazi nahi dugu:"
@@ -1818,6 +1821,7 @@ msgstr "Baliozko PGP gakorik gabe, sistemak ezingo dizu jakinarazpen zifraturik 
 msgid "PGP key expiration alert"
 msgstr "PGP gakoaren iraungitze abisua"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Salatzaileentzako leku berri bat erregistratu da."
 
@@ -1833,6 +1837,7 @@ msgstr "Izena: {Name}"
 msgid "Email: {Email}"
 msgstr "Posta elektronikoa: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Salatzaileentzako leku berria erregistratu da."
 
@@ -1870,6 +1875,7 @@ msgstr "Nork: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Data: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Nork: Salatzailea"
 
@@ -1911,42 +1917,50 @@ msgstr "Saiatzen jarraituko du sistemak."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Akatsa HTTPS ziurtagiria berritzean."
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Posta elektroniko honen bidez jagoleak {TipNum} salaketarentzat informatzailearen nortasuna atzitzeko baimena eman dizula jakinarazten dizugu."
+msgstr ""
+"Posta elektroniko honen bidez jagoleak {TipNum} salaketarentzat "
+"informatzailearen nortasuna atzitzeko baimena eman dizula jakinarazten "
+"dizugu."
 
 msgid "The report can be accessed at:"
 msgstr "Hemendik sar zaitezke salaketan:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Salatzailearen identitatera sarbidea baimendu da"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Posta elektroniko honen bidez jagoleak {TipNum} salaketarentzat informatzailearen nortasuna atzitzeko baimena ematen ez dizula jakinarazten dizugu."
+msgstr ""
+"Posta elektroniko honen bidez jagoleak {TipNum} salaketarentzat "
+"informatzailearen nortasuna atzitzeko baimena ematen ez dizula jakinarazten "
+"dizugu."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Salatzailearen identitatera sarbidea ukatu da"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Posta elektroniko honen bidez hartzaileak {TipNum} salaketarentzat informatzailearen nortasuna atzitzeko baimena eskatu duela jakinarazten dizugu."
 
 msgid "The request can be accessed at:"
 msgstr "Eskaera hemendik ikus daiteke:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Salatzaile baten nortasuna atzitzeko eskaera berria"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Posta elektroniko honen bitartez jakinarazi nahi dizugu {TipNum} salaketaren salatzaileak bere nortasuna jakinarazi duela."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Salatzaileak bere nortasuna eman du"
 
 msgid ""
@@ -2050,3 +2064,6 @@ msgstr "Betekizuna:{Role}"
 
 msgid "Password: {Password}"
 msgstr "Pasahitza:{Password}"
+
+msgid "Reset password"
+msgstr "Berrezarri pasahitza"

@@ -8,20 +8,23 @@
 # Jorma Karvonen <karvonen.jorma@gmail.com>, 2015,2017,2020
 # Juha Nurmi <juha.nurmi@ahmia.fi>, 2015
 # Max Moiseev <max.moiseev@chamber.fi>, 2020-2023
-# Panu Ahvenharju, 2018-2020,2023
+# c68cd8eebf2051c348a211c1465b3e77_a80bbd6, 2018-2020,2023
 # Ricky Tigg, 2022
 # Ricky Tigg, 2022
 # Sami Kuusisto <sami@6sto.com>, 2015
+# Tiina Salmi, 2025
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Eva Simonsson, 2020-2021,2023-2024\n"
-"Language-Team: Finnish (http://app.transifex.com/otf/globaleaks/language/fi/)\n"
+"PO-Revision-Date: 2026-06-25 13:07+0000\n"
+"Last-Translator: eva <eva@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Finnish <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/fi/>\n"
+"Language: fi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: fi\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -40,20 +43,18 @@ msgid "Access control"
 msgstr "Sisäänpääsyn valvonta"
 
 msgid "Access date"
-msgstr ""
+msgstr "Pääsypäivämäärä"
 
 msgid "Access requested"
 msgstr "Sisäänpääsy pyydetty"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Valvojalle on lähetetty pyyntö ilmoittajan henkilötietoihin pääsemiseksi."
 
 msgid "Account recovery key"
 msgstr "Tilin palautusavain"
-
-msgid "Act on behalf of a whistleblower"
-msgstr "Toimi ilmoittajan puolesta"
 
 msgid "Activities"
 msgstr "Tapahtumat"
@@ -71,7 +72,7 @@ msgid "Add new question"
 msgstr "Lisää uusi kysymys"
 
 msgid "Add new questionnaire"
-msgstr "Lisää uusi vihjelomake"
+msgstr "Lisää uusi ilmoituslomake"
 
 msgid "Add question from template"
 msgstr "Lisää kysymys mallipohjasta"
@@ -80,7 +81,7 @@ msgid "Addition"
 msgstr "Lisäys"
 
 msgid "Additional questionnaire"
-msgstr "Täydentävä vihjelomake"
+msgstr "Täydentävä ilmoituslomake"
 
 msgid "Address"
 msgstr "Osoite"
@@ -100,16 +101,16 @@ msgstr "Salli vastaanottajan muokata vanhentumispäivää"
 msgid "Allow the recipient to delete reports"
 msgstr "Salli vastaanottajan poistaa raportteja"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Anna ilmoittajan lisätä liitteitä"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Anna ilmoittajan kirjoittaa kommentteja"
 
 msgid "Allow users to sign up"
 msgstr "Salli käyttäjien rekisteröityä"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Anna ilmoittajien valita vastaanottajansa"
 
 msgid "Allowed IP addresses"
@@ -119,7 +120,7 @@ msgid "An update is available:"
 msgstr "Uusi ohjelmistoversio saatavilla:"
 
 msgid "Analyst"
-msgstr ""
+msgstr "Analyytikko"
 
 msgid "Anomalies"
 msgstr "Poikkeamat"
@@ -169,7 +170,7 @@ msgstr "Valtuutus"
 msgid "Authorize"
 msgstr "Valtuuta"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Valtuuta pääsy ilmoittajan henkilöllisyyteen"
 
 msgid "Authorized"
@@ -332,8 +333,8 @@ msgstr "Kielletty"
 msgid "Deny"
 msgstr "Kiellä"
 
-msgid "Deny access to the whistleblower's identity"
-msgstr "Estä pääsy vihjeenantajan henkilöllisyyteen"
+msgid "Deny access to the reporting person's identity"
+msgstr "Estä pääsy ilmoittajan henkilöllisyyteen"
 
 msgid "Description"
 msgstr "Kuvaus"
@@ -366,7 +367,7 @@ msgid "Disable notifications to recipients"
 msgstr "Poista käytöstä ilmoitukset vastaanottajille"
 
 msgid "Disable submissions"
-msgstr "Poista vihjeiden lähettäminen käytöstä"
+msgstr "Poista ilmoitusten lähettäminen käytöstä"
 
 msgid "Disable the privacy panel"
 msgstr "Poista tietosuojapaneeli käytöstä"
@@ -455,6 +456,9 @@ msgstr "Käytössä"
 msgid "Enter a name for the copy"
 msgstr "Anna kopiolle nimi"
 
+msgid "Enter a report"
+msgstr "Toimi ilmoittajan puolesta"
+
 msgid "Enter the two factor authentication code"
 msgstr "Syötä kaksivaiheinen todennuskoodi"
 
@@ -521,7 +525,7 @@ msgstr "Verotunnus"
 msgid "Footer"
 msgstr "Alatunniste"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr "Turvallisuussyistä koodi on vaihdettava."
 
 msgid ""
@@ -576,7 +580,7 @@ msgstr "Käyttöoikeuden myöntäminen"
 msgid "Group of questions"
 msgstr "Kysymysryhmä"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Oletko jo lähettänyt ilmoituksen? Syötä sen koodi."
 
 msgid "Hidden"
@@ -591,6 +595,7 @@ msgstr "Korkea"
 msgid "Hint"
 msgstr "Vinkki"
 
+#, fuzzy
 msgid "Home"
 msgstr "Etusivu"
 
@@ -638,7 +643,7 @@ msgid ""
 msgstr "Tämän vaiheen vastaukset seuraaviin kysymyksiin joko puuttuvat tai ovat virheellisiä:"
 
 msgid "Initially anonymous"
-msgstr ""
+msgstr "Aluksi anonyymi"
 
 msgid "Input validation"
 msgstr "Syötteen validointi"
@@ -702,6 +707,9 @@ msgstr "Salli palvelun käyttö ilman Tor-selainta"
 
 msgid "License"
 msgstr "Lisenssi"
+
+msgid "Listen"
+msgstr "Kuuntele"
 
 msgid "Log accesses of internal users"
 msgstr "Tallenna sisäisten käyttäjien kirjautumiset"
@@ -854,6 +862,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Yksi tai useampi vastaanottajista ei ole vielä suorittanut ensimmäistä kirjautumistaan. Tämä tarkoittaa, että he eivät vastaanota ilmoituksia."
 
+msgid "Open"
+msgstr "Avaa"
+
 msgid "Opened"
 msgstr "Avattu"
 
@@ -950,20 +961,23 @@ msgstr "Kysymysryhmä"
 msgid "Question templates"
 msgstr "Kysymysmallit"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Kysymys mahdollisten ilmiantajien hankkimiseksi"
 
 msgid "Questionnaire"
-msgstr "Vihjelomake"
+msgstr "Ilmoituslomake"
 
 msgid "Questionnaire answers"
-msgstr "Saapuneet vihjeet"
+msgstr "Saapuneet ilmoitukset"
 
 msgid "Questionnaires"
-msgstr "Vihjelomakkeet"
+msgstr "Ilmoituslomakkeet"
 
 msgid "Questions"
 msgstr "Kysymykset"
+
+msgid "Read receipt"
+msgstr "Lukukuittaus"
 
 msgid "Receivers"
 msgstr "Vastaanottajat"
@@ -1001,7 +1015,7 @@ msgstr "Säännöllinen lauseke (regexp)"
 msgid "Regular expression validator"
 msgstr "Säännöllisten lausekkeiden tarkistaja"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Muista ilmoituksen koodi."
 
 msgid "Reminder date"
@@ -1031,7 +1045,7 @@ msgstr "Ilmoitusten vaiheet"
 msgid "Reports"
 msgstr "Ilmoitukset"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Pyydä pääsyä ilmoittajan henkilöllisyyteen"
 
 msgid "Request date"
@@ -1076,7 +1090,7 @@ msgstr "Resurssia ei löydy"
 msgid "Restrict access to specific IP addresses"
 msgstr "Rajoita pääsy tiettyihin IP-osoitteisiin"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr "Palaavat ilmoittajat"
 
 msgid "Revoke access"
@@ -1191,7 +1205,7 @@ msgid "Show recipients in alphabetical order"
 msgstr "Näytä vastaanottajat aakkosjärjestyksessä"
 
 msgid "Show the questionnaire navigation interface"
-msgstr "Näytä vihjelomakkeen navigaationäkymä"
+msgstr "Näytä ilmoituslomakkeen navigaationäkymä"
 
 msgid "Sign up"
 msgstr "Rekisteröidy"
@@ -1250,11 +1264,17 @@ msgstr "Lähetykset poistettu käytöstä"
 msgid "Submit"
 msgstr "Lähetä"
 
+msgid "Submit a report"
+msgstr "Jätä ilmoitus"
+
 msgid "Subscribed"
-msgstr ""
+msgstr "Tilattu"
+
+msgid "Subscribed later"
+msgstr "Ilmoitettu myöhemmin"
 
 msgid "Subscription date"
-msgstr ""
+msgstr "Tilauspäivämäärä"
 
 msgid "Substatuses"
 msgstr "Välivaiheet"
@@ -1327,7 +1347,9 @@ msgstr "Seuraavat vastaanottajat saavat ilmoituksesi, eikä valintaa voi poistaa
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Tämän vaihe vaiheelta -opastuksen avulla voit ottaa vihjepalvelun käyttöösi haluamillasi asetuksilla."
+msgstr ""
+"Tämän vaihe vaiheelta -opastuksen avulla voit ottaa whistleblowing-palvelun "
+"käyttöösi haluamillasi asetuksilla."
 
 msgid "The link will expire in 7 days."
 msgstr "Linkki vanhenee 7 päivän kuluttua."
@@ -1360,7 +1382,7 @@ msgstr "Annettu palautusavain on virheellinen."
 msgid "The provided reset token is invalid or expired."
 msgstr "Annettu nollaustunnus on virheellinen tai vanhentunut."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Koodi on virheellinen tai ilmoitus on vanhentunut."
 
 msgid "The specified input is not valid."
@@ -1384,11 +1406,11 @@ msgstr "Käyttäjän on pakko vaihtaa salasanansa seuraavan kirjautumisen yhteyd
 msgid "The validation link is either incorrect or has expired."
 msgstr "Vahvistuslinkki on joko virheellinen tai vanhentunut."
 
-msgid "The whistleblower has already read the last update"
-msgstr "Vihjeen lähettäjä on jo lukenut viimeisimmän päivityksen"
+msgid "The reporting person has already read the last update"
+msgstr "Ilmoituksen lähettäjä on jo lukenut viimeisimmän päivityksen"
 
-msgid "The whistleblower has not read the last update yet"
-msgstr "Vihjeen lähettäjä ei ole vielä lukenut viimeisintä päivitystä"
+msgid "The reporting person has not read the last update yet"
+msgstr "Ilmoituksen lähettäjä ei ole vielä lukenut viimeisintä päivitystä"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
 msgstr "Kopioi ja liitä sitten seuraava osoite Tor-selaimeen:"
@@ -1474,8 +1496,8 @@ msgid "Use as default"
 msgstr "Käytä oletusarvona"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Kirjaudu sisään 16-numeroisen koodin avulla. Se mahdollistaa viestimisen ja lisätietojen antamisen."
 
 msgid "Use the first site for administrative purposes only"
@@ -1512,7 +1534,7 @@ msgid "View"
 msgstr "Näytä"
 
 msgid "View your report"
-msgstr "Tarkastele omaa vihjettä"
+msgstr "Tarkastele omaa ilmoitustasi"
 
 msgid "Voice"
 msgstr "Ääni"
@@ -1526,12 +1548,17 @@ msgstr "Odotetaan tiedosto(je)n latauksen valmistumista."
 msgid "Warning"
 msgstr "Varoitus"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Suosittelemme, että valitset tämän vaihtoehdon, jos haluat suojata tietoja katoamiselta tilanteessa, jossa vastaanottajat kadottavat salasanansa. Toisaalta emme suosittele tämän ominaisuuden käyttöä, jos haluat perustaa järjestelmän, jossa vain vastaanottajilla on pääsy ilmoituksiin."
+msgstr ""
+"Suosittelemme, että valitset tämän vaihtoehdon, jos haluat suojata tietoja "
+"katoamiselta tilanteessa, jossa vastaanottajat kadottavat salasanansa. "
+"Toisaalta emme suosittele tämän ominaisuuden käyttöä, jos haluat perustaa "
+"järjestelmän, jossa vain vastaanottajilla on pääsy ilmoituksiin."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1549,14 +1576,14 @@ msgstr "Heikko"
 msgid "Welcome!"
 msgstr "Tervetuloa!"
 
-msgid "Whistleblower"
-msgstr "Vihjeenantaja"
+msgid "Reporting person"
+msgstr "Ilmoituksen lähettäjä"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Vihjeenantajan viimeisin kirjautumisajankohta"
 
 msgid "Whistleblowing Policy"
-msgstr ""
+msgstr "Ilmoituspolitiikka"
 
 msgid "Whistleblowing button"
 msgstr "Whistleblowing-painike"
@@ -1572,8 +1599,8 @@ msgid ""
 "only anonymous submissions"
 msgstr "Muodostat yhteyden palvelimeen ilman nimettömyyttä ja tämä palvelin tukee vain anonyymejä lähetyksiä"
 
-msgid "You are operating on behalf of a whistleblower."
-msgstr "Toimit ilmoittajan puolesta."
+msgid "You are entering a report received through other channels."
+msgstr "You are entering a report received through other channels."
 
 msgid ""
 "You are strongly advised to visit this site using the app called Tor "
@@ -1598,6 +1625,7 @@ msgstr "Uusi sähköpostiosoitteesi on vahvistettu."
 msgid "Your report was successful."
 msgstr "Ilmoituksesi onnistui."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Whistleblowing-alustasi on melkein valmis!"
 
@@ -1621,9 +1649,6 @@ msgstr "ole hyvä ja syötä vain numeroita."
 
 msgid "seconds"
 msgstr "sekuntia"
-
-msgid "File a report"
-msgstr "Jätä vihje"
 
 msgid "Select a reporting channel:"
 msgstr "Valitse ilmoituskanava:"
@@ -1740,6 +1765,7 @@ msgstr "Ystävällisin terveisin,"
 msgid "Account activation"
 msgstr "Tilin aktivointi"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Whistleblowing-alustasi on nyt käytettävissä osoitteessa:"
 
@@ -1754,22 +1780,6 @@ msgstr "Päivämäärä, jolloin palvelu tuhotaan automaattisesti: "
 
 msgid "Access instructions"
 msgstr "Pääsyohjeet"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Viimeaikainen toiminnan määrä näyttää olevan tavallista suurempi."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Tämä voi olla merkki hyökkäyksestä (esim. joku lataa palvelimellesi tekaistua materiaalia) tai vain käyttöpiikki johtuen palvelusi kasvaneesta huomiosta."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Tutki asiaa selvittääksesi, onko se laillinen vai ei."
-
-msgid "The activities with unusual stats are:"
-msgstr "Epätavallisia tietoja sisältävät toiminnot ovat:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr "Levytilaa vapaana {FreeMemory}/{TotalMemory}"
@@ -1790,14 +1800,6 @@ msgid ""
 msgstr "GlobaLeaks-tekniikka sisältää palvelimen tilan tarkistuskomponentin, joka hälyttää, jos jokin vaatii huomiotasi."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Lisätietoja löydät palvelun ylläpitäjän näkymästä välilehdiltä ”Tilastot” ja ”Poikkeamat”."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Poikkema havaittu verkon solmukohdassa {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Tämä on sähköpostiviesti, jossa kerrotaan, että seuraavien käyttäjien PGP-avain vanhenee tai on jo vanhentunut:"
@@ -1810,6 +1812,7 @@ msgstr "Ilman kelvollista PGP-avainta järjestelmä ei voi lähettää heille sa
 msgid "PGP key expiration alert"
 msgstr "PGP-avaimen vanhentumisvaroitus"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Uusi whistleblowing-sivusto on rekisteröity."
 
@@ -1825,6 +1828,7 @@ msgstr "Nimi: {Name}"
 msgid "Email: {Email}"
 msgstr "Sähköpostiosoite: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Uusi whistleblowing-sivusto rekisteröity"
 
@@ -1863,7 +1867,7 @@ msgid "Date: {EventTime}"
 msgstr "Päivämäärä: {EventTime}"
 
 msgid "From: Whistleblower"
-msgstr "Lähettäjä: Vihjeen antaja"
+msgstr "Lähettäjä: Ilmoittaja"
 
 msgid "Date: {SubmissionDate}"
 msgstr "Päivämäärä: {SubmissionDate}"
@@ -1872,7 +1876,7 @@ msgid "Label: {TipLabel}"
 msgstr "Otsikko: {TipLabel}"
 
 msgid "Status: {TipStatus}"
-msgstr "Vihjeen tila: {TipStatus}"
+msgstr "Ilmoituksen tila: {TipStatus}"
 
 msgid ""
 "The HTTPS certificate loaded on the platform is about to, or has already "
@@ -1903,43 +1907,49 @@ msgstr "Järjestelmä jatkaa yrittämistä."
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS-sertifikaatin uusiminen epäonnistui"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Tässä sähköpostiviestissä ilmoitetaan, että valvoja on antanut sinulle pääsyn ilmoituksen {TipNum} tekijän henkilötietoihin."
+msgstr ""
+"Tässä sähköpostiviestissä ilmoitetaan, että valvoja on antanut sinulle "
+"pääsyn ilmoituksen {TipNum} tekijän henkilötietoihin."
 
 msgid "The report can be accessed at:"
 msgstr "Ilmoitukseen pääsee osoitteessa:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Pääsy ilmoittajan henkilöllisyyteen valtuutettu"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Tässä sähköpostiviestissä ilmoitetaan, että säilytystaho on evännyt sinulta pääsyn ilmoituksen {TipNum} tekijän henkilötietoihin."
+msgstr ""
+"Tässä sähköpostiviestissä ilmoitetaan, että säilytystaho on evännyt sinulta "
+"pääsyn ilmoituksen {TipNum} tekijän henkilötietoihin."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Pääsy ilmoittajan henkilöllisyyteen evätty"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Tässä sähköpostiviestissä ilmoitetaan, että vastaanottaja on pyytänyt pääsyä ilmoituksen {TipNum} ilmoittajan henkilötietoihin."
 
 msgid "The request can be accessed at:"
 msgstr "Pyyntöön pääsee osoitteessa:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Uusi pyyntö saada pääsy ilmoittajan henkilöllisyyteen"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Tämä sähköpostiviesti ilmoittaa, että ilmoituksen {TipNum} tekijä on antanut henkilötietonsa."
 
-msgid "The whistleblower has provided their identity"
-msgstr "Vihjeen lähettäjä on antanut henkilötietonsa"
+msgid "The reporting person has provided their identity"
+msgstr "Ilmoituksen lähettäjä on antanut henkilötietonsa"
 
 msgid ""
 "You're receiving this email because a password reset has been requested for "
@@ -2029,16 +2039,25 @@ msgid "This is an email to notify that an existing report has been updated."
 msgstr "Tämä sähköpostiviesti ilmoittaa, että aiemmin luotua ilmoitusta on päivitetty."
 
 msgid "Report updated"
-msgstr "Vihjettä on päivitetty"
+msgstr "Ilmoitusta päivitetty"
 
 msgid "This email is to remind you the presence of unread or updated reports."
 msgstr "Tämä sähköpostiviesti muistuttaa sinua lukemattomista tai päivitetyistä ilmoituksista."
 
 msgid "Reminder about unread or updated reports"
-msgstr "Muistutus lukemattomista tai päivitetyistä vihjeistä"
+msgstr "Muistutus lukemattomista tai päivitetyistä ilmoituksista"
 
 msgid "Role: {Role}"
 msgstr "Rooli: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Salasana: {Password}"
+
+msgid "Reset password"
+msgstr "Aseta salasana"
+
+msgid "hours"
+msgstr "tuntia"
+
+msgid "minutes"
+msgstr "minuuttia"
