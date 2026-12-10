@@ -3,8 +3,7 @@
 from globaleaks.db.migrations.update import MigrationBase
 from globaleaks.handlers.admin.operation import db_reset_smtp_settings
 from globaleaks.models import Model
-from globaleaks.models.enums import *
-from globaleaks.models.properties import *
+from globaleaks.models.properties import Boolean, Column, DateTime, Integer, JSON, UnicodeText, uuid4
 from globaleaks.utils.utility import datetime_now, datetime_never, datetime_null
 
 
@@ -125,53 +124,23 @@ class User_v_52(Model):
 
 
 class MigrationScript(MigrationBase):
-    def migrate_Context(self):
-        for old_obj in self.session_old.query(self.model_from['Context']):
-            new_obj = self.model_to['Context']()
-            for key in new_obj.__mapper__.column_attrs.keys():
-                value = getattr(old_obj, key)
+    converted_attrs = {
+        'Context': {'tip_timetolive': lambda o: max(o.tip_timetolive, 0)},
+        'User': {'forcefully_selected': lambda o: o.recipient_configuration == 1}
+    }
 
-                if key == 'tip_timetolive' and value < 0:
-                    value = 0
-
-                setattr(new_obj, key, value)
-
-            self.session_new.add(new_obj)
+    renamed_config = {
+        'https_priv_key': 'https_key'
+    }
 
     def migrate_Tenant(self):
         for old_obj in self.session_old.query(self.model_from['Tenant']):
-            self.entries_count['Config'] += 1
+            self.add_entry('Config', self.model_to['Config']({'tid': old_obj.id, 'var_name': 'subdomain', 'value': old_obj.subdomain}))
 
-            new_obj = self.model_to['Tenant']()
-            for key in new_obj.__mapper__.column_attrs.keys():
-                setattr(new_obj, key, getattr(old_obj, key))
-
-            for key in ['subdomain']:
-                x = self.model_to['Config']()
-                x.tid = old_obj.id
-                x.var_name = key
-                x.value = getattr(old_obj, key)
-                self.session_new.add(x)
-
-            self.session_new.add(new_obj)
-
-    def migrate_User(self):
-        for old_obj in self.session_old.query(self.model_from['User']):
-            new_obj = self.model_to['User']()
-            for key in new_obj.__mapper__.column_attrs.keys():
-                if key == 'forcefully_selected':
-                    new_obj.forcefully_selected = old_obj.recipient_configuration == 1
-                if hasattr(old_obj, key):
-                    setattr(new_obj, key, getattr(old_obj, key))
-
-            self.session_new.add(new_obj)
+            self.session_new.add(self.copy('Tenant', old_obj))
 
     def epilogue(self):
         m = self.model_to['Config']
-
-        self.session_new.query(m) \
-                        .filter(m.var_name == 'https_priv_key') \
-                        .update({'var_name': 'https_key'})
 
         for tid in self.session_new.query(m.tid) \
                                    .filter(m.var_name == 'smtp_port',

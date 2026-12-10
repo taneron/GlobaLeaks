@@ -2,7 +2,7 @@ import os
 import re
 
 from sqlalchemy.sql.expression import or_
-from twisted.internet.defer import inlineCallbacks, returnValue
+from twisted.internet.defer import inlineCallbacks
 
 from globaleaks import models
 from globaleaks.handlers.base import BaseHandler
@@ -10,7 +10,7 @@ from globaleaks.orm import transact, tw
 from globaleaks.rest import errors, requests
 from globaleaks.state import State
 from globaleaks.utils.fs import directory_traversal_check
-from globaleaks.utils.utility import uuid4
+from globaleaks.utils.utility import uuid4, is_uuid4
 
 
 special_files = ['css', 'favicon', 'logo', 'script']
@@ -28,10 +28,13 @@ def get_files(session, tid):
     ret = []
 
     for sf in session.query(models.File).filter(models.File.tid == tid):
-        ret.append({
-            'id': sf.id,
-            'name': sf.name
-        })
+        if not is_uuid4(sf.name):
+            # Do not include files named with a uuid4 that a used to
+            # associate files to other models like Context and User
+            ret.append({
+                'id': sf.id,
+                'name': sf.name
+            })
 
     return ret
 
@@ -88,7 +91,7 @@ def delete_file_if_existing(session, tid, id_or_name):
 
 
 class FileInstance(BaseHandler):
-    check_roles = 'user'
+    check_roles = {'admin', 'receiver'}
     invalidate_cache = True
     upload_handler = True
 
@@ -101,6 +104,7 @@ class FileInstance(BaseHandler):
         'image/gif',
         'image/jpeg',
         'image/png',
+        'image/webp',
         'image/x-icon',
         'text/plain',
         'video/mp4'
@@ -127,7 +131,7 @@ class FileInstance(BaseHandler):
         elif name == 'favicon':
             self.allowed_mimetypes = ['image/vnd.microsoft.icon']
         elif name == 'logo' or re.match(requests.uuid_regexp, name):
-            self.allowed_mimetypes = ['image/gif', 'image/jpeg', 'image/png']
+            self.allowed_mimetypes = ['image/gif', 'image/jpeg', 'image/png', 'image/webp']
         elif name == 'script':
             self.allowed_mimetypes = ['text/javascript']
 
@@ -147,7 +151,7 @@ class FileInstance(BaseHandler):
 
         yield self.write_upload_plaintext_to_disk(path)
 
-        returnValue(id)
+        return id
 
     @inlineCallbacks
     def delete(self, name):
@@ -157,10 +161,13 @@ class FileInstance(BaseHandler):
 
 
 class FileCollection(BaseHandler):
-    check_roles = 'user'
+    check_roles = {'admin', 'receiver'}
 
     def get(self):
         """
         Return the list of files and their info
         """
+        if self.session.role != 'admin' and not self.session.has_permission('can_edit_general_settings'):
+            raise errors.InvalidAuthentication
+
         return get_files(self.request.tid)

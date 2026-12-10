@@ -1,5 +1,6 @@
+import {CollapsiblePanelComponent} from "@app/shared/components/collapsible-panel/collapsible-panel.component";
 import {AppDataService} from "@app/app-data.service";
-import {ChangeDetectorRef, Component, Input, OnInit, inject} from "@angular/core";
+import {Component, inject, input} from "@angular/core";
 import {WbtipService} from "@app/services/helper/wbtip.service";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {UtilsService} from "@app/shared/services/utils.service";
@@ -7,60 +8,48 @@ import {ReceiverTipService} from "@app/services/helper/receiver-tip.service";
 import {Comment} from "@app/models/app/shared-public-model";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
 import {MaskService} from "@app/shared/services/mask.service";
-import {SlicePipe, DatePipe} from "@angular/common";
+import {DatePipe} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {NgbPagination, NgbPaginationFirst, NgbPaginationPrevious, NgbPaginationNext, NgbPaginationLast, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
-import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
-import {FilterPipe} from "@app/shared/pipes/filter.pipe";
+import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
+import {TranslatePipe} from "@ngx-translate/core";
 import {AutoExpandDirective} from "@app/shared/directive/auto-expand.directive";
+import {PaginatedInterfaceComponent} from "@app/shared/components/paginated-interface/paginated-interface.component";
+
 
 @Component({
     selector: "src-tip-comments",
     templateUrl: "./tip-comments.component.html",
     standalone: true,
-    imports: [AutoExpandDirective, FormsModule, NgbPagination, NgbPaginationFirst, NgbPaginationPrevious, NgbPaginationNext, NgbPaginationLast, NgbTooltipModule, SlicePipe, DatePipe, TranslateModule, TranslatorPipe, OrderByPipe, FilterPipe]
+    imports: [CollapsiblePanelComponent, AutoExpandDirective, DatePipe, FormsModule, NgbTooltipModule, PaginatedInterfaceComponent, TranslatePipe]
 })
-export class TipCommentsComponent implements OnInit {
+export class TipCommentsComponent {
   private maskService = inject(MaskService);
   protected preferenceResolver = inject(PreferenceResolver);
   private rTipService = inject(ReceiverTipService);
   protected authenticationService = inject(AuthenticationService);
   protected utilsService = inject(UtilsService);
-  private cdr = inject(ChangeDetectorRef);
   appDataService = inject(AppDataService);
 
-  @Input() tipService: ReceiverTipService | WbtipService;
-  @Input() key: string;
-  @Input() redactMode: boolean;
-  @Input() redactOperationTitle: string;
+  readonly tipService = input.required<ReceiverTipService | WbtipService>();
+  readonly key = input.required<string>();
+  readonly redactMode = input<boolean>();
+  readonly redactOperationTitle = input<string>();
 
   collapsed = false;
   newCommentContent = "";
-  currentCommentsPage: number = 1;
-  itemsPerPage = 5;
-  comments: Comment[] = [];
   newComments: Comment;
-
-  ngOnInit() {
-    this.comments = this.tipService.tip.comments;
-  }
 
   public toggleCollapse() {
     this.collapsed = !this.collapsed;
   }
 
   newComment() {
-    const response = this.tipService.newComment(this.newCommentContent, this.key);
+    const response = this.tipService().newComment(this.newCommentContent, this.key());
     this.newCommentContent = "";
 
     response.subscribe(
       (data) => {
-        this.comments = this.tipService.tip.comments;
-        this.tipService.tip.comments.push(data);
-        this.comments = [...this.comments, this.newComments];
-        this.cdr.detectChanges();
+        this.tipService().tip.comments = [data, ...this.tipService().tip.comments];
       }
     );
   }
@@ -70,10 +59,18 @@ export class TipCommentsComponent implements OnInit {
   }
 
   redactInformation(type:string, id:string, entry:string, content:string){
-    this.maskService.redactInfo(type,id,entry,content,this.tipService.tip)
+    this.maskService.redactInfo(type,id,entry,content,this.tipService().tip)
   }
 
   maskContent(id: string, index: string, value: string) {
-    return this.maskService.maskingContent(id,index,value,this.tipService.tip)
+    // The masker reads the real content; the masked rendering is shown to
+    // them only while editing the masking (redact mode).
+    if (!this.redactMode() &&
+        (this.preferenceResolver.dataModel?.can_mask_information ||
+         this.preferenceResolver.dataModel?.can_redact_information)) {
+      return value;
+    }
+
+    return this.maskService.maskingContent(id, index, value, this.tipService().tip);
   }
 }

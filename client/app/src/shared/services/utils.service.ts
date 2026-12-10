@@ -1,18 +1,16 @@
-import {EventEmitter, Injectable, Renderer2, inject} from "@angular/core";
+import {Injectable, OutputEmitterRef, inject} from "@angular/core";
 import Flow from "@flowjs/flow.js";
 import {TranslateService} from "@ngx-translate/core";
 import {ActivatedRoute, Router} from "@angular/router";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {RequestSupportComponent} from "@app/shared/modals/request-support/request-support.component";
 import {HttpService} from "@app/shared/services/http.service";
-import {TokenResource} from "@app/shared/services/token-resource.service";
-import {HttpClient, HttpHeaders} from "@angular/common/http";
-import {Observable, from, map, switchMap} from "rxjs";
+import {HttpHeaders} from "@angular/common/http";
+import {Observable, map} from "rxjs";
 import {ConfirmationWithPasswordComponent} from "@app/shared/modals/confirmation-with-password/confirmation-with-password.component";
 import {ConfirmationWith2faComponent} from "@app/shared/modals/confirmation-with2fa/confirmation-with2fa.component";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
 import {DeleteConfirmationComponent} from "@app/shared/modals/delete-confirmation/delete-confirmation.component";
-import {ClipboardService} from "ngx-clipboard";
 import {TlsConfig} from "@app/models/component-model/tls-confiq";
 import {nodeResolverModel} from "@app/models/resolvers/node-resolver-model";
 import {NewUser} from "@app/models/admin/new-user";
@@ -32,6 +30,13 @@ import {AcceptAgreementComponent} from "@app/shared/modals/accept-agreement/acce
 import {WbFile} from "@app/models/app/shared-public-model";
 import {FileViewComponent} from "@app/shared/modals/file-view/file-view.component";
 import {CryptoService} from "@app/shared/services/crypto.service";
+const datetime_never = new Date(3000, 0, 1).getTime();
+
+// Every real HTTP status (100..599): used as flow.js permanentErrors so that chunk
+// uploads are retried only on a dropped connection (XHR status 0, outside this range)
+// and never on an application reply.
+const HTTP_STATUS_CODES = Array.from({length: 500}, (_, i) => 100 + i);
+
 @Injectable({
   providedIn: "root"
 })
@@ -40,10 +45,7 @@ export class UtilsService {
   private activatedRoute = inject(ActivatedRoute);
   private appDataService = inject(AppDataService);
   private cryptoService = inject(CryptoService);
-  private tokenResource = inject(TokenResource);
   private translateService = inject(TranslateService);
-  private clipboardService = inject(ClipboardService);
-  private http = inject(HttpClient);
   private httpService = inject(HttpService);
   private modalService = inject(NgbModal);
   private preferenceResolver = inject(PreferenceResolver);
@@ -57,7 +59,7 @@ export class UtilsService {
 
   routeGuardRedirect(route="login", skipChange = false){
     const loginUrlWithParam = `/${route}?redirect=${encodeURIComponent(location.hash.substring(1))}`;
-    this.router.navigateByUrl(loginUrlWithParam, { skipLocationChange: skipChange }).then(() => {});
+    this.router.navigateByUrl(loginUrlWithParam, { skipLocationChange: skipChange }).then();
   }
 
   newItemOrder(objects: any[], key: string): number {
@@ -86,21 +88,13 @@ export class UtilsService {
     return ret;
   }
 
-  download(url: string): Observable<void> {
-    return from(this.tokenResource.getWithProofOfWork()).pipe(
-      switchMap((token: any) => {
-        window.open(`${url}?token=${token.id}:${token.answer}`);
-        return new Observable<void>((observer) => {
-          observer.complete();
-        });
-      })
-    );
-  }
-
   isUploading(uploads?: any) {
     if (uploads) {
       for (const key in uploads) {
-        if (uploads[key].flowFile && uploads[key].flowFile.isUploading()) {
+        const flow = uploads[key]?.flowJs ?? uploads[key];
+        // Gate on !isComplete() rather than flow.isUploading(): a chunk in a pending/reading
+        // state reports no upload in progress yet still hasn't reached the server (issue #4841).
+        if (flow && Array.isArray(flow.files) && flow.files.some((file: FlowFile) => !file.isComplete())) {
           return true;
         }
       }
@@ -108,20 +102,15 @@ export class UtilsService {
     return false;
   }
 
-  removeStyles(renderer: Renderer2, document:Document, link:string){
-    const defaultBootstrapLink = document.head.querySelector(`link[href="${link}"]`);
-    if (defaultBootstrapLink) {
-      renderer.removeChild(document.head, defaultBootstrapLink);
-    }
-  }
-
-
   resumeFileUploads(uploads: any) {
     if (uploads) {
       for (const key in uploads) {
-        if (uploads[key] && uploads[key].flowJs) {
-          uploads[key].flowJs.upload();
-        }
+        // Resolve the same way isUploading does: regular uploads expose the Flow under .flowJs,
+        // while the voice recorder stores a raw Flow directly. Without this fallback the voice
+        // upload is never started, yet isUploading still sees its files incomplete, leaving the
+        // additional-questionnaire submit stuck in the "uploading" state.
+        const flow = uploads[key]?.flowJs ?? uploads[key];
+        flow?.upload();
       }
     }
   }
@@ -136,10 +125,7 @@ export class UtilsService {
       "x-session": authenticationService.session.id
     });
 
-    this.http.get(url, {
-      headers: headers,
-      responseType: "blob"
-    }).subscribe(
+    this.httpService.requestBlobResource(url, headers).subscribe(
       (response: Blob) => {
         callback(response);
       }
@@ -174,19 +160,22 @@ export class UtilsService {
       return false;
     };
 
-    const currentUrl = this.router.url + "?";
+    // The page is left for an address differing by an empty parameter and reached again. Both are
+    // full addresses: given as a single path segment, an address carrying a query was a route of
+    // no page, and the reload landed on the home
+    const currentUrl = this.router.url;
 
-    this.router.navigateByUrl(currentUrl)
+    this.router.navigateByUrl(currentUrl + (currentUrl.includes("?") ? "&" : "?"))
       .then(() => {
         this.router.navigated = false;
-        this.router.navigate([this.router.url]).then();
+        this.router.navigateByUrl(currentUrl).then();
       });
   }
-  onFlowUpload(flowJsInstance:Flow, file:File){
+
+  onFlowUpload(flowJsInstance:Flow, file:File) {
     const fileNameParts = file.name.split(".");
     const fileExtension = fileNameParts.pop();
     const fileNameWithoutExtension = fileNameParts.join(".");
-    const timestamp = new Date().getTime();
     const fileNameWithTimestamp = `${fileNameWithoutExtension}.${fileExtension}`;
     const modifiedFile = new File([file], fileNameWithTimestamp, {type: file.type});
 
@@ -205,7 +194,7 @@ export class UtilsService {
     [questionnaire.steps[index], questionnaire.steps[target]] =
       [questionnaire.steps[target], questionnaire.steps[index]];
 
-    this.http.put("api/admin/steps", {
+    this.httpService.requestReorderAdminQuestionnaireSteps({
       operation: "order_elements",
       args: {
         ids: questionnaire.steps.map((c: { id: string; }) => c.id),
@@ -214,11 +203,11 @@ export class UtilsService {
     }).subscribe();
   }
 
-  toggleCfg(authenticationService: AuthenticationService, tlsConfig:TlsConfig, dataToParent:EventEmitter<string>) {
+  toggleCfg(authenticationService: AuthenticationService, tlsConfig:TlsConfig, updated: OutputEmitterRef<void>) {
     if (tlsConfig.enabled) {
       const authHeader = authenticationService.getHeader();
       this.httpService.disableTLSConfig(tlsConfig, authHeader).subscribe(() => {
-        dataToParent.emit();
+        updated.emit();
       });
     } else {
       const authHeader = authenticationService.getHeader();
@@ -229,7 +218,6 @@ export class UtilsService {
   }
 
   reloadCurrentRouteFresh(removeQueryParam = false) {
-
     let currentUrl = this.router.url;
     if (removeQueryParam) {
       currentUrl = this.router.url.split("?")[0];
@@ -241,7 +229,8 @@ export class UtilsService {
   }
 
   showWBLoginBox() {
-    return this.appDataService.page === "submissionpage";
+    return this.appDataService.public.node.homepage === '/submission' ||
+        this.router.url.startsWith("/submission");
   }
 
   showUserStatusBox() {
@@ -252,8 +241,8 @@ export class UtilsService {
   }
 
   isWhistleblowerPage() {
-    const currentUrl = this.router.url;
-    return this.appDataService.public.node.wizard_done && (!this.authenticationService.session || (location.hash==="#/" || location.hash.startsWith("#/submission"))) && ((currentUrl === "/" && !this.appDataService.public.node.enable_signup) || currentUrl === "/submission" || currentUrl === "/blank");
+    const currentHash = location.hash;
+    return currentHash === "#/" || currentHash === "#/submission";
   }
 
   stopPropagation(event: Event) {
@@ -276,11 +265,15 @@ export class UtilsService {
     return btoa(result);
   }
 
-  openSupportModal() {
+  openSupportModal(event?: Event) {
+    // The trigger is an anchor (kept as a link for accessibility tooling): with
+    // hash-based routing its default action would navigate to the homepage, so
+    // suppress it and only open the modal.
+    event?.preventDefault();
     if (this.appDataService.public.node.custom_support_url) {
       window.open(this.appDataService.public.node.custom_support_url, "_blank");
     } else {
-      this.modalService.open(RequestSupportComponent,{backdrop: "static",keyboard: false});
+      this.modalService.open(RequestSupportComponent,{backdrop: "static", keyboard: false});
     }
   }
 
@@ -295,19 +288,19 @@ export class UtilsService {
   }
 
   copyToClipboard(data: string) {
-    this.clipboardService.copyFromContent(data);
+    navigator.clipboard.writeText(data);
   }
 
   getSubmissionStatusText(status: string,substatus:string, submission_statuses: Status[]) {
     let text;
-    for (let i = 0; i < submission_statuses.length; i++) {
-      if (submission_statuses[i].id === status) {
-        text = submission_statuses[i].label ? this.translateService.instant(submission_statuses[i].label) : '';
+    for (const submissionStatus of submission_statuses) {
+      if (submissionStatus.id === status) {
+        text = submissionStatus.label ? this.translateService.instant(submissionStatus.label) : '';
 
-        const subStatus = submission_statuses[i].substatuses;
-        for (let j = 0; j < subStatus.length; j++) {
-          if (subStatus[j].id === substatus && subStatus[j].label) {
-            text += ' \u2013 ' + subStatus[j].label;
+        const subStatus = submissionStatus.substatuses;
+        for (const sub of subStatus) {
+          if (sub.id === substatus && sub.label) {
+            text += ' \u2013 ' + sub.label;
             break;
           }
         }
@@ -317,21 +310,42 @@ export class UtilsService {
     return text?text:"";
   }
 
-  searchInObject(obj: any, searchTerm: string) {
-    try {
-        // Convert object to a string
-        const objString = JSON.stringify(obj);
-
-        // Create a regular expression for the search term with 'i' flag for case-insensitive search
-        const regex = new RegExp(searchTerm, 'i');
-
-        // Test if the search term is found in the object string
-        return regex.test(objString);
-    } catch (error) {
-        // Return false in case of any exception (e.g., cyclic reference or BigInt error)
-        return false;
+  /**
+   * Tell whether the searched text appears in one of the values held by the
+   * object, however deep it is nested.
+   *
+   * The text is searched literally: it is what is typed in a search box, not
+   * an expression, and a parenthesis has to find a parenthesis. Only the
+   * values are searched, never the names of the fields, so that searching
+   * "name" does not return every element.
+   */
+  searchInObject(obj: unknown, searchTerm: string, seen = new Set<unknown>()): boolean {
+    const searched = String(searchTerm).trim().toLowerCase();
+    if (!searched) {
+      return true;
     }
-    return false;
+
+    return this.matchesSearch(obj, searched, seen);
+  }
+
+  private matchesSearch(value: unknown, searched: string, seen: Set<unknown>): boolean {
+    if (value === null || value === undefined) {
+      return false;
+    }
+
+    if (typeof value === "object") {
+      // The objects of the models reference each other: a value already
+      // visited would make the visit endless
+      if (seen.has(value)) {
+        return false;
+      }
+
+      seen.add(value);
+
+      return Object.values(value).some(entry => this.matchesSearch(entry, searched, seen));
+    }
+
+    return String(value).toLowerCase().includes(searched);
   }
 
   isDatePassed(time: string) {
@@ -342,10 +356,10 @@ export class UtilsService {
 
   isNever(time: string) {
     const date = new Date(time);
-    return date.getTime() >= 32503680000000;
+    return date.getTime() >= datetime_never;
   }
 
-  deleteFromList(list:  { [key: string]: Field}[], elem: { [key: string]: Field}) {
+  deleteFromList(list:  Record<string, Field>[], elem: Record<string, Field>) {
     const idx = list.indexOf(elem);
     if (idx !== -1) {
       list.splice(idx, 1);
@@ -454,7 +468,7 @@ export class UtilsService {
       "X-Session": authenticationService.session.id
     });
 
-    this.http.get(url, {responseType: "blob", headers: headers}).subscribe(
+    this.httpService.requestBlobResource(url, headers).subscribe(
       response => {
         this.saveBlobAs(filename, response);
       }
@@ -463,8 +477,8 @@ export class UtilsService {
 
   getMinPostponeDate(currentExpirationDate: string) {
     const currDate = new Date(currentExpirationDate);
-    var minDate = new Date();
-    minDate.setDate(minDate.getDate() + 91);
+    const minDate = new Date();
+    minDate.setDate(minDate.getDate() + 90);
     return currDate > minDate ? minDate : currDate;
   }
 
@@ -475,6 +489,14 @@ export class UtilsService {
     return date;
   }
 
+  getMaxPostponeDate(ttl: number): Date {
+    if (ttl <= 0) {
+      return new Date(datetime_never);
+    } else {
+      return this.getPostponeDate(Math.max(365, ttl * 2));
+    }
+  }
+
   update(node: nodeResolverModel) {
     return this.httpService.requestUpdateAdminNodeResource(node);
   }
@@ -483,7 +505,7 @@ export class UtilsService {
     return this.httpService.requestAdminL10NResource(lang);
   }
 
-  updateAdminL10NResource(data: {[key: string]: string}, lang: string) {
+  updateAdminL10NResource(data: Record<string, string>, lang: string) {
     return this.httpService.requestUpdateAdminL10NResource(data, lang);
   }
 
@@ -508,7 +530,9 @@ export class UtilsService {
       "toggle_escrow",
       "toggle_user_escrow",
       "enable_user_permission_file_upload",
-      "reset_submissions"
+      "reset_submissions",
+      "set_user_password",
+      "send_password_reset_email"
     ];
 
     if (!args) {
@@ -519,27 +543,30 @@ export class UtilsService {
       refresh = false;
     }
 
-    if (requireConfirmation.indexOf(operation) !== -1) {
-      return new Observable((observer) => {
-        this.getConfirmation().subscribe((secret: string) => {
-          const headers = new HttpHeaders({"X-Confirmation": this.encodeString(secret)});
+    // A root administrator issuing a password reset link while operating on
+    // another tenant through a management session is exempted from step-up
+    // confirmation, mirroring the backend behavior.
+    const isManagementSession = !!this.authenticationService.session?.properties?.management_session;
+    const needsConfirmation = requireConfirmation.indexOf(operation) !== -1 &&
+      !(operation === "send_password_reset_email" && isManagementSession);
 
-          this.http.put(api, {"operation": operation, "args": args}, {headers}).subscribe(  {
-              next: (response) => {
-                if (refresh) {
-                  this.reloadComponent();
-                }
-                observer.next(response)
-              },
-              error: (error) => {
-                observer.error(error);
-              }
-            }
-          )
-        });
-      });
+    if (needsConfirmation) {
+      // The authorized request is performed from within the confirmation modal
+      // so that, if the confirmation secret is rejected, the modal stays open
+      // and the operator can retry instead of losing the dialog.
+      return this.getConfirmation((secret: string) => {
+        const headers = new HttpHeaders({"X-Confirmation": this.encodeString(secret)});
+        return this.httpService.requestRunOperation(api, operation, args, headers);
+      }).pipe(
+        map((response) => {
+          if (refresh) {
+            this.reloadComponent();
+          }
+          return response;
+        })
+      );
     } else {
-      return this.http.put(api, {"operation": operation, "args": args}).pipe(
+      return this.httpService.requestRunOperation(api, operation, args).pipe(
         map((response) => {
           if (refresh) {
             this.reloadComponent();
@@ -550,27 +577,71 @@ export class UtilsService {
     }
   }
 
-  getConfirmation(): Observable<string> {
+  getConfirmation(performRequest: (secret: string) => Observable<any>): Observable<any> {
     return new Observable((observer) => {
       let modalRef;
 
       if (this.preferenceResolver.dataModel.two_factor) {
-        modalRef = this.modalService.open(ConfirmationWith2faComponent,{backdrop: "static",keyboard: false});
+        modalRef = this.modalService.open(ConfirmationWith2faComponent,{backdrop: "static", keyboard: false, ariaLabelledBy: 'modal-title'});
       } else {
-        modalRef = this.modalService.open(ConfirmationWithPasswordComponent,{backdrop: "static",keyboard: false});
+        modalRef = this.modalService.open(ConfirmationWithPasswordComponent,{backdrop: "static", keyboard: false, ariaLabelledBy: 'modal-title'});
       }
 
+      let response: any;
+      let confirmed = false;
+      let refusal: any = null;
+
+      // The modal awaits this promise and only closes when it resolves; a
+      // rejection keeps it open so the operator can correct the secret and try
+      // again. A refusal over the state of the resource is not the operator's
+      // to correct here: the dialog closes and the refusal reaches whoever
+      // asked for the operation, which is the side that states what changed.
       modalRef.componentInstance.confirmFunction = (secret: string) => {
-        observer.next(secret);
-        observer.complete();
+        return new Promise<void>((resolve, reject) => {
+          performRequest(secret).subscribe({
+            next: (res) => {
+              response = res;
+              confirmed = true;
+              resolve();
+            },
+            error: (error) => {
+              if (error.status === 409) {
+                refusal = error;
+                modalRef.dismiss();
+              }
+
+              reject(error);
+            }
+          });
+        });
       };
+
+      // The downstream subscriber is notified only after the modal has closed:
+      // it emits the response on a confirmed request, hands over a refusal that
+      // was not the operator's to correct, and simply completes when the
+      // operator dismisses the dialog.
+      modalRef.result.then(
+        () => {
+          if (confirmed) {
+            observer.next(response);
+          }
+          observer.complete();
+        },
+        () => {
+          if (refusal) {
+            observer.error(refusal);
+          } else {
+            observer.complete();
+          }
+        }
+      );
     });
   }
 
   openConfirmableModalDialogReport(arg: string, scope: any): Observable<string> {
     scope = !scope ? this : scope;
     return new Observable((observer) => {
-      const modalRef = this.modalService.open(DeleteConfirmationComponent,{backdrop: "static",keyboard: false});
+      const modalRef = this.modalService.open(DeleteConfirmationComponent,{backdrop: "static", keyboard: false, ariaLabelledBy: 'modal-title'});
       modalRef.componentInstance.arg = arg;
       modalRef.componentInstance.scope = scope;
       modalRef.componentInstance.confirmFunction = () => {
@@ -582,28 +653,33 @@ export class UtilsService {
 
   openPasswordConfirmableDialog(arg: string, scope: any){
     return this.runAdminOperation("reset_submissions", {}, true).subscribe({
-      next: (_) => {
-      },
-      error: (_) => {
+      error: () => {
         this.openPasswordConfirmableDialog(arg, scope)
       }
     });
   }
 
   getFiles(): Observable<FlowFile[]> {
-    return this.http.get<FlowFile[]>("api/admin/files");
+    return this.httpService.requestAdminFilesResource();
   }
 
   deleteFile(url: string): Observable<void> {
-    return this.http.delete<void>(url);
+    return this.httpService.requestDeleteResource(url);
+  }
+
+  deleteWithConfirmation(url: string): Observable<any> {
+    return this.getConfirmation((secret: string) => {
+      const headers = new HttpHeaders({"X-Confirmation": this.encodeString(secret)});
+      return this.httpService.requestDeleteResource(url, headers);
+    });
   }
 
   deleteAdminUser(user_id: string) {
-    return this.httpService.requestDeleteAdminUser(user_id);
+    return this.deleteWithConfirmation("api/admin/users/" + user_id);
   }
 
-  deleteAdminContext(user_id: string) {
-    return this.httpService.requestDeleteAdminContext(user_id);
+  deleteAdminContext(context_id: string) {
+    return this.deleteWithConfirmation("api/admin/contexts/" + context_id);
   }
 
   deleteStatus(url: string) {
@@ -664,14 +740,14 @@ export class UtilsService {
   }
 
   moveLeft(elem: any): void {
-    elem[this.getXOrderProperty(elem)] -= 1;
+    elem[this.getXOrderProperty()] -= 1;
   }
 
   moveRight(elem: any): void {
-    elem[this.getXOrderProperty(elem)] += 1;
+    elem[this.getXOrderProperty()] += 1;
   }
 
-  getXOrderProperty(_: Option[]): string {
+  getXOrderProperty(): string {
     return "x";
   }
 
@@ -695,8 +771,8 @@ export class UtilsService {
     }
   }
 
-  deleteResource( list: any[], res: any): void {
-      list.splice(list.indexOf(res), 1);
+  deleteResource<T extends { id: string }>(list: T[], id: string): T[] {
+    return list.filter(i => i.id !== id);
   }
 
   acceptPrivacyPolicyDialog(): Observable<string> {
@@ -707,7 +783,7 @@ export class UtilsService {
       });
       modalRef.componentInstance.confirmFunction = () => {
         observer.complete()
-        return this.http.put("api/user/operations", {
+        return this.httpService.requestOperations({
           operation: "accepted_privacy_policy",
           args: {}
         }).subscribe(() => {
@@ -717,17 +793,46 @@ export class UtilsService {
       };
     });
   }
-  generateCSV(dataString: string, fileName: string, headerx: string[]): void {
-    const data = JSON.parse(dataString);
 
+  generateCSV(fileName: string, data: Record<string, any>[], headerx?: string[]): void {
     if (!Array.isArray(data)) {
       console.error('Invalid data format');
       return;
     }
 
-    const headers = Object.keys(data[0] || {});
-    const newHeader = headerx.join(',');
-    const csvContent = `${newHeader ? `${newHeader}\n` : ""}${data.map(row => headers.map(header => row[header]).join(',')).join('\n')}`;
+    const headers = headerx ?? Object.keys(data[0] || {});
+    const headerLine = headers.join(',');
+
+    const csvRows = data.map(row =>
+      headers.map(header => {
+        let cell = row[header];
+
+        // If it's an object or array, stringify it
+        if (typeof cell === 'object' && cell !== null) {
+          cell = JSON.stringify(cell);
+        }
+
+        if (typeof cell === 'string') {
+          // Neutralize spreadsheet formula injection by prefixing values that
+          // a spreadsheet would otherwise interpret as a formula
+          if (/^[=+\-@\t\r]/.test(cell)) {
+            cell = "'" + cell;
+          }
+
+          // Escape commas, quotes, and record separators (LF and CR): an
+          // unquoted CR is treated as a record separator by spreadsheet
+          // applications and would otherwise split the field into a new row
+          // whose first cell could be an unneutralized formula.
+          if (cell.includes(',') || cell.includes('"') || cell.includes('\n') || cell.includes('\r')) {
+            return `"${cell.replace(/"/g, '""')}"`;
+          }
+        }
+
+        return cell ?? ''; // Fallback to empty string
+      }).join(',')
+    );
+
+    const csvContent = `${headerLine}\n${csvRows.join('\n')}`;
 
     if (!csvContent.trim()) {
       console.warn('No data to export');
@@ -742,7 +847,7 @@ export class UtilsService {
   }
 
   public viewRFile(file: WbFile) {
-    const modalRef = this.modalService.open(FileViewComponent, {backdrop: 'static', keyboard: false});
+    const modalRef = this.modalService.open(FileViewComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
     modalRef.componentInstance.args = {
       file: file,
       loaded: false,
@@ -752,9 +857,7 @@ export class UtilsService {
 
   public downloadRFile(file: WbFile) {
     const param = JSON.stringify({});
-    this.httpService.requestToken(param).subscribe
-    (
-      {
+    this.httpService.requestToken(param).subscribe({
         next: async token => {
           this.cryptoService.proofOfWork(token).subscribe(
               (ans) => {
@@ -768,26 +871,64 @@ export class UtilsService {
     );
   }
 
-  public getFlowOptions(): FlowOptions {
+  public getFlowOptions(overrides: Partial<FlowOptions> = {}): FlowOptions {
     return {
       chunkSize: 1000 * 1024,
       forceChunkSize: true,
       simultaneousUploads: 1,
       testChunks: false,
-      permanentErrors:[500, 501],
+      // Chunk retries are disabled: each chunk is sent exactly once. A dropped
+      // connection (XHR status 0) or any HTTP reply terminates the chunk without a
+      // re-send, so every DPoP proof is used a single time and the backend can
+      // enforce replay protection on uploads like on any other request.
+      // permanentErrors lists the whole 100..599 range so any server reply is
+      // terminal; successStatuses is evaluated first, so 2xx still counts as success.
+      permanentErrors: HTTP_STATUS_CODES,
+      maxChunkRetries: 0,
       speedSmoothingFactor:0.01,
       allowDuplicateUploads:false,
       singleFile:false,
       generateUniqueIdentifier:() => {
         return crypto.randomUUID();
       },
-      headers:() => {
-        return {"X-Session": this.authenticationService.session.id};
+      // Per-call-site specifics (target, query, singleFile, ...) are merged in
+      // here. The DPoP hooks below are intentionally placed AFTER this spread so
+      // that no call site can override them and silently upload without a proof.
+      ...overrides,
+      // flow.js cannot sign asynchronously inside the (synchronous) headers
+      // callback, so each chunk is signed in the async preprocess hook and the
+      // resulting DPoP proof is stashed on the chunk for headers() to read.
+      preprocess: (chunk: any) => {
+        const target = chunk?.fileObj?.flowObj?.opts?.target || "";
+        let path = "/" + String(target).split("?")[0].split("#")[0].replace(/^\/+/, "");
+        // Match the backend htu: the request path only (no scheme/host), with the
+        // tenant prefix stripped. The proof binds method + path so it survives the
+        // proxies that commonly front GlobaLeaks and rewrite the origin.
+        path = path.replace(/^\/t\/[^/]+/, "");
+        const session = this.authenticationService.session;
+
+        this.cryptoService.generateDpopProof(
+          "POST",
+          path,
+          session ? session.id : undefined
+        ).then((proof) => {
+          chunk.dpopProof = proof;
+          chunk.preprocessFinished();
+        }).catch(() => {
+          chunk.preprocessFinished();
+        });
+      },
+      headers:(_file: any, chunk: any) => {
+        const headers: Record<string, string> = {"X-Session": this.authenticationService.session.id};
+        if (chunk && chunk.dpopProof) {
+          headers["DPoP"] = chunk.dpopProof;
+        }
+        return headers;
       }
-    };
+    } as FlowOptions;
   }
 
-  public getFlowInstance(): Flow {
-    return new Flow(this.getFlowOptions());
+  public getFlowInstance(overrides: Partial<FlowOptions> = {}): Flow {
+    return new Flow(this.getFlowOptions(overrides));
   }
 }

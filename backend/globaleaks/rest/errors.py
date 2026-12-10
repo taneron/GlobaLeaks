@@ -138,16 +138,6 @@ class InvalidTwoFactorAuthCode(GLException):
     status_code = 406
 
 
-class TorNetworkRequired(GLException):
-    """
-    A connection receiver not via Tor network is required to
-    be enforced with anonymity
-    """
-    reason = "Resource can be accessed only within Tor network"
-    error_code = 13
-    status_code = 403  # Forbidden
-
-
 class FileTooBig(GLException):
     """
     Raised when the uploaded file is bigger than acceptable
@@ -176,12 +166,23 @@ class SubmissionDisabled(GLException):
     status_code = 503  # Service not available
 
 
-class AccessLocationInvalid(GLException):
-    reason = "IP Address not allows to login from this location"
-    error_code = 16
-    status_code = 401
-
 class DuplicateUserError(GLException):
     reason = "A user with this username already exists"
     error_code = 17
     status_code = 422
+
+class InvalidDPoP(GLException):
+    """
+    The DPoP proof (RFC 9449) accompanying the request is missing or invalid
+    """
+    reason = "Invalid DPoP proof"
+    error_code = 18
+    status_code = 401
+
+class InvalidPoW(GLException):
+    """
+    The proof-of-work token accompanying the request is missing or invalid
+    """
+    reason = "Invalid PoW"
+    error_code = 19
+    status_code = 401

@@ -9,11 +9,7 @@ interface Mock {
   random?: string;
 }
 
-interface Mocks {
-  [path: string]: {
-    [selector: string]: Mock[];
-  };
-}
+type Mocks = Record<string, Record<string, Mock[]>>;
 
 class MockEngine {
   private mocks: Mocks = {};
@@ -65,7 +61,7 @@ class MockEngine {
           for (i in this.mocks[path][selector]) {
             try {
               this.applyMock(this.mocks[path][selector][i]);
-            } catch (e) {
+            } catch {
               continue;
             }
           }

@@ -1,13 +1,13 @@
 import copy
 import os
 
-from datetime import datetime
+
+from sqlalchemy import func, or_, not_
 
 from globaleaks import models
 from globaleaks.models.config import ConfigFactory
 from globaleaks.orm import transact
 from globaleaks.state import State
-from sqlalchemy import or_, not_
 
 
 def get_identity_files(data):
@@ -66,25 +66,16 @@ def serialize_archived_questionnaire_schema(questionnaire_schema, language):
 
 
 def serialize_identityaccessrequest(session, identityaccessrequest):
-    itip, request_user = session.query(models.InternalTip, models.User) \
-                                .filter(models.InternalTip.id == identityaccessrequest.internaltip_id,
-                                        models.User.id == identityaccessrequest.request_user_id).one()
-
-    reply_user = session.query(models.User) \
-                        .filter(models.User.id == identityaccessrequest.reply_user_id).one_or_none()
-
     return {
         'id': identityaccessrequest.id,
         'internaltip_id': identityaccessrequest.internaltip_id,
         'request_date': identityaccessrequest.request_date,
-        'request_user_name': request_user.name,
+        'request_user_id': identityaccessrequest.request_user_id,
         'request_motivation': identityaccessrequest.request_motivation,
         'reply_date': identityaccessrequest.reply_date,
-        'reply_user_name': reply_user.id if reply_user is not None else '',
+        'reply_user_id': identityaccessrequest.reply_user_id,
         'reply': identityaccessrequest.reply,
-        'reply_motivation': identityaccessrequest.reply_motivation,
-        'submission_progressive': itip.progressive,
-        'submission_date': itip.creation_date
+        'reply_motivation': identityaccessrequest.reply_motivation
     }
 
 
@@ -141,6 +132,7 @@ def serialize_ifile(session, ifile):
         'size': ifile.size,
         'type': ifile.content_type,
         'reference_id': ifile.reference_id,
+        'masked': False,
         'error': error
     }
 
@@ -165,6 +157,7 @@ def serialize_wbfile(session, ifile, wbfile):
         'size': ifile.size,
         'type': ifile.content_type,
         'reference_id': ifile.reference_id,
+        'masked': False,
         'error': error
     }
 
@@ -182,11 +175,13 @@ def serialize_rfile(session, rfile):
     return {
         'id': rfile.id,
         'creation_date': rfile.creation_date,
+        'author_id': rfile.author_id,
         'name': rfile.name,
         'size': rfile.size,
         'type': rfile.content_type,
         'description': rfile.description,
         'visibility': rfile.visibility,
+        'masked': False,
         'error': error
     }
 
@@ -213,7 +208,7 @@ def serialize_itip(session, internaltip, language):
         'tor': internaltip.tor,
         'mobile': internaltip.mobile,
         'reminder_date' : internaltip.reminder_date,
-        'enable_whistleblower_identity': internaltip.enable_whistleblower_identity,
+        'identity_provided': internaltip.enable_whistleblower_identity,
         'enable_whistleblower_download': not internaltip.deprecated_crypto_files_pub_key,
         'last_access': internaltip.last_access,
         'score': internaltip.score,
@@ -231,10 +226,6 @@ def serialize_itip(session, internaltip, language):
     for itd in session.query(models.InternalTipData).filter(models.InternalTipData.internaltip_id == internaltip.id):
         ret['data'][itd.key] = itd.value
         ret['data'][itd.key + "_date"] = itd.creation_date
-
-    for redaction in session.query(models.Redaction) \
-                            .filter(models.Redaction.internaltip_id == internaltip.id):
-        ret['redactions'].append(serialize_redaction(session, redaction))
 
     return ret
 
@@ -270,13 +261,15 @@ def serialize_rtip(session, itip, rtip, language):
     if iar:
         ret['iar'] = serialize_identityaccessrequest(session, iar)
 
-    for receiver in session.query(models.User) \
-                           .filter(models.User.id == models.ReceiverTip.receiver_id,
-                                   models.ReceiverTip.internaltip_id == itip.id):
-        ret['receivers'].append({
-          'id': receiver.id,
-          'name': receiver.name
-        })
+    for redaction in session.query(models.Redaction) \
+                            .filter(models.Redaction.internaltip_id == itip.id):
+        ret['redactions'].append(serialize_redaction(session, redaction))
+
+    active_receiver_ids = session.query(models.ReceiverTip.receiver_id) \
+        .filter(models.ReceiverTip.internaltip_id == itip.id) \
+        .distinct()
+    active_receiver_ids = set(rid for (rid,) in active_receiver_ids)
+    other_receiver_ids = set()
 
     denied_identity_files = ['1']
     if 'whistleblower_identity' in ret['data']:
@@ -290,7 +283,7 @@ def serialize_rtip(session, itip, rtip, language):
 
     for ifile, wbfile in session.query(models.InternalFile, models.WhistleblowerFile) \
                                .filter(models.InternalFile.id == models.WhistleblowerFile.internalfile_id,
-                                       not_(models.InternalFile.reference_id.in_(denied_identity_files)),
+                                       not_(func.substr(models.InternalFile.reference_id, 1, 36).in_(denied_identity_files)),
                                        models.WhistleblowerFile.receivertip_id == rtip.id):
         ret['wbfiles'].append(serialize_wbfile(session, ifile, wbfile))
 
@@ -299,12 +292,28 @@ def serialize_rtip(session, itip, rtip, language):
                                  or_(models.ReceiverFile.visibility != 2,
                                      models.ReceiverFile.author_id == user_id)):
         ret['rfiles'].append(serialize_rfile(session, rfile))
+        if rfile.author_id:
+            other_receiver_ids.add(rfile.author_id)
 
     for comment in session.query(models.Comment) \
                           .filter(models.Comment.internaltip_id == itip.id,
                                   or_(models.Comment.visibility != 2,
                                       models.Comment.author_id == user_id)):
         ret['comments'].append(serialize_comment(session, comment))
+        if comment.author_id:
+            other_receiver_ids.add(comment.author_id)
+
+    receiver_ids = active_receiver_ids | other_receiver_ids
+
+    users = session.query(models.User).filter(models.User.id.in_(receiver_ids)).all()
+    user_map = {user.id: user for user in users}
+    for uid in receiver_ids:
+        user = user_map.get(uid)
+        ret['receivers'].append({
+            'id': uid,
+            'name': user.name if user else 'Recipient',
+            'active': uid in active_receiver_ids
+        })
 
     return ret
 
@@ -312,13 +321,11 @@ def serialize_rtip(session, itip, rtip, language):
 def serialize_wbtip(session, itip, language):
     ret = serialize_itip(session, itip, language)
 
-    for receiver in session.query(models.User) \
-                           .filter(models.User.id == models.ReceiverTip.receiver_id,
-                                   models.ReceiverTip.internaltip_id == itip.id):
-        ret['receivers'].append({
-          'id': receiver.id,
-          'name': receiver.public_name
-        })
+    active_receiver_ids = session.query(models.ReceiverTip.receiver_id) \
+        .filter(models.ReceiverTip.internaltip_id == itip.id) \
+        .distinct()
+    active_receiver_ids = set(rid for (rid,) in active_receiver_ids)
+    other_receiver_ids = set()
 
     for ifile in session.query(models.InternalFile) \
                         .filter(models.InternalFile.internaltip_id == itip.id):
@@ -328,11 +335,27 @@ def serialize_wbtip(session, itip, language):
                          .filter(models.ReceiverFile.internaltip_id == itip.id,
                                  models.ReceiverFile.visibility == 0):
         ret['rfiles'].append(serialize_rfile(session, rfile))
+        if rfile.author_id:
+            other_receiver_ids.add(rfile.author_id)
 
     for comment in session.query(models.Comment) \
                           .filter(models.Comment.internaltip_id == itip.id,
                                   models.Comment.visibility == 0):
         ret['comments'].append(serialize_comment(session, comment))
+        if comment.author_id:
+            other_receiver_ids.add(comment.author_id)
+
+    receiver_ids = active_receiver_ids | other_receiver_ids
+
+    users = session.query(models.User).filter(models.User.id.in_(receiver_ids)).all()
+    user_map = {user.id: user for user in users}
+    for uid in receiver_ids:
+        user = user_map.get(uid)
+        ret['receivers'].append({
+            'id': uid,
+            'name': user.public_name if user else 'Recipient',
+            'active': uid in active_receiver_ids
+        })
 
     return ret
 

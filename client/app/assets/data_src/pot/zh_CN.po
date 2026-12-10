@@ -26,13 +26,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2015,2017-2018,2020-2022\n"
-"Language-Team: Chinese (China) (http://app.transifex.com/otf/globaleaks/language/zh_CN/)\n"
+"PO-Revision-Date: 2026-03-19 11:46+0000\n"
+"Last-Translator: Anonymous "
+"<anonymous@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Chinese (Simplified Han script) <https://"
+"localizationlab.weblate.cloud/projects/globaleaks/stable/zh_Hans/>\n"
+"Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.16.2\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -57,14 +60,12 @@ msgid "Access requested"
 msgstr "已请求访问"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "访问揭发者身份的请求已发送至保管人。"
 
 msgid "Account recovery key"
 msgstr "帐户恢复密钥"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "活动"
@@ -111,16 +112,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "允许接收人删除报告"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "允许揭发者向报告添加附件"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "允许揭发者评论"
 
 msgid "Allow users to sign up"
 msgstr "允许用户注册"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "允许揭发者选择接收人"
 
 msgid "Allowed IP addresses"
@@ -180,7 +181,7 @@ msgstr "授权"
 msgid "Authorize"
 msgstr "授权"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "授权访问揭发者身份"
 
 msgid "Authorized"
@@ -343,7 +344,7 @@ msgstr "已拒绝"
 msgid "Deny"
 msgstr "拒绝"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "拒绝访问揭发者身份"
 
 msgid "Description"
@@ -466,6 +467,9 @@ msgstr "启用"
 msgid "Enter a name for the copy"
 msgstr "输入副本的名称"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "输入双重验证代码"
 
@@ -532,7 +536,7 @@ msgstr "税控码"
 msgid "Footer"
 msgstr "页脚"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -587,7 +591,7 @@ msgstr ""
 msgid "Group of questions"
 msgstr "一组问题"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "已提交报告？请输入回执。"
 
 msgid "Hidden"
@@ -602,6 +606,7 @@ msgstr "高"
 msgid "Hint"
 msgstr "提示"
 
+#, fuzzy
 msgid "Home"
 msgstr "主页"
 
@@ -713,6 +718,9 @@ msgstr "允许平台可不使用 Tor 访问"
 
 msgid "License"
 msgstr "许可"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "记录内部用户访问"
@@ -865,6 +873,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "一个或多个接收人尚未执行首次登录。这表示他们将不会收到报告。"
 
+msgid "Open"
+msgstr "打开"
+
 msgid "Opened"
 msgstr "已打开"
 
@@ -961,7 +972,7 @@ msgstr "问题组"
 msgid "Question templates"
 msgstr "问题模版"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "向潜在揭发者征求的问题"
 
 msgid "Questionnaire"
@@ -975,6 +986,9 @@ msgstr "问卷"
 
 msgid "Questions"
 msgstr "问题"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "接收者"
@@ -1012,7 +1026,7 @@ msgstr "正则表达式"
 msgid "Regular expression validator"
 msgstr "正则表达式验证器"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "请记下该报告的回执。"
 
 msgid "Reminder date"
@@ -1042,7 +1056,7 @@ msgstr "报告状态"
 msgid "Reports"
 msgstr "报告"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "请求访问揭发者身份"
 
 msgid "Request date"
@@ -1087,7 +1101,7 @@ msgstr "未找到资源"
 msgid "Restrict access to specific IP addresses"
 msgstr "限制特定 IP 地址访问"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1261,7 +1275,13 @@ msgstr "提交已禁用"
 msgid "Submit"
 msgstr "提交"
 
+msgid "Submit a report"
+msgstr "提交报告"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1335,6 +1355,7 @@ msgid ""
 "deselected:"
 msgstr "以下接收人将收到您的报告，并且不可取消选择："
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
@@ -1371,7 +1392,7 @@ msgstr "提供的恢复密钥无效。"
 msgid "The provided reset token is invalid or expired."
 msgstr "提供的重置令牌无效或过期。"
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "该回执无效或是报告已过期。"
 
 msgid "The specified input is not valid."
@@ -1395,10 +1416,10 @@ msgstr "在下次登录时，该用户将被强制更改密码。"
 msgid "The validation link is either incorrect or has expired."
 msgstr "验证链接不正确或是已经过期。"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "该揭发者已查看最近更新"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "该揭发者尚未查看最近更新"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1485,8 +1506,8 @@ msgid "Use as default"
 msgstr "以默认方式使用"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "请使用该 16 位回执登录。这样您可查看我们向您发送的全部消息，并且还可添加额外信息。"
 
 msgid "Use the first site for administrative purposes only"
@@ -1537,12 +1558,15 @@ msgstr "正在等待文件完成上传。"
 msgid "Warning"
 msgstr "警告"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "为了防止接收人忘记密码时丢失数据，我们建议选择该选项。另一方面，如果您想要的系统，只允许接收人访问提交内容，请勿使用该功能。"
+msgstr ""
+"为了防止接收人忘记密码时丢失数据，我们建议选择该选项。另一方面，如果您想要的"
+"系统，只允许接收人访问提交内容，请勿使用该功能。"
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1560,10 +1584,10 @@ msgstr "弱"
 msgid "Welcome!"
 msgstr "欢迎！"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "揭发者"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "揭发者上次访问"
 
 msgid "Whistleblowing Policy"
@@ -1583,7 +1607,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "正在以非匿名的方式连接服务器，但该服务器仅支持匿名提交。"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1609,6 +1633,7 @@ msgstr "新的电子邮件地址已验证。"
 msgid "Your report was successful."
 msgstr "您的报告已成功提交。"
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "您的揭发者平台已接近完成！"
 
@@ -1632,9 +1657,6 @@ msgstr "输入必须为数字。"
 
 msgid "seconds"
 msgstr "秒"
-
-msgid "File a report"
-msgstr "提交报告"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1751,6 +1773,7 @@ msgstr "谨致，"
 msgid "Account activation"
 msgstr "帐户激活"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "您的揭发平台现在可访问："
 
@@ -1765,22 +1788,6 @@ msgstr "平台将自动删除："
 
 msgid "Access instructions"
 msgstr "访问指令"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "侦测到最近活动数量异常。"
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "这可能表示受到了攻击（如有人使用虚假信息对服务器进行淹没攻击），或者只是项目可见性增加，带来了访问激增。"
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "请检查该问题，以确定是否正当。"
-
-msgid "The activities with unusual stats are:"
-msgstr "异常状态的活动是："
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1801,14 +1808,6 @@ msgid ""
 msgstr "GlobaLeaks 技术保护服务器状态检查组件，可在出现需要关注的事件时提醒您。"
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "更多信息，请登录“管理员”界面，查看“系统状态”和“异常”部分。"
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "在 {NodeName} 侦测到异常状况"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "该电子邮件通知您，以下用户的 PGP 密钥即将或已经过期："
@@ -1821,6 +1820,7 @@ msgstr "没有有效的 PGP 公钥，系统将无法发送加密通知。"
 msgid "PGP key expiration alert"
 msgstr "PGP 公钥过期提醒"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "新建的揭发网站已注册。"
 
@@ -1836,6 +1836,7 @@ msgstr "名称：{Name}"
 msgid "Email: {Email}"
 msgstr "电子邮件：{Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "新的揭发网站已注册"
 
@@ -1873,6 +1874,7 @@ msgstr "来自：{Author}"
 msgid "Date: {EventTime}"
 msgstr "日期：{EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "来自：揭发者"
 
@@ -1914,6 +1916,7 @@ msgstr "系统将继续尝试。"
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS 证书续订失败"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
@@ -1922,34 +1925,35 @@ msgstr "该邮件通知您，保管人已授权您访问报告 {TipNum} 揭发�
 msgid "The report can be accessed at:"
 msgstr "此报告可在此访问："
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "已授权访问揭发者身份"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
 msgstr "该邮件提醒您，保管人已拒绝您访问报告 {TipNum} 揭发者身份。"
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "已解决访问揭发者身份"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "该邮件通知您，接收人已请求访问报告 {TipNum} 揭发者的身份"
 
 msgid "The request can be accessed at:"
 msgstr "此请求可在此访问："
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "访问揭发者身份的新请求"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "该邮件通知您，报告 {TipNum} 揭发者已提供他们的身份。"
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "该揭发者已提供他们的身份。"
 
 msgid ""

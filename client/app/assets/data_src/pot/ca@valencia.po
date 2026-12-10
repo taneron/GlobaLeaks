@@ -19,13 +19,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: José Javier Alamá Izquierdo, 2022-2025\n"
-"Language-Team: Catalan (Valencian) (http://app.transifex.com/otf/globaleaks/language/ca@valencia/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Valencian <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/ca@valencia/>\n"
+"Language: ca@valencia\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ca@valencia\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -50,14 +53,12 @@ msgid "Access requested"
 msgstr "Accés demanat"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "El responsable ha demanat l'accés a la identitat de l'informador."
 
 msgid "Account recovery key"
 msgstr "Clau de recuperació del compte"
-
-msgid "Act on behalf of a whistleblower"
-msgstr "Actuar en nom d'un denunciant"
 
 msgid "Activities"
 msgstr "Activitats"
@@ -104,16 +105,16 @@ msgstr "Permet a este usuari canviar la data d'expiració de les denúncies"
 msgid "Allow the recipient to delete reports"
 msgstr "Permet a este usuari esborrar denúncies"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Permet a l'informador afegir arxius adjunts a l'enviament"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Permet a l'informador escriure comentaris"
 
 msgid "Allow users to sign up"
 msgstr "Permetre als usuaris registrar-se"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Permet als informadors que seleccionen els seus destinataris"
 
 msgid "Allowed IP addresses"
@@ -173,7 +174,7 @@ msgstr "Autorització"
 msgid "Authorize"
 msgstr "Autoritzar"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Autoritza l'accés a la identitat de l'informador"
 
 msgid "Authorized"
@@ -336,7 +337,7 @@ msgstr "Denegat"
 msgid "Deny"
 msgstr "Denegar"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Denega l'accés a la identitat de l'informador"
 
 msgid "Description"
@@ -459,6 +460,9 @@ msgstr "Activat"
 msgid "Enter a name for the copy"
 msgstr "Introduïsca un nom per a la còpia"
 
+msgid "Enter a report"
+msgstr "Actuar en nom d'un denunciant"
+
 msgid "Enter the two factor authentication code"
 msgstr "Introduïu el codi d'autenticació de doble factor"
 
@@ -525,7 +529,7 @@ msgstr "Codi postal"
 msgid "Footer"
 msgstr "Peu de pàgina"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr "Per raons de seguretat el codi s'ha de canviar"
 
 msgid ""
@@ -580,7 +584,7 @@ msgstr "Concedir accés"
 msgid "Group of questions"
 msgstr "Conjunt de preguntes"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Ha presentat ja una denúncia? Introduïsca el seu codi."
 
 msgid "Hidden"
@@ -595,6 +599,7 @@ msgstr "Alt"
 msgid "Hint"
 msgstr "Suggeriment"
 
+#, fuzzy
 msgid "Home"
 msgstr "Inici"
 
@@ -706,6 +711,9 @@ msgstr "Permetre que la plataforma siga accessible sense Tor"
 
 msgid "License"
 msgstr "Llicència"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Registrar accessos d'usuaris interns"
@@ -858,6 +866,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Un o més destinataris encara no han realitzat el primer accés. Açó vol dir que no rebran denúncies."
 
+msgid "Open"
+msgstr "Obert"
+
 msgid "Opened"
 msgstr "Obert"
 
@@ -954,7 +965,7 @@ msgstr "Grup de preguntes"
 msgid "Question templates"
 msgstr "Plantilla de preguntes"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Pregunta per sol·licitar possibles informadors"
 
 msgid "Questionnaire"
@@ -968,6 +979,9 @@ msgstr "Qüestionaris"
 
 msgid "Questions"
 msgstr "Qüestions"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "Receptors"
@@ -1005,7 +1019,7 @@ msgstr "Expressió regular"
 msgid "Regular expression validator"
 msgstr "Validador d'expressió regular"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Recorde el seu codi per a aquesta denúncia."
 
 msgid "Reminder date"
@@ -1035,7 +1049,7 @@ msgstr "Estat de les denúncies."
 msgid "Reports"
 msgstr "Denúncies"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Demane l'accés a la identitat de l'informador"
 
 msgid "Request date"
@@ -1080,7 +1094,7 @@ msgstr "No s'ha trobat el recurs"
 msgid "Restrict access to specific IP addresses"
 msgstr "Restringir l'accés a les direccions IP específiques"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr "Denunciants que fan seguiment de la denúncia."
 
 msgid "Revoke access"
@@ -1254,8 +1268,14 @@ msgstr "Enviaments deshabilitats"
 msgid "Submit"
 msgstr "Envia"
 
+msgid "Submit a report"
+msgstr "Presentar una denúncia."
+
 msgid "Subscribed"
 msgstr "Subscrit"
+
+msgid "Subscribed later"
+msgstr ""
 
 msgid "Subscription date"
 msgstr "Data de subscripció"
@@ -1328,10 +1348,13 @@ msgid ""
 "deselected:"
 msgstr "Els destinataris següents rebran la vostra denúncia obligatòriament:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "El següent procediment pas a pas vos guiarà per a la creació de la vostra plataforma de comunicació."
+msgstr ""
+"El següent procediment pas a pas vos guiarà per a la creació de la vostra "
+"plataforma de comunicació."
 
 msgid "The link will expire in 7 days."
 msgstr "L'enllaç expirarà en 7 dies"
@@ -1364,7 +1387,7 @@ msgstr "La clau de recuperación proporcionada no es vàlida."
 msgid "The provided reset token is invalid or expired."
 msgstr "El token de reinicialització es invàlid o ha expirat."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "El codi és invàlid o la denúncia ha expirat."
 
 msgid "The specified input is not valid."
@@ -1388,10 +1411,10 @@ msgstr "L'usuari es vorà forçat a canviar la contrasenya la pròxima vegada qu
 msgid "The validation link is either incorrect or has expired."
 msgstr "L'enllaç de validació és incorrecte o ha expirat."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "L'alertador ja ha llegit l'última actualització"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "L'alertador encara no ha llegit l'última actualització"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1445,7 +1468,7 @@ msgid "Trigger question"
 msgstr "Pregunta d'activació"
 
 msgid "Triggered by score:"
-msgstr "Activat per puntuació"
+msgstr "Activat per puntuació:"
 
 msgid "Turn on email notifications"
 msgstr "Activa les notificacions per correu electrònic"
@@ -1478,8 +1501,8 @@ msgid "Use as default"
 msgstr "Utilitzar com a predeterminat"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Faça servir el codi de 16 dígits per a entrar a la plataforma. Li permetrà vore els missatges que li enviem o afegir informació addicional."
 
 msgid "Use the first site for administrative purposes only"
@@ -1530,12 +1553,17 @@ msgstr "Esperant que la pujada d'arxiu(s) es complete"
 msgid "Warning"
 msgstr "Advertència"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Us recomanem que seleccioneu aquesta opció si voleu protegir les dades de la pèrdua en cas que els destinataris perdin la contrasenya. D'altra banda, no us aconsellaríem utilitzar aquesta funció si voleu configurar un sistema on només els destinataris puguin accedir als enviaments."
+msgstr ""
+"Us recomanem que seleccioneu aquesta opció si voleu protegir les dades de la "
+"pèrdua en cas que els destinataris perdin la contrasenya. D'altra banda, no "
+"us aconsellaríem utilitzar aquesta funció si voleu configurar un sistema on "
+"només els destinataris puguin accedir als enviaments."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1553,10 +1581,10 @@ msgstr "Baix"
 msgid "Welcome!"
 msgstr "Benvingut!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Informador"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Últim accés de l'Informant"
 
 msgid "Whistleblowing Policy"
@@ -1576,8 +1604,8 @@ msgid ""
 "only anonymous submissions"
 msgstr "S'està connectant al servidor de manera no anònima i aquest servidor només admet lliuraments anònims"
 
-msgid "You are operating on behalf of a whistleblower."
-msgstr "Vosté està operant en nom d'un denunciant"
+msgid "You are entering a report received through other channels."
+msgstr ""
 
 msgid ""
 "You are strongly advised to visit this site using the app called Tor "
@@ -1602,6 +1630,7 @@ msgstr "La seua nova adreça de correu ha segut validada."
 msgid "Your report was successful."
 msgstr "La teua denúncia s'ha registrat amb èxit."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "¡Su plataforma para informantes casi está lista!"
 
@@ -1625,9 +1654,6 @@ msgstr "Per favor, introduisca només números."
 
 msgid "seconds"
 msgstr "segons"
-
-msgid "File a report"
-msgstr "Presentar una denúncia."
 
 msgid "Select a reporting channel:"
 msgstr "Trie un canal de denúncia:"
@@ -1744,6 +1770,7 @@ msgstr "Reba una salutació cordial,"
 msgid "Account activation"
 msgstr "Activació del compte"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "La plataforma de denúncies és ara accessible a:"
 
@@ -1758,22 +1785,6 @@ msgstr "La plataforma serà automàticament eliminada el:"
 
 msgid "Access instructions"
 msgstr "Instruccions d'accés"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Sembla que el nombre d'activitats que s'ha detectat recentment és més elevat de l'habitual."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Això podria ser un senyal d'un atac (per exemple, algú que intenta inundar el servidor amb informació falsa) o només un repunt d'ús a causa d'una major visibilitat del projecte."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Examineu el problema per determinar si és legítim o no."
-
-msgid "The activities with unusual stats are:"
-msgstr "Les activitats amb estadístiques inusuals són les següents:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr "Espai disponible en disc: {FreeMemory}/{TotalMemory}"
@@ -1794,14 +1805,6 @@ msgid ""
 msgstr "La tecnologia de GlobaLeaks inclou un component de comprovació de l'estat del servidor que t'avisarà en cas que hi haja qualsevol cosa que demane la teua atenció."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Per a més informació, entra a la interfície d'administració i comprova els apartats de \"Estadístiques del sistema\" i \"Anomalies\"."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "S'ha detectat una anomalia a {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Això és un correu electrònic per notificar-te que la clau PGP dels usuaris següents està a punt d'expirar o ja ha expirat:"
@@ -1814,6 +1817,7 @@ msgstr "Sense una clau PGP vàlida, el sistema no serà capaç d'enviar notifica
 msgid "PGP key expiration alert"
 msgstr "Alerta d'expiració de la clau PGP"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "S'ha enregistrat un nou lloc per a alertadors."
 
@@ -1829,6 +1833,7 @@ msgstr "Nom: {Name}"
 msgid "Email: {Email}"
 msgstr "Correu electrònic: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Nou lloc per a alertadors enregistrat"
 
@@ -1866,6 +1871,7 @@ msgstr "De: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Data: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "De: Informador"
 
@@ -1907,42 +1913,49 @@ msgstr "El sistema continuarà intentant-ho."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Renovació del certificat HTTPS fallida."
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Amb aquest missatge de correu electrònic et volem notificar que el guardià us ha autoritzat a accedir a la identitat de l'informador de la denúncia {TipNum}."
+msgstr ""
+"Amb aquest missatge de correu electrònic et volem notificar que el guardià "
+"us ha autoritzat a accedir a la identitat de l'informador de la denúncia "
+"{TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "La petició pot ser accedida a:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Accés autoritzat a la identitat de l'informador"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Amb aquest missatge de correu electrònic et volem notificar que el guardià t'ha denegat l'accés a la identitat de l'informador de la denúncia {TipNum}."
+msgstr ""
+"Amb aquest missatge de correu electrònic et volem notificar que el guardià "
+"t'ha denegat l'accés a la identitat de l'informador de la denúncia {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Accés denegat a la identitat de l'informador"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Amb aquest missatge de correu electrònic li notifiquem que el destinatari ha demanat accedir a la identitat de l'informador del lliurament {TipNum}."
 
 msgid "The request can be accessed at:"
 msgstr "La petició pot ser accedida a:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Nova petició d'accés a la identitat de l'informador"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Amb aquest missatge de correu electrònic li notifiquem que l'informador de la denúncia {TipNum} ha introduït la seua identitat."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "L'informador ha introduït la seua identitat"
 
 msgid ""
@@ -1977,7 +1990,7 @@ msgid ""
 msgstr "Sense una clau PGP vàlida, el sistema no podrà encriptar les dades que se li han proporcionat."
 
 msgid "Click the link to activate the platform:"
-msgstr "Seleccione l'enllaç per activar la plataforma"
+msgstr "Seleccione l'enllaç per activar la plataforma:"
 
 msgid "Activation"
 msgstr "Activació"
@@ -2046,3 +2059,6 @@ msgstr "Rol: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Contrasenya: {Password}"
+
+msgid "Reset password"
+msgstr "Estableix la contrasenya"

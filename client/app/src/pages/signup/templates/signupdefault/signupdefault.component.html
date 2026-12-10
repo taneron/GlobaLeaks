@@ -1,4 +1,4 @@
-<form #signupform="ngForm" [ngClass]="{ 'was-validated': validated }" novalidate>
+<form #signupform="ngForm" [class.was-validated]="validated" novalidate>
   <div class="row">
     <div class="col-md-12">
       <div class="title">{{'Sign up'|translate}}</div>
@@ -6,37 +6,35 @@
   </div>
   <div class="row">
     <div class="col-md-12 form-group">
-      <label>
+      <label for="signup-subdomain">
         <span>{{'Site'|translate}}</span>
         <span class="text-danger" ngbTooltip="{{'This field is mandatory' | translate}}">*</span>
       </label>
       <div class="input-group">
-        <input name="subdomain" class="form-control" [(ngModel)]="signup.subdomain" type="text" subdomainvalidators required>
-        <span class="input-group-append">
-          <span class="input-group-text">.{{appDataService.public.node.rootdomain}}</span>
-        </span>
+        <input id="signup-subdomain" name="subdomain" class="form-control" [(ngModel)]="signup().subdomain" type="text" maxlength="40" srcSubdomainValidator required>
+        <span class="input-group-text rounded-start-0">.{{appDataService.public.node.rootdomain}}</span>
       </div>
     </div>
   </div>
   <div class="row">
     <div class="col-md-6 form-group">
-      <label>{{'Name'|translate}}</label>
+      <label for="signup-name">{{'Name'|translate}}</label>
       <span class="text-danger" ngbTooltip="{{'This field is mandatory' | translate}}">*</span>
-      <input name="name" class="form-control" [(ngModel)]="signup.name" type="text" required>
+      <input id="signup-name" name="name" class="form-control" [(ngModel)]="signup().name" type="text" required>
     </div>
     <div class="col-md-6 form-group">
-      <label>{{'Surname'|translate}}</label>
+      <label for="signup-surname">{{'Surname'|translate}}</label>
       <span class="text-danger" ngbTooltip="{{'This field is mandatory' | translate}}">*</span>
-      <input name="surname" class="form-control" [(ngModel)]="signup.surname" type="text" required>
+      <input id="signup-surname" name="surname" class="form-control" [(ngModel)]="signup().surname" type="text" required>
     </div>
   </div>
   <div class="row">
     <div class="col-md-6 form-group">
-      <label>
+      <label for="signup-email">
         <span>{{'Email address'|translate}}</span>
         <span class="text-danger" ngbTooltip="{{'This field is mandatory' | translate}}">*</span>
       </label>
-      <input #mail_address="ngModel" name="mail_address" class="form-control" [(ngModel)]="signup.email" type="email" [ngClass]="{'is-invalid': validated && mail_address.invalid}" [pattern]="emailRegex" required>
+      <input id="signup-email" #mail_address="ngModel" name="mail_address" class="form-control" [(ngModel)]="signup().email" type="email" [class.is-invalid]="validated && mail_address.invalid" [pattern]="emailRegex" required>
       @if (validated && mail_address?.errors?.['pattern']) {
         <div class="text-danger">
           <span>{{'Invalid email address'|translate}}</span>
@@ -44,23 +42,23 @@
       }
     </div>
     <div class="col-md-6 form-group">
-      <label>
+      <label for="signup-email-confirm">
         <span>{{'Email address'|translate}} ({{'Confirmation'|translate}})</span>
         <span class="text-danger" ngbTooltip="{{'This field is mandatory' | translate}}">*</span>
       </label>
-      <input name="email" class="form-control" [(ngModel)]="confirmation_email" disableCcp="" type="email" [ngClass]="{'is-invalid': validated && signup.email !== confirmation_email}" required>
-      @if (validated && signupform && mail_address.valid && signup.email !== confirmation_email) {
+      <input id="signup-email-confirm" name="email" class="form-control" [(ngModel)]="confirmation_email" srcDisableCcp="" type="email" [class.is-invalid]="validated && signup().email !== confirmation_email" required>
+      @if (validated && signupform && mail_address.valid && signup().email !== confirmation_email) {
         <div class="text-danger">
           <span>{{'Invalid confirmation'|translate}}</span>
         </div>
       }
     </div>
   </div>
-  <src-tos [signup]="signup" [signupform]="signupform"></src-tos>
+  <src-tos [signup]="signup()" [signupform]="signupform"></src-tos>
   <div class="row">
     <div class="col-md-12">
       <button class="ButtonNext btn btn-primary" type="submit" (click)="(validated = true) && !signupform.invalid && complete.emit()">
-        <i class="fa-solid fa-check"></i>
+        <i class="fas fa-check"></i>
         <span>{{'Proceed'|translate}}</span>
       </button>
     </div>

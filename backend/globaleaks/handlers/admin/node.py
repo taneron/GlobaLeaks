@@ -1,13 +1,12 @@
-from twisted.internet.defer import inlineCallbacks, returnValue
+from twisted.internet.defer import inlineCallbacks
 
 from globaleaks import models, LANGUAGES_SUPPORTED_CODES, LANGUAGES_SUPPORTED
 from globaleaks.db.appdata import load_appdata
 from globaleaks.handlers.base import BaseHandler
 from globaleaks.handlers.public import db_get_languages
 from globaleaks.models.config import ConfigFactory, ConfigL10NFactory
-from globaleaks.orm import db_del, tw
+from globaleaks.orm import db_del, db_log, tw
 from globaleaks.rest import errors, requests
-from globaleaks.utils.crypto import GCE
 from globaleaks.utils.fs import read_file
 from globaleaks.utils.log import log
 
@@ -93,8 +92,6 @@ def db_update_node(session, tid, user_session, request, language):
     :param language: the language in which to localize data
     :return: Return the serialized configuration for the specified tenant
     """
-    root_config = ConfigFactory(session, 1)
-
     config = ConfigFactory(session, tid)
 
     config.update('node', request)
@@ -110,6 +107,8 @@ def db_update_node(session, tid, user_session, request, language):
 
     if tid == 1:
         log.setloglevel(config.get_val('log_level'))
+
+    db_log(session, tid=tid, type='update_node', user_id=user_session.user_id)
 
     return db_admin_serialize_node(session, tid, language)
 
@@ -140,7 +139,7 @@ class NodeInstance(BaseHandler):
                        self.request.language,
                        config_desc=config[0])
 
-        returnValue(ret)
+        return ret
 
     @inlineCallbacks
     def put(self):
@@ -158,4 +157,4 @@ class NodeInstance(BaseHandler):
                        request,
                        self.request.language)
 
-        returnValue(ret)
+        return ret

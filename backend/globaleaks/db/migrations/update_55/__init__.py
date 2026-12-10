@@ -1,8 +1,8 @@
 # -*- coding: UTF-8
 from globaleaks.db.migrations.update import MigrationBase
 from globaleaks.models import Model
-from globaleaks.models.enums import *
-from globaleaks.models.properties import *
+from globaleaks.models.enums import EnumUserRole
+from globaleaks.models.properties import Boolean, Column, DateTime, Enum, Integer, JSON, UnicodeText, uuid4
 from globaleaks.utils.utility import datetime_now, datetime_null
 
 
@@ -81,5 +81,4 @@ class MigrationScript(MigrationBase):
               'substatus': ssc.substatus
             }
 
-            self.session_new.add(log)
-            self.entries_count['AuditLog'] += 1
+            self.add_entry('AuditLog', log)

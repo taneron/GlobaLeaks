@@ -1,5 +1,6 @@
 import re
-from datetime import datetime
+import uuid
+from datetime import datetime, timezone
 from twisted.trial import unittest
 
 from globaleaks.utils import utility
@@ -23,8 +24,12 @@ class TestUtility(unittest.TestCase):
         self.assertIsNotNone(re.match(r'([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})',
                                       utility.uuid4()))
 
+    def test_invalid_uuid_validation(self):
+        self.assertTrue(utility.is_uuid4(str(uuid.uuid4())))
+        self.assertFalse(utility.is_uuid4("not-a-uuid"))
+
     def test_datetime_null(self):
-        self.assertEqual(utility.datetime_null(), datetime.utcfromtimestamp(0))
+        self.assertEqual(utility.datetime_null(), datetime.fromtimestamp(0, timezone.utc).replace(tzinfo=None))
 
     def test_get_expiration(self):
         date = utility.get_expiration(15)

@@ -1,3 +1,4 @@
+import contextlib
 import time
 
 from twisted.internet import task, defer, reactor
@@ -42,15 +43,23 @@ class Job(task.LoopingCall):
 
     @defer.inlineCallbacks
     def run(self):
-        self.begin()
-
         try:
-            yield self.operation()
-        except Exception as e:
-            if not self.state.shutdown:
-                self.on_error(e)
+            self.begin()
 
-        self.end()
+            try:
+                yield self.operation()
+            except Exception as e:
+                if not self.state.shutdown:
+                    self.on_error(e)
+
+        finally:
+            # always call end, even if operation() or on_error() raises
+            # Best-effort cleanup: swallow application errors so that shutdown
+            # completes, while letting KeyboardInterrupt/SystemExit propagate
+            # (contextlib.suppress(Exception) does not catch those).
+            if self.active is not None:
+                with contextlib.suppress(Exception):
+                    self.end()
 
     def begin(self):
         self.active = defer.Deferred()

@@ -2,12 +2,13 @@
 from globaleaks import models
 from globaleaks.handlers.base import BaseHandler
 from globaleaks.models import get_localized_values
-from globaleaks.orm import db_get, db_log, transact
+from globaleaks.orm import db_get, transact
 from globaleaks.rest import errors, requests
 from globaleaks.state import State
 from globaleaks.transactions import db_get_user
 from globaleaks.utils.crypto import generateRandomKey
 from globaleaks.utils.pgp import PGPContext
+from globaleaks.utils.crypto import sha256
 from globaleaks.utils.utility import datetime_now, datetime_null
 
 import globaleaks.handlers.user.validate_email
@@ -111,6 +112,12 @@ def get_user(session, tid, user_id, language):
 
     return user_serialize_user(session, user, language)
 
+def db_set_email_validation_token(user, email, validation_token):
+    user.change_email_date = datetime_now()
+    user.change_email_token = sha256(validation_token).decode()
+    user.change_email_address = email
+
+
 
 def db_user_update_user(session, tid, user_session, request):
     """
@@ -130,30 +137,38 @@ def db_user_update_user(session, tid, user_session, request):
                   models.User.id == user_session.user_id)
 
     user.language = request.get('language', State.tenants[tid].cache.default_language)
-    user.name = request['name']
-    user.public_name = request['public_name'] or request['name']
     user.notification = request['notification']
 
-    # If the email address changed, send a validation email
-    if request['mail_address'] != user.mail_address:
-        user.change_email_address = request['mail_address']
-        user.change_email_date = datetime_now()
-        user.change_email_token = generateRandomKey()
+    if user_session.role == 'admin' or user_session.has_permission('can_edit_general_settings'):
+        user.name = request['name']
+        user.public_name = request['public_name'] or request['name']
 
-        user_desc = user_serialize_user(session, user, user.language)
+        # If the email address changes, send a validation email
+        if request['mail_address'] != user.mail_address:
 
-        user_desc['mail_address'] = request['mail_address']
+            # Allow up to 3 changes within an hour
+            if State.RateLimit.check(b"email_validations_per_hour_per_user:" + user.id.encode(), 3, 3600) > 0:
+                raise errors.ForbiddenOperation
 
-        template_vars = {
-            'type': 'email_validation',
-            'user': user_desc,
-            'new_email_address': request['mail_address'],
-            'validation_token': user.change_email_token,
-            'node': db_admin_serialize_node(session, tid, user.language),
-            'notification': db_get_notification(session, tid, user.language)
-        }
+            token = generateRandomKey()
+            user.change_email_address = request['mail_address']
+            user.change_email_date = datetime_now()
+            user.change_email_token = sha256(token).decode()
 
-        State.format_and_send_mail(session, tid, user_desc['mail_address'], template_vars)
+            user_desc = user_serialize_user(session, user, user.language)
+
+            user_desc['mail_address'] = request['mail_address']
+
+            template_vars = {
+                'type': 'email_validation',
+                'user': user_desc,
+                'new_email_address': request['mail_address'],
+                'validation_token': token,
+                'node': db_admin_serialize_node(session, tid, user.language),
+                'notification': db_get_notification(session, tid, user.language)
+            }
+
+            State.format_and_send_mail(session, tid, user_desc['mail_address'], template_vars)
 
     parse_pgp_options(user, request)
 

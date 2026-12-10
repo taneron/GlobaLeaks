@@ -38,8 +38,6 @@ def db_create_questionnaire(session, tid, user_session, questionnaire_dict, lang
     questionnaire_dict['tid'] = tid
     q = db_add(session, models.Questionnaire, questionnaire_dict)
 
-    steps = questionnaire_dict.get('steps', [])
-
     for step in questionnaire_dict.get('steps', []):
         step['questionnaire_id'] = q.id
         db_create_step(session, tid, step, language)
@@ -98,6 +96,7 @@ def duplicate_questionnaire(session, tid, user_session, questionnaire_id, new_na
 
     :param session: An ORM session
     :param tid: A tnenat ID
+    :param user_session: The session of the user performing the operation
     :param questionnaire_id A questionnaire ID
     :param new_name: The name to be assigned to the new questionnaire
     """

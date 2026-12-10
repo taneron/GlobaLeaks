@@ -1,6 +1,7 @@
+import contextlib
 import os
 from nacl.encoding import Base64Encoder
-from twisted.internet.defer import inlineCallbacks, returnValue
+from twisted.internet.defer import inlineCallbacks
 
 from globaleaks import models
 from globaleaks.db.appdata import load_appdata
@@ -11,9 +12,10 @@ from globaleaks.handlers.user.reset_password import db_generate_password_reset_t
 from globaleaks.handlers.user import get_user
 from globaleaks.handlers.user.operation import disable_2fa
 from globaleaks.models import Config, InternalTip, User
-from globaleaks.models.config import db_set_config_variable, ConfigFactory, ConfigL10NFactory
+from globaleaks.models.config import db_get_protected_users, db_set_config_variable, ConfigFactory, ConfigL10NFactory
 from globaleaks.orm import db_del, db_get, db_log, transact, tw
 from globaleaks.rest import errors
+from globaleaks.sessions import Sessions
 from globaleaks.state import State
 from globaleaks.transactions import db_get_user
 from globaleaks.utils.crypto import GCE, sha256
@@ -23,8 +25,9 @@ from globaleaks.utils.utility import datetime_now
 
 
 @transact
-def enable_encryption(session, tid):
+def enable_encryption(session, tid, user_id):
     ConfigFactory(session, tid).set_val('encryption', True)
+    db_log(session, tid=tid, type='enable_encryption', user_id=user_id)
 
 
 @transact
@@ -32,16 +35,27 @@ def check_hostname(session, tid, hostname):
     """
     Ensure the hostname does not collide across tenants or include an origin that it shouldn't.
 
+    A hostname matching another tenant's hostname or subdomain is rejected.
+
     :param session: An ORM session
     :param tid: A tenant id
     :param hostname: The hostname to be evaluated
     """
     forbidden_endings = ('onion', 'localhost')
+
     existing_hostnames = {h.value for h in session.query(Config)
                                                   .filter(Config.tid != tid,
                                                           Config.var_name == 'hostname')}
 
-    if hostname and (hostname.endswith(forbidden_endings) or hostname in existing_hostnames):
+    existing_subdomains = {s.value for s in session.query(Config)
+                                                   .filter(Config.tid != tid,
+                                                           Config.var_name == 'subdomain')}
+
+    existing_subdomains.discard('')
+
+    if hostname and (hostname.endswith(forbidden_endings) or
+                     hostname in existing_hostnames or
+                     hostname.split('.')[0] in existing_subdomains):
         raise errors.InputValidationError('Hostname contains a forbidden origin or is already reserved')
 
 
@@ -68,6 +82,21 @@ def reset_submissions(session, tid, user_id):
     db_log(session, tid=tid, type='reset_reports', user_id=user_id)
 
 
+def db_get_session_escrow_key(session, user_session):
+    """
+    Load and decrypt the operator's escrow private key on demand.
+
+    The session only records whether the operator has escrow access (ek); the
+    key itself is reloaded from the operator's record and decrypted with the
+    session crypto key when actually needed.
+    """
+    operator = db_get(session, models.User,
+                      (models.User.id == user_session.user_id,
+                       models.User.tid == user_session.user_tid))
+
+    return GCE.asymmetric_decrypt(user_session.cc, Base64Encoder.decode(operator.crypto_escrow_prv_key))
+
+
 @transact
 def toggle_escrow(session, tid, user_session):
     root_config = ConfigFactory(session, 1)
@@ -82,8 +111,8 @@ def toggle_escrow(session, tid, user_session):
         config.set_val('crypto_escrow_pub_key', crypto_escrow_pub_key)
 
         if user.tid == tid:
-            user_session.ek = user.crypto_escrow_prv_key
             user.crypto_escrow_prv_key = Base64Encoder.encode(GCE.asymmetric_encrypt(user.crypto_pub_key, crypto_escrow_prv_key))
+            user_session.ek = True
 
         crypto_escrow_bkp_key = Base64Encoder.encode(GCE.asymmetric_encrypt(crypto_escrow_pub_key, user_session.cc))
 
@@ -99,15 +128,24 @@ def toggle_escrow(session, tid, user_session):
             session.query(models.User).filter(models.User.tid == tid, models.User.id != user_session.user_id).update({'password_change_needed': True}, synchronize_session=False)
 
     else:
+        # Only protected users may dismantle key escrow. When protected users
+        # exist, a non-protected operator must not be able to disable escrow
+        # and thus invalidate the privileged key recovery capability.
+        protected_users = db_get_protected_users(session, tid)
+        if protected_users and user_session.user_id not in protected_users:
+            raise errors.ForbiddenOperation
+
         if tid == 1:
             session.query(models.User).update({'crypto_escrow_bkp1_key': ''}, synchronize_session=False)
         else:
-            session.query(models.User).update({'crypto_escrow_bkp2_key': ''}, synchronize_session=False)
+            session.query(models.User).filter(models.User.tid == tid).update({'crypto_escrow_bkp2_key': ''}, synchronize_session=False)
 
         session.query(models.User).filter(models.User.tid == tid).update({'crypto_escrow_prv_key': ''}, synchronize_session=False)
 
         config.set_val('crypto_escrow_pub_key', '')
         config.set_val('crypto_escrow_prv_key', '')
+
+    db_log(session, tid=tid, type='toggle_escrow', user_id=user_session.user_id)
 
 
 @transact
@@ -128,14 +166,23 @@ def toggle_user_escrow(session, tid, user_session, user_id):
         return
 
     if not user.crypto_escrow_prv_key:
-        crypto_escrow_prv_key = GCE.asymmetric_decrypt(user_session.cc, Base64Encoder.decode(user_session.ek))
+        crypto_escrow_prv_key = db_get_session_escrow_key(session, user_session)
 
         if user_session.user_tid == 1 and tid != 1:
             crypto_escrow_prv_key = GCE.asymmetric_decrypt(crypto_escrow_prv_key, Base64Encoder.decode(ConfigFactory(session, tid).get_val('crypto_escrow_prv_key')))
 
         user.crypto_escrow_prv_key = Base64Encoder.encode(GCE.asymmetric_encrypt(user.crypto_pub_key, crypto_escrow_prv_key))
     else:
+        # Only protected users may revoke key escrow access. When protected
+        # users exist, a non-protected operator must not be able to revoke
+        # escrow keys and thus invalidate the privileged key recovery capability.
+        protected_users = db_get_protected_users(session, tid)
+        if protected_users and user_session.user_id not in protected_users:
+            raise errors.ForbiddenOperation
+
         user.crypto_escrow_prv_key = ''
+
+    db_log(session, tid=tid, type='toggle_user_escrow', user_id=user_session.user_id, object_id=user_id)
 
 
 @transact
@@ -174,17 +221,23 @@ def db_reset_smtp_settings(session, tid):
 
 
 @transact
-def reset_smtp_settings(session, tid):
-    return db_reset_smtp_settings(session, tid)
+def reset_smtp_settings(session, tid, user_id):
+    db_reset_smtp_settings(session, tid)
+    db_log(session, tid=tid, type='reset_smtp_settings', user_id=user_id)
 
 
 @transact
-def reset_templates(session, tid):
+def reset_templates(session, tid, user_id):
     ConfigL10NFactory(session, tid).reset('notification', load_appdata())
+    db_log(session, tid=tid, type='reset_templates', user_id=user_id)
 
 
 def db_set_user_password(session, tid, user_session, user_id, key):
     user = db_get_user(session, tid, user_id)
+
+    if user.id in db_get_protected_users(session, tid):
+        # Prevent password reset of protected users
+        raise errors.ForbiddenOperation
 
     # if encryption is enabled accept password changes only if the admin has access to escrow keys
     if user.crypto_pub_key and not user_session.ek:
@@ -193,7 +246,7 @@ def db_set_user_password(session, tid, user_session, user_id, key):
     key = Base64Encoder.decode(key.encode())
 
     if user.crypto_pub_key and user_session.ek:
-        crypto_escrow_prv_key = GCE.asymmetric_decrypt(user_session.cc, Base64Encoder.decode(user_session.ek))
+        crypto_escrow_prv_key = db_get_session_escrow_key(session, user_session)
 
         if user_session.user_tid == 1:
             user_cc = GCE.asymmetric_decrypt(crypto_escrow_prv_key, Base64Encoder.decode(user.crypto_escrow_bkp1_key))
@@ -206,6 +259,11 @@ def db_set_user_password(session, tid, user_session, user_id, key):
     user.password_change_date = datetime_now()
     user.password_change_needed = True
 
+    # Drop the target user's active sessions: a credential change must not leave
+    # previously authenticated sessions usable; never revoke the operator's own.
+    if user_session.user_id != user_id:
+        Sessions.revoke(tid, user_id)
+
     db_log(session, tid=tid, type='change_password', user_id=user_session.user_id, object_id=user_id)
 
 
@@ -214,9 +272,9 @@ def set_user_password(session, tid, user_session, user_id, password):
   return db_set_user_password(session, tid, user_session, user_id, password)
 
 
-def set_tmp_key(user_session, user, token, user_cc=''):
+def set_tmp_key(session, user_session, user, token, user_cc=''):
     if not user_cc:
-        crypto_escrow_prv_key = GCE.asymmetric_decrypt(user_session.cc, Base64Encoder.decode(user_session.ek))
+        crypto_escrow_prv_key = db_get_session_escrow_key(session, user_session)
 
         if user_session.user_tid == 1:
             user_cc = GCE.asymmetric_decrypt(crypto_escrow_prv_key, Base64Encoder.decode(user.crypto_escrow_bkp1_key))
@@ -226,12 +284,11 @@ def set_tmp_key(user_session, user, token, user_cc=''):
     key = Base64Encoder.decode(GCE.derive_key(token, user.salt).encode())
     key = Base64Encoder.encode(GCE.symmetric_encrypt(key, user_cc))
 
-    try:
-        with open(os.path.abspath(os.path.join(State.settings.ramdisk_path, token)), "ab") as f:
+    with contextlib.suppress(OSError):
+        filepath = os.path.abspath(os.path.join(State.settings.ramdisk_path, sha256(token).decode()))
+        with open(filepath, "ab") as f:
             f.write(b":")
             f.write(key)
-    except:
-        pass
 
 
 def db_admin_generate_password_reset_token(session, tid, user_session, user_id, user_cc=''):
@@ -239,10 +296,14 @@ def db_admin_generate_password_reset_token(session, tid, user_session, user_id, 
     if user is None:
         return
 
+    if user.id in db_get_protected_users(session, tid):
+        # Prevent sending password reset links via mail to protected users
+        raise errors.ForbiddenOperation
+
     token = db_generate_password_reset_token(session, user)
 
     if user.crypto_pub_key and (user_cc or user_session.ek):
-        set_tmp_key(user_session, user, token, user_cc)
+        set_tmp_key(session, user_session, user, token, user_cc)
 
 
 @transact
@@ -265,14 +326,15 @@ class AdminOperationHandler(OperationHandler):
         'toggle_escrow',
         'toggle_user_escrow',
         'enable_user_permission_file_upload',
-        'reset_submissions'
+        'reset_submissions',
+        'set_user_password'
     ]
 
     def enable_encryption(self, req_args, *args, **kwargs):
-        return enable_encryption(self.request.tid)
+        return enable_encryption(self.request.tid, self.session.user_id)
 
     def reset_smtp_settings(self, req_args, *args, **kwargs):
-        return reset_smtp_settings(self.request.tid)
+        return reset_smtp_settings(self.request.tid, self.session.user_id)
 
     def disable_2fa(self, req_args, *args, **kwargs):
         return disable_2fa(self.request.tid, self.session.user_id, req_args['value'])
@@ -289,6 +351,14 @@ class AdminOperationHandler(OperationHandler):
     def send_password_reset_email(self, req_args, *args, **kwargs):
         if self.session.user_id == req_args['value']:
             raise errors.ForbiddenOperation
+
+        # Require step-up confirmation only when an administrator operates
+        # directly on a tenant (including the root one). A root tenant
+        # administrator operating on another tenant via a management session
+        # already authenticated fully on the root tenant before switching and
+        # is therefore exempted.
+        if not self.session.properties.get('management_session', False):
+            self.check_confirmation()
 
         return send_password_reset_token(self.request.tid,
                                          self.session,
@@ -307,11 +377,14 @@ class AdminOperationHandler(OperationHandler):
         if self.state.tor:
             yield self.state.tor.load_onion_service(self.request.tid, hostname, key)
 
-        returnValue({
+        yield tw(db_log, tid=self.request.tid, type='reset_onion_key', user_id=self.session.user_id)
+
+        return {
             'onionservice': hostname
-        })
+        }
 
     def reset_submissions(self, req_args, *args, **kwargs):
+        self.check_root_or_management_session()
         return reset_submissions(self.request.tid, self.session.user_id)
 
     @inlineCallbacks
@@ -321,6 +394,8 @@ class AdminOperationHandler(OperationHandler):
         yield check_hostname(self.request.tid, req_args['value'])
         yield tw(db_set_config_variable, self.request.tid, 'hostname', req_args['value'])
         self.state.tenants[self.request.tid].cache.hostname = req_args['value']
+
+        yield tw(db_log, tid=self.request.tid, type='set_hostname', user_id=self.session.user_id)
 
     @inlineCallbacks
     def test_mail(self, req_args, *args, **kwargs):
@@ -355,7 +430,7 @@ class AdminOperationHandler(OperationHandler):
         return disable_user_permission_file_upload(self.request.tid, self.session)
 
     def reset_templates(self, req_args):
-        return reset_templates(self.request.tid)
+        return reset_templates(self.request.tid, self.session.user_id)
 
     def operation_descriptors(self):
         return {

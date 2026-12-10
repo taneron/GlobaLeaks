@@ -1,6 +1,5 @@
 import {
   Step,
-  TriggeredByOption,
   Children,
   RFile,
   WbFile,
@@ -26,7 +25,7 @@ export class RecieverTipData {
   tor: boolean;
   mobile: boolean;
   reminder_date: string;
-  enable_whistleblower_identity: boolean;
+  identity_provided: boolean;
   last_access: string;
   score: number;
   status: string;
@@ -54,16 +53,17 @@ export class RecieverTipData {
   redactions: RedactionData[];
 }
 
-export interface Answers {
-  [key: string]: {
+export type Answers = Record<string, {
     required_status: boolean;
     value: string;
-  }[];
-}
+  }[]>;
 
 export interface Receiver {
   id: string;
   name: string;
+  // A report names, besides the recipients holding it, the ones that took part
+  // in it and hold it no longer: only the former are active
+  active: boolean;
 }
 
 export interface Data {
@@ -101,8 +101,7 @@ export interface MsgReceiversSelector {
   value: string;
 }
 
-export interface ReceiversById {
-  [key: string]: {
+export type ReceiversById = Record<string, {
     name: string;
-  };
-}
+    active: boolean;
+  }>;

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import signal
 import sqlite3
 import subprocess as sp
@@ -59,7 +60,7 @@ def check_db(d):
 def default_backup_path():
     t = datetime.now().strftime("%y_%m_%d")
     name = "globaleaks_backup_{}.tar.gz".format(t)
-    return os.path.join("/tmp", name)
+    return os.path.join(os.getcwd(), name)
 
 
 def get_gl_pid():
@@ -94,13 +95,13 @@ def backup(args):
 
     must_stop = is_gl_running()
 
-    if must_stop: sp.check_call("service globaleaks stop", shell=True)
+    if must_stop: sp.check_call(["systemctl", "stop", "globaleaks"])
     print("Creating an archive backup of the globaleaks setup. . .")
     p_head, p_tail = os.path.split(args.workdir)
 
     sp.check_call(["tar", "-zcf", args.backuppath, "--exclude='backups'", "-C", args.workdir, '.'])
 
-    if must_stop: sp.check_call("service globaleaks start", shell=True)
+    if must_stop: sp.check_call(["systemctl", "start", "globaleaks"])
     print("Success: The archived backup was created at:", args.backuppath)
 
 
@@ -118,18 +119,18 @@ def restore(args):
     print("-"*72)
 
     must_stop = is_gl_running()
-    if must_stop: sp.check_call("service globaleaks stop", shell=True)
+    if must_stop: sp.check_call(["systemctl", "stop", "globaleaks"])
     print("Deleting {} . . .".format(args.workdir))
 
     p_head, p_tail = os.path.split(args.workdir)
 
-    # TODO remove workdir str fmt
-    sp.check_call("find %s -type f -exec shred -vzn 3 {} \;" % args.workdir, shell=True)
+    shutil.rmtree(args.workdir)
+    os.makedirs(args.workdir)
 
     print("Extracting the archive {}".format(args.backuppath))
     sp.check_call(["tar", "-xf", args.backuppath, "-C", args.workdir])
 
-    if must_stop: sp.check_call("service globaleaks start", shell=True)
+    if must_stop: sp.check_call(["systemctl", "start", "globaleaks"])
 
     print("Success! globaleaks has been restored from a backup")
 
@@ -147,8 +148,12 @@ def reset_password(args):
     user_salt = GCE.generate_salt()
     user_enc_key, user_hash = GCE.calculate_key_and_hash(password, user_salt)
 
+    # The operator authenticates as an administrator of the root tenant (tid 1):
+    # recovery relies on the root tenant escrow key, which is the only escrow key
+    # reachable from the CLI and the one the user account keys are backed up to
+    # (crypto_escrow_bkp1_key).
     QUERY = "SELECT id, salt, hash, crypto_prv_key, crypto_escrow_prv_key FROM user WHERE tid=? AND username=?"
-    c.execute(QUERY, (args.tid, admin_username))
+    c.execute(QUERY, (1, admin_username))
 
     admin_user = c.fetchone()
     if admin_user is None:
@@ -164,6 +169,7 @@ def reset_password(args):
 
     admin_enc_key = GCE.derive_key(admin_password.encode(), admin_salt)
 
+    admin_ek = None
     if admin_crypto_prv_key:
         try:
             admin_cc = GCE.symmetric_decrypt(admin_enc_key, Base64Encoder.decode(admin_crypto_prv_key))
@@ -171,9 +177,10 @@ def reset_password(args):
             print("Failed! Invalid password")
             sys.exit(1)
 
-        admin_ek = GCE.asymmetric_decrypt(admin_cc, Base64Encoder.decode(admin_crypto_escrow_prv_key))
+        if admin_crypto_escrow_prv_key:
+            admin_ek = GCE.asymmetric_decrypt(admin_cc, Base64Encoder.decode(admin_crypto_escrow_prv_key))
 
-    QUERY = "SELECT id, crypto_escrow_bkp1_key FROM user WHERE tid=? AND username=?;"
+    QUERY = "SELECT id, crypto_pub_key, crypto_escrow_bkp1_key FROM user WHERE tid=? AND username=?;"
     c.execute(QUERY, (args.tid, args.username))
 
     user = c.fetchone()
@@ -182,12 +189,25 @@ def reset_password(args):
         print("Failed! The user '{}' does not exist".format(args.username))
         sys.exit(1)
 
-    user_id, user_crypto_escrow_bkp1_key = user[0], user[1]
-    if user_crypto_escrow_bkp1_key:
+    user_id, user_crypto_pub_key, user_crypto_escrow_bkp1_key = user[0], user[1], user[2]
+
+    if user_crypto_escrow_bkp1_key and admin_ek is not None:
+        # The account key is recoverable from the root tenant escrow backup:
+        # re-wrap it under the new password.
         user_cc = GCE.asymmetric_decrypt(admin_ek, Base64Encoder.decode(user_crypto_escrow_bkp1_key))
         user_crypto_prv_key = Base64Encoder.encode(GCE.symmetric_encrypt(user_enc_key, user_cc))
-    else:
+    elif not user_crypto_pub_key:
+        # The user has no encryption enabled: a plain password reset is safe.
         user_crypto_prv_key = ''
+    else:
+        # The user has encryption enabled but the operator holds no escrow key
+        # able to recover the account key. Overwriting crypto_prv_key here would
+        # irreversibly destroy the key and every report the user can decrypt, so
+        # refuse the reset instead of silently causing data loss.
+        print("Failed! The user '{}' has encryption enabled and the account key "
+              "cannot be recovered without access to the root tenant escrow key; "
+              "the password has not been reset to avoid permanent data loss".format(args.username))
+        sys.exit(1)
 
     QUERY = "UPDATE user SET salt=?, hash=?, crypto_prv_key=?, password_change_date=?, password_change_needed=? WHERE id=?;"
     c.execute(QUERY, (user_salt, user_hash, user_crypto_prv_key, datetime_now(), True, user_id))
@@ -303,6 +323,52 @@ def set_var(args, silent=False):
         print("Success! {} set to '{}'".format(args.varname, args.value))
 
 
+def set_user_protection(args, protect):
+    db_path = check_db(args.workdir)
+
+    conn = sqlite3.connect(db_path)
+    c = conn.cursor()
+
+    c.execute("SELECT id FROM user WHERE tid=? AND username=?;", (args.tid, args.username))
+    user = c.fetchone()
+    if user is None:
+        print("Failed! The user '{}' does not exist".format(args.username))
+        conn.close()
+        sys.exit(1)
+
+    user_id = user[0]
+
+    # protected_users stores the list of protected user ids; ids are used in
+    # place of usernames so that the protection survives a username change.
+    c.execute("SELECT value FROM config WHERE tid=? AND var_name='protected_users';", (args.tid,))
+    ret = c.fetchone()
+    protected = json.loads(ret[0]) if ret is not None and ret[0] else []
+
+    if protect:
+        if user_id not in protected:
+            protected.append(user_id)
+    else:
+        protected = [u for u in protected if u != user_id]
+
+    c.execute("UPDATE config SET value=? WHERE tid=? AND var_name='protected_users';",
+              (json.dumps(protected), args.tid))
+    conn.commit()
+    conn.close()
+
+    reset_gl_cache()
+
+    print("Success! User '{}' has been {}.".format(args.username,
+          "protected" if protect else "unprotected"))
+
+
+def protect_user(args):
+    set_user_protection(args, True)
+
+
+def unprotect_user(args):
+    set_user_protection(args, False)
+
+
 def add_workingdir_path_arg(parser):
     parser.add_argument("-w",
                         "--workdir",
@@ -352,6 +418,18 @@ sv_p.add_argument("--tid", help="the tenant id", default='1', type=int)
 sv_p.add_argument("varname", help="the name of the config var", type=str)
 sv_p.add_argument("value", help="value which must be of the correct type Bool(0|1), Int(0-9^9), String(everything else)")
 sv_p.set_defaults(func=set_var)
+
+pr_p = subp.add_parser("protect-user", help="protect a user from deletion and password reset")
+add_workingdir_path_arg(pr_p)
+pr_p.add_argument("--tid", help="the tenant id", default='1', type=int)
+pr_p.add_argument("username")
+pr_p.set_defaults(func=protect_user)
+
+upr_p = subp.add_parser("unprotect-user", help="remove the protection from a user")
+add_workingdir_path_arg(upr_p)
+upr_p.add_argument("--tid", help="the tenant id", default='1', type=int)
+upr_p.add_argument("username")
+upr_p.set_defaults(func=unprotect_user)
 
 if __name__ == '__main__':
     try:

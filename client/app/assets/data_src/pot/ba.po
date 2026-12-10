@@ -6,13 +6,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Bashkir (http://app.transifex.com/otf/globaleaks/language/ba/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Bashkir <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/ba/>\n"
+"Language: ba\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ba\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -37,14 +40,12 @@ msgid "Access requested"
 msgstr "Инеүгә рөхсәт һоралды"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Һаҡлаусыға информатор шәхситенә рөхсәткә үтенес ебәрелде"
 
 msgid "Account recovery key"
 msgstr "Иҫәп яҙмаһын тергеҙеүгә асҡыс"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Әүҙемлек"
@@ -91,16 +92,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Ҡабул итеүсегә отчеттарҙы юйыу рөхсәте биреү"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Информаторға ебәрелгән документарға ҡушымта өҫтәргә рөхсәт итергә"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Информаторға комментарийҙар өҫтәргә рөхсәт итергә"
 
 msgid "Allow users to sign up"
 msgstr "Ҡулланыусыларға теркәлеү рөхсәте бирергә"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Информаторҙарға ҡабул итеүселәрҙе һайлау мөмкинлеге биреү"
 
 msgid "Allowed IP addresses"
@@ -160,7 +161,7 @@ msgstr "Авторизация"
 msgid "Authorize"
 msgstr "Рөхсәт итергә"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Информатор шәхсиәтенә инеү мөмкинлегенә рөхсәт бирергә"
 
 msgid "Authorized"
@@ -323,7 +324,7 @@ msgstr "Кире ҡағылды"
 msgid "Deny"
 msgstr "Кире ҡағырға"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Информатор шәхсиәтенә  инеү мөмкинлеген тыйырға"
 
 msgid "Description"
@@ -446,6 +447,9 @@ msgstr "Ҡабыҙылған"
 msgid "Enter a name for the copy"
 msgstr "Күсермәнең исемен яҙығыҙ"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Аутентификацияның ике факорлы кодын яҙығыҙ"
 
@@ -512,7 +516,7 @@ msgstr ""
 msgid "Footer"
 msgstr "Аҫҡы колонтитул"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -567,7 +571,7 @@ msgstr "Инеү мөмкинлеге биреү"
 msgid "Group of questions"
 msgstr "Һорауҙар төркөмө"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Һеҙ отчет ебәрҙегеҙме? Үҙегеҙҙең квитанцияғыҙҙы индерегеҙ"
 
 msgid "Hidden"
@@ -582,6 +586,7 @@ msgstr "Юғары"
 msgid "Hint"
 msgstr "Һүҙ ярҙамы"
 
+#, fuzzy
 msgid "Home"
 msgstr "Баш бит"
 
@@ -693,6 +698,9 @@ msgstr "Платформаға Tor ҡулланмайынса инеү мөмк�
 
 msgid "License"
 msgstr "Лицензия"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Эске ҡулланыусыларҙың авторизация журналы"
@@ -845,6 +853,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Бер йәки бер нисә ҡулланыусы тәүге инеүҙе башҡармаған. Был уларҙың отчет алмаясағын белдерә."
 
+msgid "Open"
+msgstr ""
+
 msgid "Opened"
 msgstr "Асыҡ"
 
@@ -941,7 +952,7 @@ msgstr "Һорауҙар йыйылмаһы"
 msgid "Question templates"
 msgstr "Һорауҙар өсөн ҡалыптар"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Потенциаль информаторҙар өсөн һорауҙар"
 
 msgid "Questionnaire"
@@ -955,6 +966,9 @@ msgstr "Һорауламалар"
 
 msgid "Questions"
 msgstr "Һорауҙар"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -992,7 +1006,7 @@ msgstr "Даими сағылыш"
 msgid "Regular expression validator"
 msgstr "Даими сағылыш валидаторы"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Отчетығыҙ квитанцияһын хәтерегеҙҙә ҡалдырығыҙ"
 
 msgid "Reminder date"
@@ -1022,7 +1036,7 @@ msgstr "Отчеттарҙың статустары"
 msgid "Reports"
 msgstr "Отчёттар"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Информатор шәхсиәтенә инеүгә рөхсәт һорарға"
 
 msgid "Request date"
@@ -1067,7 +1081,7 @@ msgstr "Ресурс табылманы"
 msgid "Restrict access to specific IP addresses"
 msgstr "Ҡайһы бер IP-адрестарына инеү мөмкинлеген сикләү"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1241,7 +1255,13 @@ msgstr "Ябыҡ материалдарҙы ҡуйыу"
 msgid "Submit"
 msgstr "Тапшырырға"
 
+msgid "Submit a report"
+msgstr "Отчет бирергә"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1315,10 +1335,13 @@ msgid ""
 "deselected:"
 msgstr "Түбәндәге ҡабул итеүселәр отчетығыҙҙы аласаҡ, уларҙы һайлауҙы кисектереп булмай"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Түбәндәге эҙмә-эҙлекле процедура һеҙгә мәғлүмәт биреү өсөн платформа төҙөргә мөмкинлек бирәсәк"
+msgstr ""
+"Түбәндәге эҙмә-эҙлекле процедура һеҙгә мәғлүмәт биреү өсөн платформа төҙөргә "
+"мөмкинлек бирәсәк"
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1351,7 +1374,7 @@ msgstr "Күрһәтелгән тергеҙеү асҡысы дөрөҫ түге
 msgid "The provided reset token is invalid or expired."
 msgstr "Алып ташлау өсөн күрһәтелгән маркеры дөрөҫ түгел йәки уның ғәмәл мөҙҙәте уҙған"
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Квитанция дөрөҫ түгел йәки отчеттың ғәмәл мөҙҙәте үткән"
 
 msgid "The specified input is not valid."
@@ -1375,10 +1398,10 @@ msgstr "Яңынан ингәнендә ҡулланыусы  паролен а�
 msgid "The validation link is either incorrect or has expired."
 msgstr "Һылтанма тикшереү өсөн дөрөҫ түгел йәки уның мөҙҙәте үткән"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Информатор һуңғы яңыртыуҙар менән танышып та сыҡҡан"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Информатор һуңғы яңыртыу менән әлегә танышмаған"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1465,8 +1488,8 @@ msgid "Use as default"
 msgstr "Йәшереп ҡалдырылған буйынса ҡулланыу"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Системаға инеү өсөн 16 һандан торған квитанция ҡулланығыҙ. Был һеҙгә ебәрелгән бөтә хәбәрҙәрҙе лә уҡырға, мәғлүмәт өҫтәргә мөмкинлек бирәсәк"
 
 msgid "Use the first site for administrative purposes only"
@@ -1517,12 +1540,17 @@ msgstr "Файл(дар) тейәлә"
 msgid "Warning"
 msgstr "Иҫкәртеү"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Ҡабул итеүселәрҙең паролдәрен юғалтыу ихтималлығы булып, үҙегеҙҙе мәғлүмәтте юғалтыуҙан ҡурсаларға теләһәгеҙ, һеҙгә был опцияны һайларға тәҡдим итәбеҙ. Икенсе яҡтан, әгәр системаны ебәрелгән материалдарға ҡулланыусылар  инерлек итеп көйләргә теләһәгеҙ,беҙ был функцияны тәҡдим итмәйбеҙ."
+msgstr ""
+"Ҡабул итеүселәрҙең паролдәрен юғалтыу ихтималлығы булып, үҙегеҙҙе мәғлүмәтте "
+"юғалтыуҙан ҡурсаларға теләһәгеҙ, һеҙгә был опцияны һайларға тәҡдим итәбеҙ. "
+"Икенсе яҡтан, әгәр системаны ебәрелгән материалдарға ҡулланыусылар  инерлек "
+"итеп көйләргә теләһәгеҙ,беҙ был функцияны тәҡдим итмәйбеҙ."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1540,10 +1568,10 @@ msgstr "Көсһөҙ"
 msgid "Welcome!"
 msgstr "Рәхим итегеҙ!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Информатор"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Информаторҙың һуңғы инеүе"
 
 msgid "Whistleblowing Policy"
@@ -1563,7 +1591,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Һеҙҙең серверға ҡушылыуығыҙ ананим түгел, был сервер тик аноним материалдар менән генә эшләй"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1589,6 +1617,7 @@ msgstr "Электрон почтағыҙҙың яңы адресы раҫлан
 msgid "Your report was successful."
 msgstr "Материалдарығыҙ тапшырылышы уңышлы үтте"
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Платформағыҙ хәбәр ебәреү өсөн әҙер тиһәң дә була"
 
@@ -1612,9 +1641,6 @@ msgstr "Зинһар, тик цифрҙар ғына яҙығыҙ"
 
 msgid "seconds"
 msgstr "секунд"
-
-msgid "File a report"
-msgstr "Отчет бирергә"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1731,6 +1757,7 @@ msgstr "Ихтирам менән:"
 msgid "Account activation"
 msgstr "Иҫәп яҙмаһын әүҙемләштереү"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Һеҙҙең мәғлүмәт платформаһына ошо адрес буйынса инергә була:"
 
@@ -1745,22 +1772,6 @@ msgstr "Платформа автоматик рәүештә юйыласаҡ"
 
 msgid "Access instructions"
 msgstr "Инеү өсөн инструкция"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Күптән түгел табылған әүҙемлек күрһәткесе ҡәҙимгеһенән юғарыраҡ"
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Был һөжүм билдәһе  (мәҫәлән, кемдер һеҙҙең серверға ялған мәғлүмәт тейәй) йәки һеҙҙең проекттың киң танылыуы арҡаһында ҡулланыуҙың иң юғары нөктәһе булырға мөмкин"
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Эш нимәлә икәнен тикшерегеҙ: һүҙ ғәҙәти әүҙемлек тураһында барамы әллә юҡмы? "
-
-msgid "The activities with unusual stats are:"
-msgstr "Типик булмаған статистикалы әүҙемлек"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1781,14 +1792,6 @@ msgid ""
 msgstr "GlobaLeaks технологияһы сервер торошон тикшереү компонентын да үҙ эсенә ала, әгәр нимәлер иғтибарығыҙҙы талап итһә, ул һеҙгә хәбәр итәсәк "
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Мәғлүмәт алыу өсөн, администратор панелена инегеҙ ҙә \"Система статистикаһы\" һәм \"Аномалия\" бүлектәренә күсегеҙ"
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "{NodeName}- та аномалия табылды"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Был хат аша түбәндәге ҡулланыусыларҙың PGP-асҡысының ғәмәл мөҙҙәте тиҙҙән үтәсәген йәки бөтөнләй сыҡҡанлығын хәбәр итәбеҙ"
@@ -1801,6 +1804,7 @@ msgstr "Ғәмәлдәге PGP-асҡысы булмай тороп, систе�
 msgid "PGP key expiration alert"
 msgstr "PGP-асҡысының ғәмәл мөҙҙәте сыҡҡаны хаҡындағы белдереүҙәр"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Хәбәр ебәреү өсөн яңы сайт теркәлде"
 
@@ -1816,6 +1820,7 @@ msgstr "Исеме: {Name}"
 msgid "Email: {Email}"
 msgstr "Эл.адрес: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Хәбәр ебәреү өсөн яңы сайт теркәлде"
 
@@ -1853,6 +1858,7 @@ msgstr "Бынан: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Дата: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Кемдән: информатор"
 
@@ -1894,42 +1900,48 @@ msgstr "Яңыртыуға ынтылыш дауам итәсәк"
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS сертификатын яңыртыуҙағы буталыш"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Был хәбәр аша һеҙгә һаҡлаусының информатор шәхсиәтенә {TipNum} отчетына ярашлы инеү рөхсәте  биреүен еткерәбеҙ"
+msgstr ""
+"Был хәбәр аша һеҙгә һаҡлаусының информатор шәхсиәтенә {TipNum} отчетына "
+"ярашлы инеү рөхсәте  биреүен еткерәбеҙ"
 
 msgid "The report can be accessed at:"
 msgstr "Отчет түбәндәге биттә:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Информатор шәхсиәтенә инергә рөхсәт"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Был хәбәр аша һеҙгә һаҡлаусының информатор шәхсиәтенә {TipNum} отчетына ярашлы инеү тыйылыуын еткерәбеҙ"
+msgstr ""
+"Был хәбәр аша һеҙгә һаҡлаусының информатор шәхсиәтенә {TipNum} отчетына "
+"ярашлы инеү тыйылыуын еткерәбеҙ"
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Информатор шәхсиәтенә инеү мөмкинлеге кире ҡағылды"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Был хәбәр аша һеҙгә һаҡлаусының информатор шәхсиәтенә {TipNum} отчетына ярашлы инеү мөмкинлеге һоралғанын еткерәбеҙ"
 
 msgid "The request can be accessed at:"
 msgstr "Үтенес түбәндәге биттә:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Информатор шәхсиәтенә инеү мөмкинлегенә яңы үтенес"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Был хәбәр аша   һеҙгә  {TipNum} отчетын ебәреүсе информаторҙың үҙе хаҡында мәғлүмәт биреүен еткерәбеҙ"
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Информаторүҙе хаҡында мәғлүмәт бирҙе"
 
 msgid ""
@@ -2033,3 +2045,6 @@ msgstr "Роле: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Пароль: {Password}"
+
+msgid "Reset password"
+msgstr "Пароль ҡуйыу"

@@ -1,0 +1,54 @@
+<!-- Toolbar: collection actions on the left, search on the right -->
+@if (toolbar() || scopedCount) {
+  <div class="row mb-3 align-items-center">
+    <div class="col">
+      @if (toolbar()) {
+        <ng-container [ngTemplateOutlet]="toolbar()!"></ng-container>
+      }
+    </div>
+    @if (scopedCount) {
+      <div class="col-auto">
+        <app-search-input
+          [(value)]="searchText"
+          (valueChange)="onSearchUpdate()">
+        </app-search-input>
+      </div>
+    }
+  </div>
+}
+
+<!-- Optional creation form, rendered between the toolbar and the list -->
+@if (addForm()) {
+  <ng-container [ngTemplateOutlet]="addForm()!"></ng-container>
+}
+
+<!-- SIMPLE MODE -->
+@if (mode() === 'simple' && content(); as content) {
+  <div class="row">
+    @for (item of paginatedItems; track item; let i = $index) {
+      <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ item: item, index: i }"></ng-container>
+    }
+  </div>
+}
+
+<!-- TABLE MODE -->
+@if (mode() === 'table' && header() && content(); as content) {
+  <table class="table table-striped w-100">
+    <thead>
+      <ng-container [ngTemplateOutlet]="header()!"></ng-container>
+    </thead>
+    <tbody>
+      @for (item of paginatedItems; track item; let i = $index) {
+        <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ item: item, index: i }"></ng-container>
+      }
+    </tbody>
+  </table>
+}
+
+<!-- Pagination -->
+<app-pagination
+  [items]="filteredItems"
+  [(currentPage)]="currentPage"
+  [itemsPerPage]="itemsPerPage()"
+  (currentPageChange)="update()">
+</app-pagination>

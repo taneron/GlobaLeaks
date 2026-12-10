@@ -1,12 +1,12 @@
 import os
 import sys
 import traceback
-import warnings
+import sqlalchemy
 
-from sqlalchemy.exc import SAWarning
-
+from sqlalchemy import and_, or_
 from globaleaks import models, DATABASE_VERSION
 from globaleaks.handlers.admin.https import db_load_tls_configs
+from globaleaks.handlers.public import MAX_SERIALIZATION_DEPTH
 from globaleaks.models import Base, Config
 from globaleaks.models.config_desc import ConfigFilters
 from globaleaks.orm import get_engine, get_session, make_db_uri, transact, transact_sync
@@ -45,10 +45,16 @@ def create_db():
     Utility function to create a new database
     """
     engine = get_engine(orm_lockdown=False)
-    engine.execute('PRAGMA foreign_keys = ON')
-    engine.execute('PRAGMA secure_delete = ON')
-    engine.execute('PRAGMA auto_vacuum = FULL')
-    engine.execute('PRAGMA automatic_index = ON')
+
+    conn = engine.connect()
+    try:
+        conn.execute(sqlalchemy.text('PRAGMA foreign_keys = ON'))
+        conn.execute(sqlalchemy.text('PRAGMA secure_delete = ON'))
+        conn.execute(sqlalchemy.text('PRAGMA auto_vacuum = FULL'))
+        conn.execute(sqlalchemy.text('PRAGMA automatic_index = ON'))
+    finally:
+        conn.close()
+
     Base.metadata.create_all(engine)
 
 
@@ -57,7 +63,11 @@ def compact_db():
     Execute VACUUM command to deallocate database space
     """
     engine = get_engine(orm_lockdown=False)
-    engine.execute('VACUUM')
+    conn = engine.connect()
+    try:
+        conn.execute(sqlalchemy.text('VACUUM'))
+    finally:
+        conn.close()
 
 
 @transact_sync
@@ -80,22 +90,19 @@ def update_db():
         return 0
 
     try:
-        with warnings.catch_warnings():
-            from globaleaks.db import migration
-            warnings.simplefilter("ignore", category=SAWarning)
+        from globaleaks.db import migration
+        log.err('Found an already initialized database version: %d', db_version)
 
-            log.err('Found an already initialized database version: %d', db_version)
+        if db_version != DATABASE_VERSION:
+            log.err('Performing schema migration from version %d to version %d',
+                    db_version, DATABASE_VERSION)
 
-            if db_version != DATABASE_VERSION:
-                log.err('Performing schema migration from version %d to version %d',
-                        db_version, DATABASE_VERSION)
+            migration.perform_migration(db_version)
+        else:
+            migration.perform_data_update(db_file_path)
+            compact_db()
 
-                migration.perform_migration(db_version)
-            else:
-                migration.perform_data_update(db_file_path)
-                compact_db()
-
-            sync_clean_untracked_files()
+        sync_clean_untracked_files()
 
     except Exception as exception:
         log.err('Failure: %s', exception)
@@ -156,6 +163,61 @@ def sync_initialize_snimap(session):
         State.snimap.load(cfg['tid'], cfg)
 
 
+def db_get_tenants_using_voice(session, tids):
+    """
+    Identify the tenants making use of questions of type voice.
+
+    The evaluation spans every context of the tenant, hidden ones included:
+    submissions are performed through hidden contexts as well and the
+    microphone permission has therefore to be granted independently of the
+    visibility of the context carrying the question.
+
+    :param session: An ORM session
+    :param tids: The tenant IDs to be evaluated
+    :return: The subset of the tenant IDs using questions of type voice
+    """
+    # The questions of type voice are walked upwards up to the steps
+    # referencing them, following at each level both the question nesting and
+    # the questions inheriting the type from a template, as done in reverse by
+    # the serialization. The walk is bounded by the same cap applied to the
+    # serialization recursion.
+    frontier = {f[0] for f in session.query(models.Field.id).filter(models.Field.type == 'voice')}
+
+    seen = set()
+    step_ids = set()
+    depth = 0
+
+    while frontier and depth < MAX_SERIALIZATION_DEPTH:
+        frontier |= {f[0] for f in session.query(models.Field.id)
+                                          .filter(or_(models.Field.template_override_id.in_(frontier),
+                                                      and_(models.Field.template_override_id.is_(None),
+                                                           models.Field.template_id.in_(frontier))))}
+
+        frontier -= seen
+        seen |= frontier
+
+        parents = set()
+        for step_id, fieldgroup_id in session.query(models.Field.step_id, models.Field.fieldgroup_id) \
+                                             .filter(models.Field.id.in_(frontier)):
+            if step_id is not None:
+                step_ids.add(step_id)
+
+            if fieldgroup_id is not None:
+                parents.add(fieldgroup_id)
+
+        frontier = parents
+        depth += 1
+
+    questionnaire_ids = {s[0] for s in session.query(models.Step.questionnaire_id)
+                                              .filter(models.Step.id.in_(step_ids))}
+
+    return {t[0] for t in session.query(models.Context.tid)
+                                 .filter(models.Context.tid.in_(tids),
+                                         or_(models.Context.questionnaire_id.in_(questionnaire_ids),
+                                             models.Context.additional_questionnaire_id.in_(questionnaire_ids)))
+                                 .distinct()}
+
+
 def db_refresh_tenant_cache(session, to_refresh=None):
     active_tids = set([tid[0] for tid in session.query(models.Tenant.id).filter(models.Tenant.active.is_(True))])
 
@@ -201,6 +263,7 @@ def db_refresh_tenant_cache(session, to_refresh=None):
 
         tenant_cache['redirects'] = {}
         tenant_cache['custodian'] = False
+        tenant_cache['microphone'] = False
         tenant_cache['notification'] = ObjectDict()
         tenant_cache['notification'].admin_list = []
         tenant_cache['hostnames'] = []
@@ -213,15 +276,14 @@ def db_refresh_tenant_cache(session, to_refresh=None):
                             .filter(models.EnabledLanguage.tid.in_(tids)):
         State.tenants[tid].cache['languages_enabled'].append(lang)
 
-    for cfg in session.query(Config).filter(Config.tid.in_(tids)):
-        tenant_cache = State.tenants[cfg.tid].cache
+    for tid, var_name, value in session.query(Config.tid, Config.var_name, Config.value) \
+                                       .filter(Config.tid.in_(tids)):
+        tenant_cache = State.tenants[tid].cache
 
-        if cfg.var_name in ['https_cert', 'tor_onion_key']:
-            tenant_cache[cfg.var_name] = cfg.value
-        elif cfg.var_name in ConfigFilters['node']:
-            tenant_cache[cfg.var_name] = cfg.value
-        elif cfg.var_name in ConfigFilters['notification']:
-            tenant_cache['notification'][cfg.var_name] = cfg.value
+        if var_name in ['https_cert', 'tor_onion_key'] or var_name in ConfigFilters['node']:
+            tenant_cache[var_name] = value
+        elif var_name in ConfigFilters['notification']:
+            tenant_cache['notification'][var_name] = value
 
     for tid, mail, pub_key in session.query(models.User.tid, models.User.mail_address, models.User.pgp_key_public) \
                                      .filter(models.User.role == 'admin',
@@ -230,11 +292,15 @@ def db_refresh_tenant_cache(session, to_refresh=None):
                                              models.User.tid.in_(tids)):
         State.tenants[tid].cache.notification.admin_list.extend([(mail, pub_key)])
 
-    for custodian in session.query(models.User) \
-                            .filter(models.User.role == 'custodian',
-                                    models.User.enabled.is_(True),
-                                    models.User.tid.in_(tids)):
-        State.tenants[custodian.tid].cache['custodian'] = True
+    for (tid,) in session.query(models.User.tid) \
+                         .filter(models.User.role == 'custodian',
+                                 models.User.enabled.is_(True),
+                                 models.User.tid.in_(tids)) \
+                         .distinct():
+        State.tenants[tid].cache['custodian'] = True
+
+    for tid in db_get_tenants_using_voice(session, tids):
+        State.tenants[tid].cache['microphone'] = True
 
     for redirect in session.query(models.Redirect).filter(models.Redirect.tid.in_(tids)):
         State.tenants[redirect.tid].cache['redirects'][redirect.path1] = redirect.path2

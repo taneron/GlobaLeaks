@@ -1,5 +1,364 @@
+Changes in version 5.0.101
+    Implement security enhancements following auditors suggestions:
+    - Never return the SMTP password through the API, keep it when left empty
+      and drop it when the server requires no authentication
+    Allow masking and redacting the messages of recipients, not only those
+      of whistleblowers (#4913)
+    Open the platform in the browser preferred language when enabled (#4914)
+    Make the reports list of recipients navigable from the keyboard (#4916)
+    Allow reordering custom statuses (#4912)
+    Enforce mandatory selection boxes offering ten options or more (#4911)
+    Fix unread reminders on reports already accessed by the recipient (#4720)
+    Fix options and questions added in the questionnaire editor not being
+      available until a reload
+    Mount /run/globaleaks as a private tmpfs in the Docker examples (#4892)
+    Stop the build when client dependencies fail to install
+    Bump client dependencies to their latest stable versions
+
+Changes in version 5.0.100
+    Publishing skipped for internal test purposes.
+
+Changes in version 5.0.99
+    Implement security enhancements following auditors suggestions:
+    - Exclude disabled recipients from recipient selection and report delivery
+    - Make whistleblower-identity access authorization definitive and tenant-scoped
+    - Apply active maskings to the report listing to prevent a redaction bypass
+    - Apply all redactions targeting a comment on consumption, not only the first
+    - Enforce personal-comment ownership on redaction creation
+    - Guard the answer and identity redaction paths against a missing descriptor
+    - Bump the report update timestamp only after the masking permission check
+    - Validate redaction range input at the handler
+    - Bound answer-tree recursion depth to prevent a report-view denial of service
+    - Restrict authtoken usage
+    - Prevent lowering the encryption setting via the node settings API
+    - Validate the wizard admin and recipient e-mail addresses
+    - Overwrite the whole file during secure deletion
+    Fix tip access grant to return a consistent result for keyless recipients
+    Improve unit tests in relation to data redaction
+    Bump client dependencies to their latest stable versions
+
+Changes in version 5.0.98
+    Improve performance of tenant configuration and custodian cache loading
+    Adopt a bridge network topology in the Docker Compose example
+    Improve forward-compatibility of the systemd sandbox on recent systems
+    Perform code modernization and lint fixes
+    Bump client dependencies to their latest stable versions
+
+Changes in version 5.0.97
+    Fix serialization of identity access requests requested by deleted users
+    Regression on configuration of hostnames that are subdomains of parent
+      tenant domain. (#4873)
+    Correct reports listing on platforms still without encryption
+    Bump client dependencies to their latest stable versions
+
+Changes in version 5.0.96
+    Implement security enhancements following auditors suggestions:
+    - Bind authenticated requests with DPoP proof-of-possession [RFC 9449]
+    - Enforce tenant isolation and ownership across resources
+    - Enforce role network access policy on authenticated requests
+    - Revoke sessions on admin update, password change and deletion
+    - Confine sessions pending forced password change or 2FA enrollment
+    - Require step-up confirmation for deletion of users, contexts and tenants
+    - Require 2FA confirmation on voluntary password change
+    - Serialize TOTP one-time-use verification
+    - Mask recipient and whistleblower files through redaction
+    - Exclude masked files from report exports
+    - Restrict recipient files to their author
+    - Restrict editing of user identity fields to privileged users
+    - Validate submission answers, nesting depth and status transitions
+    - Enforce screening choices and intake gates on submissions
+    - Compute submission scoring and screening on the backend
+    - Enforce notification toggles across all mail paths
+    - Extend audit logging to file access, exports and redactions
+    - Rate-limit signup, support, password reset and email change
+    - Rate-limit proof-of-work and submission endpoints
+    - Rate-limit and sanitize CSP violation reports
+    - Skip per-IP rate limiting for Tor traffic
+    - Verify the SMTP server certificate against the hostname
+    - Restrict the TLS handshake signature hashes
+    - Generate fresh ephemeral keypairs for assisted submissions
+    - Escape spreadsheet formula prefixes in CSV exports
+    - Mask two factor authentication and access code inputs
+    - Harden systemd service, AppArmor profile and Docker containers
+    - Bind high ports to loopback on Tor-only platforms
+    - Fail closed to Tor-only when web reachability is unknown
+    - Fix defang of multiple URLs at once
+    Improve notification rendering of the {TipStatus} keyword
+    Improve upload time estimate formatting
+    Fix questionnaire and question template lists not refreshing
+    Perform lint fixes thanks to Ruff inspector
+    Bump client dependencies to their latest stable versions
+    Update translations
+
+Changes in version 5.0.95
+    Fix incompatibility with iOS (#4841)
+    Bump client dependenciesto their latest stable versions
+
+Changes in version 5.0.94
+    Add support for Ubuntu 26.04 (#4822)
+    Deprecate support for Ubuntu Bionic and Debian Bullseye
+    Implement security enhancements following auditors suggestions:
+    - Hash password reset, email change, and signup activation tokens at rest
+    - Minimize in-memory lifetime of cleartext whistleblower receipt
+    - Avoid local session storage for the user session
+    - Ensure secure_delete is enabled per-connection
+    - Enforce tenant isolation
+    - Use os.path.commonpath in directory_traversal_check to prevent sibling-prefix bypass
+    - Harden globaleaks.service with systemd sandboxing directives
+    - Pin development dependencies and GitHub Actions to commit SHAs
+    - Backport patch for CVE-2024-41671
+    Improve voice recorder anonymization intelligibility and effectiveness:
+    - Fix duplicate audio node connections causing +6dB signal boost
+    - Fix envelope LPF bypassed in the signal chain
+    - Raise envelope LPF cutoff from 20Hz to 60Hz to preserve consonant transients
+    - Use filtered noise carriers above 4kHz for natural fricative reproduction
+    - Replace linear pitch shifting with bilinear frequency warping for stronger anonymization
+    - Add runtime audio format detection (WebM vs MP4) for Safari/iOS compatibility
+    Replace ngx-clipboard with native Clipboard API
+    Revise Accept-Language header parsing
+    Implement notification of report update when a a recipient upload a file (#4816)
+    Fix whistleblower receipt login not opening the report when used from /submission (#4833)
+    Fix failure on sending PGP encrypted support emails
+    Fix daterange rendering broken by leftover placeholder
+    Avoid scrolling on disclaimer when not needed
+    Deprecate usage of Clear-Site-Data header preferring clientside cleaning
+    Bump angular to 21 and other dependencies to their latest stable versions
+
+Changes in version 5.0.93
+    Implement security enhancements following auditors suggestions:
+    - Enhance isolation checks for tenant boundaries
+    - Correct roles checking on network config
+    - Revise masking functions in relation to additional questionnaire
+    - Limit context and recipients association to users of the same tenant
+    - Ensure whistleblowers could not download files that are private to recipients even knowing the UUID
+    - Tighten SQLite connection hardening
+    Bump angular to 20.3.21
+    Bump client dependencies to their latest stable version
+
+Changes in version 5.0.92
+    Add tid constraint to user and tip queries
+    Implement key restrictions on rtip 'set' operation
+    Remove usage of random.sample and random.randint in favor of secrets functions
+    Fix issue #4821
+    Bump client dependencies to latest stable versions
+    [doc] Remove oudated documentation about client exceptions
+
+Changes in version 5.0.91
+    Fix admin UI in relation to reordering of users, context and questions
+    Bump client dependencies to latest stable versions
+
+Changes in version 5.0.90
+    Add receipt page when homepage is set to be /submission
+    Fix failure in gl-admin backup (#4811)
+    Fix search site function by tenant number (#4810)
+    Fix regression on search filter on sites list (#4803)
+    Fix reordering of reports using column filters (#4802)
+    Fix issue #4800
+    Bump client dependencies to latest stable versions
+    Add mongolian translation
+    Update translations
+
+Changes in version 5.0.89
+    Fix gl-admin restore command failing with missing directory error
+    Add path validation and input format checks for password reset tokens
+    Prevent to delete a channel till areport in such channel exists (#4574)
+    Replace integration with Transifex with integration with Weblate (#4755)
+    Revise footer moving Custom Footer below Policies (#4767)
+    Prevent configuring the data retention policy on intermediate substatuses
+    Fix bug causing reset of submission substatuses configurations
+    Make it possible to select which page should be the homepage among / and /submission (#4796)
+    Implemented URL defanging for untrusted support user input (#4794) and
+      updated code to derive the support URL from the server hostname
+      (thanks to @zaphoxx)
+    Fix issue #4754, #4764, #4769
+    Bump client dependencies to their latest stable versions
+    Update translations
+
+Changes in version 5.0.88
+    Fix sorting on reports' list (#4730)
+    Improve UI in relation to masked files (#4724)
+    Enable angular zoneless mode (#4632)
+    Avoid to compress images with brotly since they are already optimized
+    Optimize PDF.js packaging
+    Fix bug preventing gl-admin script to restart the service after backup (#4714)
+    [doc] Revise documentation about No-Cookies Policy and usage of Session Storage
+    Bump client dependencies to latest stable versions
+    Update translations
+
+Changes in version 5.0.87
+    Fix interface enabling users to download more reports at once
+    Bump client dependencies to their latest stable versions
+    Update translations
+
+Changes in version 5.0.86
+    Revise file encryption by adopting Libsodium SecretStream
+    Revise message and file encryption by adding padding to hide original size
+    Perform accessibility review raising use of ARIA (#4623)
+    Optimize SQLITE configuration (#4661)
+    Limit usage of data sources (#4668)
+    Bump Angular library to latest LTS version 20 (#4673)
+    Bump client dependencies to their latest stable versions
+    Fix issues #4489 and #4660
+    Update translations
+    [doc] Reorganize and complete documentation
+    [doc] Improve application-security documentation, extending details about
+      the "No Cookies" approach
+    [doc] Extend encryption documentation with details on the usage of
+      Libsodium SecretStream and the addition of padding
+
+Changes in version 5.0.85
+    Fix letsencrypt process on trixie relese (#4657)
+    Bump client dependencies to latests stable
+    Update translations
+
+Changes in version 5.0.84
+    Make it possible to disable expiration notification configuring 0 as expiration threshold (#4643)
+    Make it possible to disable unread reminders configuring 0 as reminder time (#4642)
+    Revise CSS aiming at WCAG 2.1 AAA
+    Fix issue #4612
+    Bump client dependencies to latest stable versions
+    [ci] Make it possible to speed up tests without tracking code coverage
+
+Changes in version 5.0.83
+    Define and enforce same UID and GID 1000 in all next docker releases (#4637)
+      If you run on docker ensure to perform chown 1000:1000 /var/globaleaks -R
+    Configure explicit USER UID/GID in compatibility with k8s securityContexts (#4637)
+    Implement 'Clear-Site-Data' header on logout handlers (#4636)
+    Bump client dependencies to latest stable versions
+    [doc] Add documentation about usage of 'Clear-Site-Data' header
+    [ci] Add tests for 'Clear-Site-Data' header (#4636)
+
+Changes in version 5.0.82
+    Downgrade Angular and its modules to LTS version 19 (#4634)
+      choice made ensuring release 5.0.83 could be one of the
+      last of the series and to reduce in general new releases
+      using stable packages in long term support period.
+    Revise modals fixing alignment of closing button and uniforming code
+    Update CSP policy using report-to and Reporting-Endpoints
+    Update cypress configuration deprecating plugins/index.ts and using up-to-date recommendations
+    Revise reports list using correct sort icons
+    Revise code used to include icons removing named imports
+    [ci] Remove configurations of cypress that are currently unused
+    [doc] Update documentation about content security policy
+
+Changes in version 5.0.81
+    Fix compatibility with Safari ensuring CSS is correctly loaded
+    Make it possible to load images in optimized webp format
+    Fix file uploader in relation to questions that accept multiple entries (#3172)
+    Integrate automated testing of Accessibility ARIA requirements using cypress and axe-core (#1333)
+    Bump client dependencies to latest versions
+    fix file upload
+
+Changes in version 5.0.80
+    Fix handling of LRT/RTL on modals
+    Improve accessibility on screenreaders using h5 for titles
+    Reduce footprint of docker image using python3-munkres in place of python3-scipy
+    Update client dependencies to latest stable versions
+
+Changes in version 5.0.79
+    Fix incompatibilities with latest versions of systemd and debian trixie
+      by moving pid file to /var/globaleaks/globaleaks.pid
+
+Changes in version 5.0.78
+    Ensure FontAwesome SVG replacement uses 'nest' mode needed
+      to avoid duplication of icons when the icon should be replaced
+      (e.g. during column sorting)
+
+Changes in version 5.0.77
+    Improve file viewer rendering of images applying auto-scaling to window size (#4617)
+    Optimize client packaging
+    Update client dependencies to latest stable versions
+    [doc] Reorganize documentation anticipating extention and translation
+    [doc] Add Design Principles section
+    [doc] Add reference to Software Bills of Materials (SBOM)
+
+Changes in version 5.0.76
+    Ensure that any link generated by markdown includes target=_blank (#4606)
+    Fix issue #4607
+    Bump client dependencies to latest version
+    [doc] Rename install-globaleaks in install.sh to simplify documentation
+
+Changes in version 5.0.75
+    Package application for Debian Trixie (13)
+
+Changes in version 5.0.74
+    Fix defect of visualization of reports list introduced in 5.0.73
+    Bump client dependencies to latest versions
+
+Changes in version 5.0.73
+    Optimize client app
+    Fix listing of addresses of platforms using subdomain
+    Optimize fontawesome icons loading by using SVG format and including only needed icons (#4591)
+    Add automated lighthouse audit
+    Fixes #4581
+    Bump fontawesome library from 6 to 7
+    Bump client dependencies to latest versions
+    Update translations
+    [doc] Update documentation images in English
+
+Changes in version 5.0.72
+    Improve audit log adding information about reports export
+    Fixes #4531, #4540, #4566, #4567, #4570
+    Bump client dependencies to latest version
+    Update translations
+
+Changes in version 5.0.71
+    Fix failure on upload of files bigger 1MB introduced in 5.0.40
+    Implement tests to verify correct encryption and decryption of files in multiple conditions
+    Implement CSP policy based on nonces
+    Limit usage of setAttribute on 'stlyle'
+    Reimplement rate limiting using TockenBuket implementation
+    Refactor code related to anomaly checking
+    Correct calendar implementation since apparently days have 1 off
+    Correct regexp based validation of HTML inputs
+    Bump client dependencies to latest version
+    Update translation sources
+    [doc] Update application security spec in relation to latest development
+
+Changes in version 5.0.70
+    Correct issue preventing recipient to load files on reports in closed status
+    Revise fix and initialization of field attributes
+    Bump client dependencies to latest versions
+    [doc] Update documentation about release workflow and branching
+
+Changes in version 5.0.69
+    Fix possibiliy of mock for homepage components supporting markdown
+    Implement automatic fix of attributes inherited from template questions]
+    Change report update date when the expiration date is changed
+    Fix issue #4497
+
+Changes in version 5.0.68
+    Implement automatic fix of questionnaire coming from old setups and failing to load
+    Bump client dependencies to latest version
+    Update translations
+
+Changes in version 5.0.67
+    Fix incompatibility with old versions of sqlalchemy introduced in 5.0.66
+    Optimize securetempfile increasing performances of file uploads
+    Bump client dependencies to latest versions
+    [doc] Update documentation about manual backups
+
+Changes in version 5.0.66
+    Add audit log record when an admin send the activation link during user creation (#4465)
+    Silence reports updates for users that have not accessed since the last notification
+    Improve speed of migration process
+    Ensure to show disabled 2fa after disabling action
+    Bump client dependencies to latest versions
+
+Changes in version 5.0.65
+    List every report present only to the channel to recipients only if recipients selection is not enabled
+    Show the receipt interface only when users visit /#/submission
+    Fix visualization of questions in case of missing field attribute multimedia_type
+    Bump client dependencies to latest versions
+    Update translations
+    [doc] Update documentation about Secure File Viewer since it is now a default component always enabled
+
+Changes in version 5.0.64
+    Fix possibility of enabling field triggers inside fieldgroups broken since release 5.0.0
+    Bump client dependencies to latest version
+
 Changes in version 5.0.63
-    Revise markdown sanitization functions fixinng processin for images and addition of target blank attribute
+    Revise markdown sanitization functions fixing processing for images and addition of target blank attribute
     Fix issue #4435
     Bump client dependencies to latest version
 

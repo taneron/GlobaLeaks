@@ -11,7 +11,6 @@ declare global {
       simple_login_admin: (username?: string, password?: string, url?: string, firstlogin?: boolean) => void;
       simple_login_receiver: (username?: string, password?: string, url?: string, firstlogin?: boolean) => void;
       takeScreenshot: (filename: string, locator?: string) => void;
-      waitForPageIdle: () => void;
       waitForTipImageUpload: (attempt?: number) => void;
       waitForUrl: (url: string, timeout?: number) => Chainable<any>;
       waitUntilClickable: (locator: string, timeout?: number) => void;
@@ -19,9 +18,30 @@ declare global {
   }
 }
 
+// Define at the top of the spec file or just import it
+function terminalLog(violations) {
+  cy.task(
+    'log',
+    `${violations.length} accessibility violation${
+      violations.length === 1 ? '' : 's'
+    } ${violations.length === 1 ? 'was' : 'were'} detected`
+  )
+  // pluck specific keys to keep the table readable
+  const violationData = violations.map(
+    ({ id, impact, description, nodes }) => ({
+      id,
+      impact,
+      description,
+      nodes: nodes.length
+    })
+  )
+
+  cy.task('table', violationData)
+}
+
 Cypress.Commands.add("login_admin", (username, password, url, firstlogin) => {
   username = username === undefined ? "admin" : username;
-  password = password === undefined ? Cypress.env("user_password") : password;
+  password = password === undefined ? Cypress.expose("user_password") : password;
   url = url === undefined ? "#/login" : url;
 
   let finalURL = "";
@@ -50,7 +70,7 @@ Cypress.Commands.add("login_admin", (username, password, url, firstlogin) => {
 
 Cypress.Commands.add("login_analyst", (username, password, url, firstlogin) => {
   username = username === undefined ? "Analyst" : username;
-  password = password === undefined ? Cypress.env("user_password") : password;
+  password = password === undefined ? Cypress.expose("user_password") : password;
   url = url === undefined ? "#/login" : url;
 
   let finalURL = "/actions/forcedpasswordchange";
@@ -71,13 +91,11 @@ Cypress.Commands.add("login_analyst", (username, password, url, firstlogin) => {
       });
     });
   }
-
-  cy.waitForPageIdle();
 });
 
 Cypress.Commands.add("login_custodian", (username, password, url, firstlogin) => {
   username = username === undefined ? "Custodian" : username;
-  password = password === undefined ? Cypress.env("user_password") : password;
+  password = password === undefined ? Cypress.expose("user_password") : password;
   url = url === undefined ? "#/login" : url;
 
   let finalURL = "/actions/forcedpasswordchange";
@@ -101,7 +119,7 @@ Cypress.Commands.add("login_custodian", (username, password, url, firstlogin) =>
 
 Cypress.Commands.add("login_receiver", (username, password, url, firstlogin) => {
   username = username === undefined ? "Recipient" : username;
-  password = password === undefined ? Cypress.env("user_password") : password;
+  password = password === undefined ? Cypress.expose("user_password") : password;
   url = url === undefined ? "#/login" : url;
 
   let finalURL = "/actions/forcedpasswordchange";
@@ -122,12 +140,12 @@ Cypress.Commands.add("login_receiver", (username, password, url, firstlogin) => 
       });
     });
   }
-
-  cy.waitForPageIdle();
 });
 
 Cypress.Commands.add("login_whistleblower", (receipt) => {
   cy.visit("/");
+
+  cy.takeScreenshot("whistleblower/receipt_input", "#WhistleblowerLoginBox");
 
   cy.get('[name="receipt"]').type(receipt);
   cy.get("#ReceiptButton").click();
@@ -135,11 +153,14 @@ Cypress.Commands.add("login_whistleblower", (receipt) => {
 
 Cypress.Commands.add("logout", () => {
   cy.get('#LogoutLink').should('be.visible').click();
+  cy.url().should((url) => {
+    expect(url.includes("#/login") || url.startsWith("about:blank")).to.be.true;
+  });
 });
 
 Cypress.Commands.add("simple_login_admin", (username, password, url, firstlogin) => {
   username = username === undefined ? "admin" : username;
-  password = password === undefined ? Cypress.env("user_password") : password;
+  password = password === undefined ? Cypress.expose("user_password") : password;
   url = url === undefined ? "#/admin" : url;
 
   let finalURL = "";
@@ -167,7 +188,7 @@ Cypress.Commands.add("simple_login_admin", (username, password, url, firstlogin)
 
 Cypress.Commands.add("simple_login_receiver", (username, password, url, firstlogin) => {
   username = username === undefined ? "Recipient" : username;
-  password = password === undefined ? Cypress.env("user_password") : password;
+  password = password === undefined ? Cypress.expose("user_password") : password;
   url = url === undefined ? "#/login" : url;
 
   let finalURL = "/actions/forcedpasswordchange";
@@ -190,78 +211,32 @@ Cypress.Commands.add("simple_login_receiver", (username, password, url, firstlog
       });
     });
   }
-
-  cy.waitForPageIdle();
 });
 
 Cypress.Commands.add("takeScreenshot", (filename: string, locator?: string) => {
-  if (!Cypress.env("takeScreenshots")) {
+  if (!Cypress.expose("takeScreenshots")) {
     return;
   }
 
-  if (locator == '.modal') {
-    cy.get(".modal").invoke(
-      "attr",
-      "style",
-      "height: auto; position: absolute;"
-    );
-  }
-
   return cy.document().then((doc) => {
-    cy.viewport(1920, doc.body.scrollHeight);
+    cy.injectAxe()
+    cy.checkA11y(null, null, terminalLog, true);
 
-    cy.wait(500);
-
-    cy.waitForPageIdle();
-
-    if (locator && locator !== ".modal") {
-      return cy.get(locator).screenshot("../" + filename, {overwrite: true, scale: true});
+    if (locator) {
+      cy.viewport(1280, 1024);
+      cy.wait(50);
+      // A modal is photographed with the backdrop around it, so that its border and its
+      // rounded corners are seen: a capture cut on the box shows a bare white rectangle
+      const padding = /modal/.test(locator) ? 16 : 0;
+      return cy.get(locator).should("be.visible").screenshot("../" + filename, {overwrite: true, padding});
     }
 
-    cy.get('#FooterBox').scrollIntoView();
+    cy.wait(50);
 
-    return cy.screenshot("../" + filename, {
-      capture: "fullPage",
-      overwrite: true,
-      scale: true
-    });
-  });
-});
+    // Ensure the screenshot does not include signs of mouse position/clicks
+    cy.get('body').click(0, 0);
 
-Cypress.Commands.add("waitForPageIdle", () => {
-  cy.window().then((window) => {
-    return new Cypress.Promise((resolve) => {
-      const checkAngular = () => {
-        if (window.isAngularStable()) {
-          resolve();
-        } else {
-          setTimeout(checkAngular, 1000);
-        }
-      };
-
-      checkAngular();
-    });
-  });
-});
-
-Cypress.Commands.add("waitForTipImageUpload", (attempts = 0) => {
-  const maxAttempts = 10;
-  cy.get('body').then($body => {
-    if ($body.find('#fileListBody').length > 0) {
-      cy.get('#fileListBody')
-        .find('tr')
-        .then($rows => {
-          if ($rows.length === 2) {
-            cy.log('Condition met: 2 rows found');
-          } else if (attempts < maxAttempts) {
-            cy.get('#link-reload').click();
-            cy.waitForTipImageUpload(attempts + 1);
-          }
-        });
-    } else if (attempts < maxAttempts) {
-      cy.get('#link-reload').click();
-      cy.waitForTipImageUpload(attempts + 1);
-    }
+    return cy.screenshot("../" + filename, {overwrite: true, scale: true });
   });
 });
 

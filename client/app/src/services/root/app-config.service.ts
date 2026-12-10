@@ -1,4 +1,5 @@
 import {Location} from '@angular/common';
+import {RenderSchedulerService} from "@app/shared/services/render-scheduler.service";
 import {Injectable, inject} from "@angular/core";
 import {HttpService} from "@app/shared/services/http.service";
 import {UtilsService} from "@app/shared/services/utils.service";
@@ -9,12 +10,14 @@ import {Router, NavigationEnd, ActivatedRoute} from "@angular/router";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {LanguagesSupported} from "@app/models/app/public-model";
 import {TitleService} from "@app/shared/services/title.service";
-import {NgZone} from "@angular/core";
+import {Observable, forkJoin, of} from "rxjs";
+import {catchError, map} from "rxjs/operators";
 
 @Injectable({
   providedIn: "root"
 })
 export class AppConfigService {
+  private renderScheduler = inject(RenderSchedulerService);
   private location = inject(Location);
   private titleService = inject(TitleService);
   authenticationService = inject(AuthenticationService);
@@ -25,39 +28,18 @@ export class AppConfigService {
   private httpService = inject(HttpService);
   private appDataService = inject(AppDataService);
   private fieldUtilitiesService = inject(FieldUtilitiesService);
-  private ngZone = inject(NgZone);
-  private isRunning: boolean = false;
+  private isRunning = false;
 
-  public sidebar: string = "";
+  public sidebar = "";
 
   constructor() {
     this.init();
   }
 
   init() {
-    this.activatedRoute.paramMap.subscribe(_ => {
-      const currentURL = window.location.hash.substring(2).split("?")[0];
-      this.initRoutes(currentURL);
+    this.activatedRoute.paramMap.subscribe(() => {
       this.localInitialization();
     });
-  }
-
-  initRoutes(currentURL: string) {
-    if (this.authenticationService && this.authenticationService.session && currentURL !== "login") {
-      const queryParams = this.activatedRoute.snapshot.queryParams;
-      const param = sessionStorage.getItem("language");
-      if (param) {
-        queryParams["lang"] = param;
-      }
-
-      if (this.authenticationService.session.role === "admin") {
-        this.router.navigate(["/admin"], {queryParams}).then();
-      } else if (this.authenticationService.session.role === "receiver") {
-        this.router.navigate(["/recipient"], {queryParams}).then();
-      } else if (this.authenticationService.session.role === "custodian") {
-        this.router.navigate(["/custodian"], {queryParams}).then();
-      }
-    }
   }
 
   public setHomepage() {
@@ -69,11 +51,11 @@ export class AppConfigService {
     this.titleService.setTitle();
   };
 
-  public localInitialization(languageInit = true, callback?: () => void) {
+  public localInitialization(callback?: () => void) {
     this.httpService.getPublicResource().subscribe({
       next: data => {
         if (data.body !== null) {
-          this.appDataService.public = data.body;
+          this.appDataService.updatePublic(data.body);
         }
         this.appDataService.contexts_by_id = this.utilsService.array_to_map(this.appDataService.public.contexts);
         this.appDataService.receivers_by_id = this.utilsService.array_to_map(this.appDataService.public.receivers);
@@ -82,21 +64,11 @@ export class AppConfigService {
         this.appDataService.submission_statuses_by_id = this.utilsService.array_to_map(this.appDataService.public.submission_statuses);
 
         for (const [key] of Object.entries(this.appDataService.questionnaires_by_id)) {
-          this.fieldUtilitiesService.parseQuestionnaire(this.appDataService.questionnaires_by_id[key], {
-            fields: [],
-            fields_by_id: {},
-            options_by_id: {}
-          });
-          this.appDataService.questionnaires_by_id[key].steps = this.appDataService.questionnaires_by_id[key].steps.sort((a: {
-            order: number;
-          }, b: { order: number; }) => a.order > b.order);
+          this.registerQuestionnaire(this.appDataService.questionnaires_by_id[key]);
         }
 
         for (const [key] of Object.entries(this.appDataService.contexts_by_id)) {
-          this.appDataService.contexts_by_id[key].questionnaire = this.appDataService.questionnaires_by_id[this.appDataService.contexts_by_id[key].questionnaire_id];
-          if (this.appDataService.contexts_by_id[key].additional_questionnaire_id) {
-            this.appDataService.contexts_by_id[key].additional_questionnaire = this.appDataService.questionnaires_by_id[this.appDataService.contexts_by_id[key].additional_questionnaire_id];
-          }
+          this.linkContextQuestionnaires(this.appDataService.contexts_by_id[key]);
         }
 
         this.appDataService.connection = {
@@ -117,24 +89,11 @@ export class AppConfigService {
           }
         });
 
-        let storageLanguage = sessionStorage.getItem("language");
-        const queryParams = this.activatedRoute.snapshot.queryParams;
-        if (languageInit) {
-          if (!storageLanguage) {
-            storageLanguage = this.appDataService.public.node.default_language;
-            sessionStorage.setItem("language", storageLanguage);
-          }
-          if(!queryParams["lang"]){
-            const setTitle = () => {
-              this.titleService.setTitle();
-            };
-            this.translationService.onChange(storageLanguage, setTitle);
-          } else {
-            this.translationService.onChange(storageLanguage);
-          }
-        } else {
-          this.translationService.onChange(storageLanguage || 'en');
-        }
+        this.translationService.setLanguage(sessionStorage.getItem("language") ||
+                                            this.getUrlLanguage() ||
+                                            this.getBrowserLanguage() ||
+                                            this.appDataService.public.node.default_language ||
+                                            'en');
 
         this.titleService.setTitle();
         this.onValidateInitialConfiguration();
@@ -144,6 +103,36 @@ export class AppConfigService {
         }
       }
     });
+  }
+
+  // The language requested by the 'lang' parameter of the URL, when enabled
+  private getUrlLanguage(): string | undefined {
+    const query = window.location.hash.split("?")[1] || "";
+    const lang = new URLSearchParams(query).get("lang");
+
+    if (lang && this.appDataService.public.node.languages_enabled.includes(lang)) {
+      return lang;
+    }
+
+    return undefined;
+  }
+
+  // The first browser preference enabled on the node, matched as the backend
+  // matches the Accept-Language header (e.g. 'pt-BR' tries 'pt_BR', then 'pt')
+  private getBrowserLanguage(): string | undefined {
+    const languagesEnabled = this.appDataService.public.node.languages_enabled;
+
+    for (const lang of navigator.languages || []) {
+      const parts = lang.replace(/-/g, "_").split("_");
+      for (let i = parts.length; i > 0; i--) {
+        const candidate = parts.slice(0, i).join("_");
+        if (languagesEnabled.includes(candidate)) {
+          return candidate;
+        }
+      }
+    }
+
+    return undefined;
   }
 
   onValidateInitialConfiguration() {
@@ -170,6 +159,7 @@ export class AppConfigService {
     this.router.navigateByUrl(newPath).then(() => {
       this.sidebar = "admin-sidebar";
       this.titleService.setTitle();
+      this.renderScheduler.schedule();
     });
   }
 
@@ -198,7 +188,66 @@ export class AppConfigService {
     return route;
   }
 
-  reinit(languageInit = true) {
-    this.localInitialization(languageInit);
+  private registerQuestionnaire(questionnaire: any) {
+    this.fieldUtilitiesService.parseQuestionnaire(questionnaire, {
+      fields: [],
+      fields_by_id: {},
+      options_by_id: {}
+    });
+    questionnaire.steps = questionnaire.steps.sort((a: { order: number; }, b: { order: number; }) => a.order > b.order);
+    this.appDataService.questionnaires_by_id[questionnaire.id] = questionnaire;
+  }
+
+  private linkContextQuestionnaires(context: any) {
+    context.questionnaire = this.appDataService.questionnaires_by_id[context.questionnaire_id];
+    if (context.additional_questionnaire_id) {
+      context.additional_questionnaire = this.appDataService.questionnaires_by_id[context.additional_questionnaire_id];
+    }
+  }
+
+  loadContext(id: string): Observable<any> {
+    const existing = this.appDataService.contexts_by_id[id];
+    if (existing) {
+      return of(existing);
+    }
+
+    return this.httpService.getPublicContextResource(id).pipe(
+      map(data => {
+        for (const questionnaire of data.questionnaires) {
+          this.registerQuestionnaire(questionnaire);
+        }
+
+        this.linkContextQuestionnaires(data.context);
+        this.appDataService.contexts_by_id[data.context.id] = data.context;
+
+        return data.context;
+      }),
+      // A context that cannot be resolved must not break the loading of the
+      // whole list of the reports: the report is then presented without the
+      // metadata of its context
+      catchError(() => of(null))
+    );
+  }
+
+  loadContexts(ids: string[]): Observable<any[]> {
+    const missing = Array.from(new Set(ids)).filter(id => id && !this.appDataService.contexts_by_id[id]);
+    if (missing.length === 0) {
+      return of([]);
+    }
+
+    return forkJoin(missing.map(id => this.loadContext(id)));
+  }
+
+  reinit() {
+    this.localInitialization();
+  }
+
+  reload() {
+    const url = this.router.url;
+    this.router.navigateByUrl('/blank', {skipLocationChange: true}).then(() => {
+      this.localInitialization(() => {
+        this.router.navigateByUrl(url);
+      });
+    });
   }
 }

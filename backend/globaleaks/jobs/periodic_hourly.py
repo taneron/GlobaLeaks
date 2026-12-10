@@ -1,7 +1,7 @@
 # Implement set of actions statistics actions executed on an hourly basis
 from globaleaks.jobs.job import HourlyJob
 
-__all__ = ['Periodic-Hourly']
+__all__ = ['PeriodicHourly']
 
 
 class PeriodicHourly(HourlyJob):
@@ -9,5 +9,4 @@ class PeriodicHourly(HourlyJob):
     Hourly
     """
     def operation(self):
-        # Hourly Resets
-        self.state.reset_hourly()
+        pass

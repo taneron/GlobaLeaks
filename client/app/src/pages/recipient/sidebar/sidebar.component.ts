@@ -1,15 +1,13 @@
 import {Component, inject} from "@angular/core";
 import {Router, RouterLink, RouterLinkActive} from "@angular/router";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
-import {NgClass} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-receipt-sidebar",
     templateUrl: "./sidebar.component.html",
     standalone: true,
-    imports: [RouterLink, RouterLinkActive, NgClass, TranslateModule, TranslatorPipe]
+    imports: [RouterLink, RouterLinkActive, TranslatePipe]
 })
 export class ReceiptSidebarComponent {
   private router = inject(Router);

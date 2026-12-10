@@ -6,13 +6,14 @@ import {
   HttpHandler,
   HttpClient,
   HttpErrorResponse,
+  HttpResponse,
 } from "@angular/common/http";
-import {catchError, finalize, from, Observable, switchMap, throwError} from "rxjs";
+import {catchError, finalize, from, Observable, switchMap, tap, throwError} from "rxjs";
 import {TokenResponse} from "@app/models/authentication/token-response";
 import {CryptoService} from "@app/shared/services/crypto.service";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {AppDataService} from "@app/app-data.service";
-import {TranslationService} from "@app/services/helper/translation.service";
+import {RenderSchedulerService} from "@app/shared/services/render-scheduler.service";
 import {ErrorCodes} from "@app/models/app/error-code";
 import {of} from 'rxjs';
 import {timer} from 'rxjs';
@@ -44,12 +45,70 @@ export class appInterceptor implements HttpInterceptor {
       if (hashFragment && hashFragment.includes("lang=")) {
         return hashFragment.split("lang=")[1].split("&")[0];
       } else {
-        return "";
+        return navigator.languages ? navigator.languages.join(",") : "";
       }
     }
   }
 
+  private computeHtu(url: string): string {
+    let path: string;
+    try {
+      if (/^https?:\/\//i.test(url)) {
+        path = new URL(url).pathname;
+      } else {
+        path = "/" + url.replace(/^\/+/, "");
+      }
+    } catch {
+      path = "/" + url.replace(/^\/+/, "");
+    }
+
+    path = path.split("?")[0].split("#")[0];
+
+    // Strip the tenant prefix that the backend removes from request.path before
+    // it computes the htu, so that the htu matches on both sides.
+    path = path.replace(/^\/t\/[^/]+/, "");
+
+    if (!path.startsWith("/")) {
+      path = "/" + path;
+    }
+
+    // The DPoP proof binds only method + path, not scheme/host: GlobaLeaks is
+    // frequently served behind proxies that rewrite the origin the backend sees,
+    // and the session is already bound to a tenant server-side, so the path
+    // alone is what both sides can agree on.
+    return path;
+  }
+
+  private attachDpop(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    const session = this.authenticationService.session;
+
+    const proof = this.cryptoService.generateDpopProof(
+      request.method,
+      this.computeHtu(request.url),
+      session ? session.id : undefined
+    );
+
+    return from(proof).pipe(
+      switchMap((dpop) => next.handle(request.clone({headers: request.headers.set("DPoP", dpop)})).pipe(
+        tap((event) => {
+          // Keep the DPoP proof clock aligned to the server regardless of the
+          // device clock by learning the offset from the response Date header.
+          if (event instanceof HttpResponse) {
+            const date = event.headers.get("Date");
+            if (date) {
+              this.cryptoService.updateTimeOffset(Date.parse(date));
+            }
+          }
+        })
+      ))
+    );
+  }
+
   intercept(httpRequest: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    if (new URL(httpRequest.url, window.location.origin).origin !== window.location.origin) {
+      return next.handle(httpRequest); // skip header injection
+    }
+
     if (httpRequest.url.endsWith("/data/i18n/.json")) {
       return next.handle(httpRequest);
     }
@@ -68,19 +127,21 @@ export class appInterceptor implements HttpInterceptor {
       headers: authRequest.headers.set("Accept-Language", this.getAcceptLanguageHeader() || ""),
     });
 
-    if (httpRequest.url.includes("api/signup") || httpRequest.url.endsWith("api/auth/receiptauth") && !this.authenticationService.session || protectedUrls.includes(httpRequest.url)) {
+    if (httpRequest.url.includes("api/signup")
+      || (httpRequest.url.endsWith("api/auth/receiptauth") && !this.authenticationService.session)
+      || protectedUrls.includes(httpRequest.url)) {
       return this.httpClient.post("api/auth/token", {}).pipe(
         switchMap((response) =>
           from(this.cryptoService.proofOfWork(Object.assign(new TokenResponse(), response))).pipe(
-            switchMap((ans) => next.handle(httpRequest.clone({
+            switchMap((ans) => this.attachDpop(httpRequest.clone({
               headers: httpRequest.headers.set("x-token", `${Object.assign(new TokenResponse(), response).id}:${ans}`)
                 .set("Accept-Language", this.getAcceptLanguageHeader() || ""),
-            })))
+            }), next))
           )
         )
       );
     } else {
-      return next.handle(authRequest);
+      return this.attachDpop(authRequest, next);
     }
   }
 }
@@ -99,8 +160,6 @@ export class ErrorCatchingInterceptor implements HttpInterceptor {
           if(error.error){
             if (error.error["error_code"] === 10) {
               this.authenticationService.deleteSession();
-              this.authenticationService.reset();
-              this.authenticationService.loginRedirect();
             } else if (error.error["error_code"] === 6 && this.authenticationService.session) {
               if (this.authenticationService.session.role !== "whistleblower") {
                 location.pathname = this.authenticationService.session.homepage;
@@ -117,6 +176,7 @@ export class ErrorCatchingInterceptor implements HttpInterceptor {
 @Injectable()
 export class CompletedInterceptor implements HttpInterceptor {
   private appDataService = inject(AppDataService);
+  private renderScheduler = inject(RenderSchedulerService);
 
   count = 0;
 
@@ -127,6 +187,18 @@ export class CompletedInterceptor implements HttpInterceptor {
     }
 
     return next.handle(req).pipe(
+      // Zoneless: the subscriber that consumes this response mutates component
+      // state synchronously when the event is delivered; request a rendering
+      // pass right after it so the result is shown without depending on any
+      // later, unrelated trigger (a click, the loader timer, ...).
+      tap({
+        next: (event) => {
+          if (event instanceof HttpResponse) {
+            this.renderScheduler.schedule();
+          }
+        },
+        error: () => this.renderScheduler.schedule()
+      }),
       finalize(() => {
         if (!req.url.includes("api/auth/")) {
           if (this.count > 0) {

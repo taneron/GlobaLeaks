@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, inject} from "@angular/core";
+import {Component, OnInit, computed, inject} from "@angular/core";
 import {NgbActiveModal, NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {UsersResolver} from "@app/shared/resolvers/users.resolver";
 import {UtilsService} from "@app/shared/services/utils.service";
@@ -6,15 +6,14 @@ import {Option} from "@app/models/app/shared-public-model";
 import {userResolverModel} from "@app/models/resolvers/user-resolver-model";
 import {NgSelectComponent, NgLabelTemplateDirective, NgOptionTemplateDirective} from "@ng-select/ng-select";
 import {FormsModule} from "@angular/forms";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 import {FilterPipe} from "@app/shared/pipes/filter.pipe";
 
 @Component({
     selector: "src-trigger-receiver",
     templateUrl: "./trigger-receiver.component.html",
     standalone: true,
-    imports: [NgbTooltipModule, NgSelectComponent, FormsModule, NgLabelTemplateDirective, NgOptionTemplateDirective, TranslateModule, TranslatorPipe, FilterPipe]
+    imports: [NgbTooltipModule, NgSelectComponent, FormsModule, NgLabelTemplateDirective, NgOptionTemplateDirective, TranslatePipe, FilterPipe]
 })
 export class TriggerReceiverComponent implements OnInit {
   private utilsService = inject(UtilsService);
@@ -23,21 +22,15 @@ export class TriggerReceiverComponent implements OnInit {
   private modalService = inject(NgbModal);
 
 
-  @Input() arg: Option;
+  arg: Option;
   confirmFunction: (data: Option) => void;
 
   selected: { value: []; name: string };
-  admin_receivers_by_id: { [userId: string]: userResolverModel } = {};
-  userData: userResolverModel[] = [];
+  readonly userData = computed(() => this.users.resource.value());
+  readonly admin_receivers_by_id = computed<Record<string, userResolverModel>>(() => this.utilsService.array_to_map(this.userData()));
 
   ngOnInit(): void {
     this.selected = {value: [], name: ""};
-    if (Array.isArray(this.users.dataModel)) {
-      this.userData = this.users.dataModel;
-    } else {
-      this.userData = [this.users.dataModel];
-    }
-    this.admin_receivers_by_id = this.utilsService.array_to_map(this.users.dataModel);
   }
 
   confirm() {

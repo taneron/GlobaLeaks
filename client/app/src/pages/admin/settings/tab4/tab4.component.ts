@@ -1,35 +1,33 @@
-import {Component, Input, OnInit, inject} from "@angular/core";
+import {Component, OnInit, inject, input} from "@angular/core";
 import {NgForm, FormsModule} from "@angular/forms";
 import {LanguageUtils} from "@app/pages/admin/settings/helper-methods/language-utils";
 import {NodeResolver} from "@app/shared/resolvers/node.resolver";
 import {UtilsService} from "@app/shared/services/utils.service";
-import {NgClass} from "@angular/common";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: "src-tab4",
     templateUrl: "./tab4.component.html",
     standalone: true,
-    imports: [FormsModule, NgbTooltipModule, NgClass, TranslatorPipe, TranslateModule]
+    imports: [FormsModule, NgbTooltipModule, TranslatePipe]
 })
 export class Tab4Component implements OnInit {
   protected utilsService = inject(UtilsService);
   protected nodeResolver = inject(NodeResolver);
 
-  @Input() contentForm: NgForm;
+  readonly contentForm = input<NgForm>();
 
   vars: { language_to_customize: string, text_to_customize: string, custom_text: string } = {
     language_to_customize: "",
     text_to_customize: "",
     custom_text: ""
   };
-  custom_texts: { [key: string]: string } = {}
+  custom_texts: Record<string, string> = {}
   custom_texts_keys: string[] = [];
-  default_texts: { [key: string]: string } = {}
+  default_texts: Record<string, string> = {}
   custom_texts_selector: { key: string; value: string; }[] = [];
-  customTextsExist: boolean = false;
+  customTextsExist = false;
   languageUtils: LanguageUtils
 
   ngOnInit(): void {
@@ -75,13 +73,13 @@ export class Tab4Component implements OnInit {
     this.custom_texts_keys = Object.keys(this.custom_texts);
   }
 
-  updateCustomText(data: { [key: string]: string }, lang: string) {
-    this.utilsService.updateAdminL10NResource(data, lang).subscribe(_ => {
+  updateCustomText(data: Record<string, string>, lang: string) {
+    this.utilsService.updateAdminL10NResource(data, lang).subscribe(() => {
       this.utilsService.reloadComponent();
     });
   }
 
-  deleteCustomText(dict: { [key: string]: string; }, key: string): void {
+  deleteCustomText(dict: Record<string, string>, key: string): void {
     delete dict[key];
   }
 

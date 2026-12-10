@@ -1,18 +1,17 @@
-import {Component, inject} from "@angular/core";
+import {Component, inject, ChangeDetectionStrategy} from "@angular/core";
 import {NgbActiveModal, NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {FormsModule} from "@angular/forms";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'src-reopen-submission',
     templateUrl: './reopen-submission.component.html',
     standalone: true,
     imports: [
       FormsModule,
       NgbTooltipModule,
-      TranslateModule,
-      TranslatorPipe
+      TranslatePipe
     ],
 })
 export class ReopenSubmissionComponent {
@@ -24,7 +23,7 @@ export class ReopenSubmissionComponent {
       this.confirmFunction();
       return this.activeModal.close();
     }
-  
+
     cancel() {
       this.modalService.dismissAll();
     }

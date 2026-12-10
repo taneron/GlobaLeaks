@@ -5,8 +5,7 @@ import {AppDataService} from "@app/app-data.service";
 import {preferenceResolverModel} from "@app/models/resolvers/preference-resolver-model";
 
 import {FormsModule} from "@angular/forms";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-accept-agreement",
@@ -14,8 +13,7 @@ import {TranslatorPipe} from "@app/shared/pipes/translate";
     standalone: true,
     imports: [
     FormsModule,
-    TranslateModule,
-    TranslatorPipe
+    TranslatePipe
 ],
 })
 export class AcceptAgreementComponent implements OnInit {
@@ -25,7 +23,7 @@ export class AcceptAgreementComponent implements OnInit {
 
   confirmFunction: () => void;
   preferenceData: preferenceResolverModel;
-  accept: boolean = false;
+  accept = false;
 
   ngOnInit(): void {
     if (this.preference.dataModel) {

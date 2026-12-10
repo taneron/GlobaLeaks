@@ -6,13 +6,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Burmese (http://app.transifex.com/otf/globaleaks/language/my/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Burmese <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/my/>\n"
+"Language: my\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: my\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -37,14 +40,12 @@ msgid "Access requested"
 msgstr "ဝင်ရောက်ခွင့် တောင်းဆိုပြီး"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ဝင်ရောက်ကြည့်ရှုရန် အုပ်ထိန်းသူထံ တောင်းဆိုထားသည်။"
 
 msgid "Account recovery key"
 msgstr "အကောင့်ပြန်လည်ရယူရန် စကားဝှက်သော့"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "အသုံးပြုမှုများ"
@@ -91,16 +92,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "လက်ခံသူအား အစီရင်ခံစာများကို ဖျက်ခွင့်ပြုပါ"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "သတင်းပေးသူအား အစီရင်ခံစာတွင် ပူးတွဲဖိုင်များ ထည့်ခွင့်ပြုပါ"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "သတင်းပေးသူအား မှတ်ချက်များ ရေးသားခွင့်ပြုပါ"
 
 msgid "Allow users to sign up"
 msgstr "အသုံးပြုသူများကို အကောင့်ဖွင့်ခွင့်ပြုပါ"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "သတင်းပေးသူများအား ၎င်းတို့၏ လက်ခံသူများကို ရွေးချယ်ခွင့်ပြုပါ"
 
 msgid "Allowed IP addresses"
@@ -160,7 +161,7 @@ msgstr "ခွင့်ပြုချက်"
 msgid "Authorize"
 msgstr "ခွင့်ပြုမည်"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို အသုံးပြုရန် ခွင့်ပြုမည်"
 
 msgid "Authorized"
@@ -323,7 +324,7 @@ msgstr "ငြင်းပယ်ပြီး"
 msgid "Deny"
 msgstr "ငြင်းပယ်မည်"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို အသုံးပြုခွင့် ငြင်းပယ်မည်"
 
 msgid "Description"
@@ -446,6 +447,9 @@ msgstr "ဖွင့်ထားသည်"
 msgid "Enter a name for the copy"
 msgstr "မိတ္တူအတွက် အမည်တစ်ခု ရိုက်ထည့်ပါ"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "အဆင့်နှစ်ဆင့်ဖြင့် စစ်မှန်ကြောင်းသက်သေပြခြင်း ကုဒ်ကို ရိုက်ထည့်ပါ"
 
@@ -512,7 +516,7 @@ msgstr ""
 msgid "Footer"
 msgstr "အောက်ခြေ စာသား"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -567,7 +571,7 @@ msgstr ""
 msgid "Group of questions"
 msgstr "မေးခွန်းအုပ်စု"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "သင် အစီရင်ခံစာ တင်ပြီးပြီလား။ သင့်လက်ခံဖြတ်ပိုင်းကို ရိုက်ထည့်ပါ။"
 
 msgid "Hidden"
@@ -582,6 +586,7 @@ msgstr "မြင့်"
 msgid "Hint"
 msgstr "အရိပ်အမြွက်"
 
+#, fuzzy
 msgid "Home"
 msgstr "ပင်မ စာမျက်နှာ"
 
@@ -693,6 +698,9 @@ msgstr "Tor အသုံးမပြုဘဲ ပလက်ဖောင်းသ�
 
 msgid "License"
 msgstr "လိုင်စင်"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "အတွင်းပိုင်း အသုံးပြုသူများ၏ ဝင်ရောက်ခွင့် မှတ်တမ်း"
@@ -845,6 +853,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "တစ်ဦး သို့မဟုတ် တစ်ဦးထက်ပိုသော လက်ခံသူများသည် ပထမအကြိမ် အကောင့်ဝင်မှုကို မပြုလုပ်ရသေးပါ။ ဆိုလိုသည်မှာ ၎င်းတို့သည် အစီရင်ခံစာများ လက်ခံရရှိမည် မဟုတ်ပါ။"
 
+msgid "Open"
+msgstr "ဖွင့်မည်"
+
 msgid "Opened"
 msgstr "ဖွင့်ထားသည်"
 
@@ -941,7 +952,7 @@ msgstr "မေးခွန်းအုပ်စု"
 msgid "Question templates"
 msgstr "မေးခွန်း ပုံစံပြားများ"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "ဖြစ်နိုင်ခြေရှိသော သတင်းပေးသူများကို မေးရန် မေးခွန်း"
 
 msgid "Questionnaire"
@@ -955,6 +966,9 @@ msgstr "မေးခွန်းလွှာများ"
 
 msgid "Questions"
 msgstr "မေးခွန်းများ"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -992,7 +1006,7 @@ msgstr "ပုံမှန် စကားအသုံးအနှုန်း"
 msgid "Regular expression validator"
 msgstr "ပုံမှန် စကားအသုံးအနှုန်း အတည်ပြုစနစ်"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "ဤအစီရင်ခံစာအတွက် သင့်လက်ခံဖြတ်ပိုင်းကို မှတ်ထားပါ။"
 
 msgid "Reminder date"
@@ -1022,7 +1036,7 @@ msgstr "အစီရင်ခံစာ အခြေအနေများ"
 msgid "Reports"
 msgstr "အစီရင်ခံစာများ"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ဝင်ရောက်ကြည့်ရှုခွင့် တောင်းဆိုသည်"
 
 msgid "Request date"
@@ -1067,7 +1081,7 @@ msgstr "ရင်းမြစ် မတွေ့ပါ"
 msgid "Restrict access to specific IP addresses"
 msgstr "တိကျသော IP လိပ်စာများကို အသုံးပြုခြင်း ကန့်သတ်ပါ"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1241,7 +1255,13 @@ msgstr "တင်သွင်းမှုများကို ပိတ်ထ�
 msgid "Submit"
 msgstr "တင်သွင်းမည်"
 
+msgid "Submit a report"
+msgstr "အစီရင်ခံစာ တင်ပါ"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1315,10 +1335,12 @@ msgid ""
 "deselected:"
 msgstr "အောက်ပါလက်ခံသူများသည် သင့်အစီရင်ခံစာကို လက်ခံရရှိမည်ဖြစ်ပြီး ရွေးချယ်မှုဖျက်ရန် မဖြစ်နိုင်ပါ -"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "အောက်ပါ အဆင့်ဆင့် လုပ်ထုံးလုပ်နည်းက သင့်သတင်းပေးပလက်ဖောင်းကို ဖန်တီးရာတွင် သင့်အား လမ်းညွှန်ပါမည်။"
+msgstr ""
+"အောက်ပါ အဆင့်ဆင့် လုပ်ထုံးလုပ်နည်းက သင့်သတင်းပေးပလက်ဖောင်းကို ဖန်တီးရာတွင် သင့်အား လမ်းညွှန်ပါမည်။"
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1351,7 +1373,7 @@ msgstr "ပေးထားသော ပြန်လည်ရယူရန် စ�
 msgid "The provided reset token is invalid or expired."
 msgstr "ပေးထားသော ပြန်လည်သတ်မှတ်ရန် တိုကင်သည် မမှန်ကန်ပါ (သို့) သက်တမ်းကုန်သွားသည်။"
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "လက်ခံဖြတ်ပိုင်းသည် မမှန်ကန်ပါ (သို့) သက်တမ်းကုန်ဆုံးသွားပါပြီ။ "
 
 msgid "The specified input is not valid."
@@ -1375,10 +1397,10 @@ msgstr "အသုံးပြုသူ နောက်တစ်ကြိမ် �
 msgid "The validation link is either incorrect or has expired."
 msgstr "အတည်ပြုလင့်သည် မမှန်ကန်ပါ (သို့) သက်တမ်းကုန်သွားသည်။"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "သတင်းပေးသူက နောက်ဆုံး အပ်ဒိတ်ကို ဖတ်ပြီးပါပြီ"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "သတင်းပေးသူက နောက်ဆုံး အပ်ဒိတ်ကို မဖတ်ရသေးပါ"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1465,8 +1487,8 @@ msgid "Use as default"
 msgstr "ပုံသေမူလအတိုင်း အသုံးပြုပါ"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "လော့အင်ဝင်ရန် ဂဏန်း 16 လုံးပါ လက်ခံပြေစာကို အသုံးပြုပါ။ ၎င်းသည် ကျွန်ုပ်တို့က သင့်အား ပို့သော မက်ဆေ့ချ်များကို ကြည့်ရှုရန်နှင့် ထပ်တိုး အချက်အလက်များ ထည့်ရန် ခွင့်ပြုပါမည်။"
 
 msgid "Use the first site for administrative purposes only"
@@ -1517,12 +1539,16 @@ msgstr "ဖိုင်(များ) အပ်လုဒ်လုပ်ခြင
 msgid "Warning"
 msgstr "သတိပေးချက်"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "လက်ခံသူများ၏ စကားဝှက်များ ပျောက်ဆုံးသည့် အခြေအနေတွင် ဒေတာ ဆုံးရှုံးခြင်းမှ ကာကွယ်လိုပါက ဤနည်းလမ်းကို ရွေးချယ်ရန် သင့်အား ကျွန်ုပ်တို့ အကြံပြုပါသည်။ သို့သော် သင်သည် လက်ခံသူများကသာ တင်သွင်းမှုများ ဝင်ရောက်ကြည့်ရှုနိုင်သည့် စနစ်ကို တည်ဆောက်လိုပါက ဤလုပ်ဆောင်ချက်ကို အသုံးမပြုရန် ကျွန်ုပ်တို့ အကြံပြုပါသည်။"
+msgstr ""
+"လက်ခံသူများ၏ စကားဝှက်များ ပျောက်ဆုံးသည့် အခြေအနေတွင် ဒေတာ ဆုံးရှုံးခြင်းမှ ကာကွယ်လိုပါက ဤနည်းလမ်းကို ရွေး"
+"ချယ်ရန် သင့်အား ကျွန်ုပ်တို့ အကြံပြုပါသည်။ သို့သော် သင်သည် လက်ခံသူများကသာ တင်သွင်းမှုများ ဝင်ရောက်ကြည့်ရှုနိုင်သည့် "
+"စနစ်ကို တည်ဆောက်လိုပါက ဤလုပ်ဆောင်ချက်ကို အသုံးမပြုရန် ကျွန်ုပ်တို့ အကြံပြုပါသည်။"
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1540,10 +1566,10 @@ msgstr "အားနည်း"
 msgid "Welcome!"
 msgstr "ကြိုဆိုပါသည်။"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "သတင်းပေးသူ"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "သတင်းပေးသူ၏ နောက်ဆုံး အသုံးပြုခြင်း"
 
 msgid "Whistleblowing Policy"
@@ -1563,7 +1589,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "သင်သည် ဆာဗာသို့ အမည်မသိ ချိတ်ဆက်ခြင်း မရှိပါ၊၊ ဆာဗာသည် အမည်မသိ တင်ပို့မှုများကိုသာ ထောက်ခံသည်"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1589,6 +1615,7 @@ msgstr "သင့်အီးမေးလ်လိပ်စာအသစ်ကိ
 msgid "Your report was successful."
 msgstr "သင့်အစီရင်ခံစာ အောင်မြင်ပါသည်။"
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "သင်၏ သတင်းပေးပလက်ဖောင်း အဆင်သင့် ဖြစ်ပါတော့မည်။"
 
@@ -1612,9 +1639,6 @@ msgstr "ကျေးဇူးပြု၍ နံပါတ်များကိ�
 
 msgid "seconds"
 msgstr "စက္ကန့်များ"
-
-msgid "File a report"
-msgstr "အစီရင်ခံစာ တင်ပါ"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1731,6 +1755,7 @@ msgstr "မေတ္တာဖြင့်"
 msgid "Account activation"
 msgstr "အကောင့် သက်ဝင်လုပ်ဆောင်ခြင်း"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "သင်၏ သတင်းပေးပလက်ဖောင်းကို ယခု အသုံးပြုနိုင်ပြီ - "
 
@@ -1745,22 +1770,6 @@ msgstr "ပလက်ဖောင်းကို အလိုအလျောက�
 
 msgid "Access instructions"
 msgstr "အသုံးပြုမှု လမ်းညွှန်ချက်များ"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "မကြာမီက ရှာဖွေတွေ့ရှိခဲ့သော အသုံးပြုမှု အရေအတွက်သည် ပုံမှန်ထက် ပိုများပုံရသည်။"
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "၎င်းသည် တိုက်ခိုက်မှု၏ လက္ခဏာတစ်ခု ဖြစ်နိုင်သည် (ဥပမာ - တစ်စုံတစ်ယောက်က သင့်ဆာဗာကို အတုအယောင် အချက်အလက်များဖြင့် ဖြည့်နေသည်) သို့မဟုတ် သင့်စီမံကိန်း ပိုမိုမြင်သာလာသောကြောင့် အသုံးပြုမှု တိုးလာခြင်း ဖြစ်နိုင်သည်။"
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "တရားဝင် ဟုတ်မဟုတ် ဆုံးဖြတ်ရန် ကိစ္စရပ်ကို စစ်ဆေးပါ။"
-
-msgid "The activities with unusual stats are:"
-msgstr "ပုံမှန်မဟုတ်သော စာရင်းအင်းများနှင့် အသုံးပြုမှုများ -"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1781,14 +1790,6 @@ msgid ""
 msgstr "GlobaLeaks နည်းပညာတွင် ဆာဗာအခြေအနေ စစ်ဆေးခြင်း အစိတ်အပိုင်း ပါဝင်ပြီး ၎င်းသည် သင်အာရုံစိုက်ရန် လိုအပ်ပါက သင့်အား သတိပေးပါမည်။"
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "ပိုမိုသိရှိလိုပါက အုပ်ချုပ်မှု မျက်နှာပြင်သို့ လော့အင်ဝင်၍ \"စနစ် စာရင်းအင်း\" နှင့် \"မူမမှန်မှုများ\" အပိုင်းကို ကြည့်ပါ။"
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "{NodeName} တွင် မူမမှန်မှု တွေ့ရှိရသည်"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "ဤသည်မှာ အောက်ပါအသုံးပြုသူများ၏ PGP စကားဝှက်သော့ သက်တမ်းကုန်တော့မည် သို့မဟုတ် သက်တမ်းကုန်ပြီးဖြစ်ကြောင်း သင့်အား အသိပေးသော အီးမေးလ် ဖြစ်သည် - "
@@ -1801,6 +1802,7 @@ msgstr "မှန်ကန်သော PGP စကားဝှက်သော့ 
 msgid "PGP key expiration alert"
 msgstr "PGP စကားဝှက်သော့ သက်တမ်းကုန်ဆုံးမှု သတိပေးချက်"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "သတင်းပေးဝက်ဘ်ဆိုက်အသစ်တစ်ခုကို မှတ်ပုံတင်လိုက်သည်။"
 
@@ -1816,6 +1818,7 @@ msgstr "အမည် - {Name}"
 msgid "Email: {Email}"
 msgstr "အီးမေးလ် - {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "သတင်းပေးဝက်ဘ်ဆိုက်အသစ် မှတ်ပုံတင်ထားသည်"
 
@@ -1853,6 +1856,7 @@ msgstr "မှ - {Author}"
 msgid "Date: {EventTime}"
 msgstr "ရက်စွဲ - {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "မှ - သတင်းပေးသူ"
 
@@ -1894,42 +1898,48 @@ msgstr "စနစ်က ဆက်လက်ကြိုးပမ်းပါမ�
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS အသိအမှတ်ပြုလက်မှတ် သက်တမ်းတိုးခြင်း မအောင်မြင်ပါ"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "ဤသည်မှာ အစီရင်ခံစာ {TipNum} အတွက် သတင်းပေး ကိုယ်ပိုင်အမှတ်သင်္ကေတကို အုပ်ထိန်းသူက သင့်အား ဝင်ရောက်ကြည့်ရှုခွင့်ပြုထားကြောင်း အကြောင်းကြားသည့် အီးမေးလ် ဖြစ်သည်။"
+msgstr ""
+"ဤသည်မှာ အစီရင်ခံစာ {TipNum} အတွက် သတင်းပေး ကိုယ်ပိုင်အမှတ်သင်္ကေတကို အုပ်ထိန်းသူက သင့်အား ဝင်ရောက်ကြည့်ရှုခွင့်ပြု"
+"ထားကြောင်း အကြောင်းကြားသည့် အီးမေးလ် ဖြစ်သည်။"
 
 msgid "The report can be accessed at:"
 msgstr "အစီရင်ခံစာကို ဝင်ရောက်ကြည့်ရှုနိုင်သည် - "
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "သတင်းပေးသူများ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ဝင်ရောက်ကြည့်ရှုခွင့် ရှိသည်"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "ဤသည်မှာ အစီရင်ခံစာ {TipNum} အတွက် သတင်းပေး ကိုယ်ပိုင်အမှတ်သင်္ကေတကို အုပ်ထိန်းသူက သင့်အား ဝင်ရောက်ကြည့်ရှုခွင့် ငြင်းပယ်ထားကြောင်း အကြောင်းကြားသည့် အီးမေးလ် ဖြစ်သည်။"
+msgstr ""
+"ဤသည်မှာ အစီရင်ခံစာ {TipNum} အတွက် သတင်းပေး ကိုယ်ပိုင်အမှတ်သင်္ကေတကို အုပ်ထိန်းသူက သင့်အား ဝင်ရောက်ကြည့်ရှုခွင့် "
+"ငြင်းပယ်ထားကြောင်း အကြောင်းကြားသည့် အီးမေးလ် ဖြစ်သည်။"
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ဝင်ရောက်ကြည့်ရှုခွင့် ငြင်းပယ်ထားသည်"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "ဤသည်မှာ အစီအရင်ခံစာ {TipNum} အတွက် သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို လက်ခံသူက ဝင်ရောက်ကြည့်ရှုခွင့် တောင်းဆိုကြောင်း သင့်အား အကြောင်းကြားသည့် အီးမေးလ် ဖြစ်သည်။"
 
 msgid "The request can be accessed at:"
 msgstr "တောင်းဆိုမှုကို ဝင်ရောက်ကြည့်ရှုနိုင်သည် - "
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "သတင်းပေးသူ၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ဝင်ရောက်ကြည့်ရှုရန် တောင်းဆိုမှုအသစ်"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "ဤသည်မှာ အစီရင်ခံစာ {TipNum} အတွက် သတင်းပေးသူက ၎င်း၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ဖော်ပြကြောင်း အကြောင်းကြားသည့် အီးမေးလ် ဖြစ်သည်။"
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "သတင်းပေးသူသည် ၎င်း၏ ကိုယ်ပိုင်အမှတ်သင်္ကေတကို ပေးထားသည်"
 
 msgid ""
@@ -2033,3 +2043,6 @@ msgstr "အခန်းကဏ္ဍ - {Role}"
 
 msgid "Password: {Password}"
 msgstr "စကားဝှက် - {Password}"
+
+msgid "Reset password"
+msgstr "စကားဝှက် သတ်မှတ်ပါ"
