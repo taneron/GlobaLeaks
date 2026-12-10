@@ -22,11 +22,6 @@
   visibility: hidden !important;
   opacity: 0 !important;
 }
-.col-md-12 .card.card-secondary {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-}
 #LogoBox img {
   height: 40px;
   -o-object-fit: contain;
