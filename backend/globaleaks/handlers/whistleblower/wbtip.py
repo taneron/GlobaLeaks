@@ -4,23 +4,24 @@ import os
 
 from nacl.encoding import Base64Encoder
 from twisted.internet.threads import deferToThread
-from twisted.internet.defer import inlineCallbacks, returnValue
+from twisted.internet.defer import inlineCallbacks
 
 from globaleaks import models
 from globaleaks.handlers.admin.node import db_admin_serialize_node
 from globaleaks.handlers.admin.notification import db_get_notification
+from globaleaks.handlers.public import db_get_submission_statuses
+from globaleaks.handlers.auth import db_set_receipt_hash
 from globaleaks.handlers.base import BaseHandler
 from globaleaks.handlers.whistleblower.submission import decrypt_tip, \
-    db_set_internaltip_answers, db_get_questionnaire, \
-    db_archive_questionnaire_schema, db_set_internaltip_data
+    db_set_internaltip_answers, db_archive_questionnaire_schema, \
+    db_set_internaltip_data, db_validate_answers
 from globaleaks.handlers.user import user_serialize_user
 from globaleaks.models import serializers
-from globaleaks.orm import db_get, transact
+from globaleaks.orm import db_get, db_log, transact
 from globaleaks.rest import errors, requests
 from globaleaks.state import State
 from globaleaks.utils.crypto import GCE
 from globaleaks.utils.fs import directory_traversal_check
-from globaleaks.utils.log import log
 from globaleaks.utils.templating import Templating
 from globaleaks.utils.utility import datetime_now, datetime_null
 
@@ -32,6 +33,10 @@ def db_notify_report_update(session, user, rtip, itip):
     :param rtip: A rtip ORM object
     :param itip: A itip ORM object
     """
+    notif = State.tenants[user.tid].cache.notification
+    if (notif and not notif.enable_receiver_notification_emails) or not user.notification or not rtip.enable_notifications:
+        return
+
     data = {
       'type': 'tip_update',
       'user': user_serialize_user(session, user, user.language),
@@ -43,6 +48,8 @@ def db_notify_report_update(session, user, rtip, itip):
         data['notification'] = db_get_notification(session, user.tid, user.language)
     else:
         data['notification'] = db_get_notification(session, 1, user.language)
+
+    data['submission_statuses'] = db_get_submission_statuses(session, user.tid, user.language)
 
     subject, body = Templating().get_mail_subject_and_body(data)
 
@@ -57,6 +64,7 @@ def db_notify_recipients_of_tip_update(session, itip_id):
     for user, rtip, itip in session.query(models.User, models.ReceiverTip, models.InternalTip) \
                                    .filter(models.User.id == models.ReceiverTip.receiver_id,
                                            models.ReceiverTip.internaltip_id == models.InternalTip.id,
+                                           models.ReceiverTip.last_notification < models.ReceiverTip.last_access,
                                            models.InternalTip.id == itip_id):
         db_notify_report_update(session, user, rtip, itip)
 
@@ -65,6 +73,8 @@ def db_get_wbtip(session, itip_id, language):
     itip = db_get(session, models.InternalTip, models.InternalTip.id == itip_id)
 
     itip.last_access = datetime_now()
+
+    db_log(session, tid=itip.tid, type='whistleblower_access_report', user_id=itip_id, object_id=itip.id)
 
     return serializers.serialize_wbtip(session, itip, language), Base64Encoder.decode(itip.crypto_tip_prv_key)
 
@@ -101,11 +111,26 @@ def create_comment(session, tid, user_id, content):
 
 @transact
 def update_identity_information(session, tid, user_id, identity_field_id, wbi, language):
-    itip = db_get(session,
-                  models.InternalTip,
-                  (models.InternalTip.id == user_id,
-                   models.InternalTip.status != 'closed',
-                   models.InternalTip.tid == tid))
+    itip, context = session.query(models.InternalTip, models.Context) \
+                           .filter(models.InternalTip.id == user_id,
+                                   models.InternalTip.status != 'closed',
+                                   models.InternalTip.tid == tid,
+                                   models.Context.id == models.InternalTip.context_id).one()
+
+    whistleblower_identity = session.query(models.Field) \
+                                    .filter(models.Field.template_id == 'whistleblower_identity',
+                                            models.Field.step_id == models.Step.id,
+                                            models.Step.questionnaire_id == context.questionnaire_id).one_or_none()
+
+    if whistleblower_identity is None or identity_field_id != whistleblower_identity.id:
+        raise errors.InputValidationError("Invalid whistleblower identity field")
+
+    # The identity answers are the entry of the whistleblower identity field,
+    # so they are validated exactly as the initial submission validates the
+    answers = {whistleblower_identity.id: [wbi]}
+    db_validate_answers(session, tid, context.questionnaire_id, answers, True)
+
+    wbi = answers[whistleblower_identity.id][0]
 
     if itip.crypto_tip_pub_key:
         wbi = Base64Encoder.encode(GCE.asymmetric_encrypt(itip.crypto_tip_pub_key, json.dumps(wbi).encode())).decode()
@@ -130,7 +155,7 @@ def store_additional_questionnaire_answers(session, tid, user_id, answers, langu
     if not context.additional_questionnaire_id:
         return
 
-    steps = db_get_questionnaire(session, tid, context.additional_questionnaire_id, None)['steps']
+    steps, _ = db_validate_answers(session, tid, context.additional_questionnaire_id, answers, True)
     questionnaire_hash = db_archive_questionnaire_schema(session, steps)
 
     if itip.crypto_tip_pub_key:
@@ -142,7 +167,7 @@ def store_additional_questionnaire_answers(session, tid, user_id, answers, langu
 
 
 @transact
-def change_receipt(session, itip_id, cc, receipt, receipt_change_needed):
+def change_receipt(session, itip_id, cc, receipt):
     """
     Transaction for updating old receipt to a new one
     """
@@ -151,17 +176,12 @@ def change_receipt(session, itip_id, cc, receipt, receipt_change_needed):
     if itip is None:
         return
 
-    tid = itip.tid
+    key = db_set_receipt_hash(session, itip.tid, itip, receipt)
 
-    # update receipt
-    wb_key, itip.receipt_hash = GCE.calculate_key_and_hash(receipt, State.tenants[tid].cache.receipt_salt)
-    itip.receipt_change_needed = receipt_change_needed
+    itip.receipt_change_needed = False
 
-    if cc is None:
-        return
-
-    # update private keys
-    itip.crypto_prv_key = Base64Encoder.encode(GCE.symmetric_encrypt(wb_key, cc))
+    if cc:
+        itip.crypto_prv_key = Base64Encoder.encode(GCE.symmetric_encrypt(key, cc))
 
 
 class Operations(BaseHandler):
@@ -175,9 +195,18 @@ class Operations(BaseHandler):
         if request["operation"] != "change_receipt":
             raise errors.InputValidationError("Invalid command")
 
-        return change_receipt(self.session.user_id, self.session.cc,
-                              self.session.properties["new_receipt"],
-                              "operator_session" in self.session.properties)
+        receipt = request["args"].get("receipt", "")
+        if not receipt:
+            raise errors.InputValidationError("Missing receipt")
+
+        return change_receipt(self.session.user_id, self.session.cc, receipt)
+
+
+def db_file_is_masked(session, itip_id, file_id):
+    return session.query(models.Redaction) \
+                  .filter(models.Redaction.internaltip_id == itip_id,
+                          models.Redaction.reference_id == file_id,
+                          models.Redaction.entry == '0').count() > 0
 
 
 class WBTipInstance(BaseHandler):
@@ -188,6 +217,9 @@ class WBTipInstance(BaseHandler):
 
     @inlineCallbacks
     def get(self):
+        # Local import to avoid a circular import with recipient.rtip.
+        from globaleaks.handlers.recipient.rtip import redact_report
+
         tip, crypto_tip_prv_key = yield get_wbtip(self.session.user_id, self.request.language)
 
         tip = yield serializers.process_logs(tip, tip['id'])
@@ -195,7 +227,9 @@ class WBTipInstance(BaseHandler):
         if crypto_tip_prv_key:
             tip = yield deferToThread(decrypt_tip, self.session.cc, crypto_tip_prv_key, tip)
 
-        returnValue(tip)
+        tip = yield redact_report(self.session.user_id, tip)
+
+        return tip
 
 
 class WBTipCommentCollection(BaseHandler):
@@ -223,8 +257,13 @@ class WhistleblowerFileDownload(BaseHandler):
                               models.InternalTip),
                              (models.InternalFile.id == file_id,
                               models.InternalFile.internaltip_id == models.InternalTip.id,
-                              models.InternalTip.id == user_id))
-        log.debug("Download of file %s by whistleblower %s" % (ifile.id, user_id))
+                              models.InternalTip.id == user_id,
+                              models.InternalTip.tid == tid))
+
+        if db_file_is_masked(session, ifile.internaltip_id, ifile.id):
+            raise errors.ForbiddenOperation
+
+        db_log(session, tid=tid, type='whistleblower_access_file', user_id=user_id, object_id=ifile.id, data={'internaltip_id': ifile.internaltip_id})
 
         return ifile.name, ifile.id, itip.crypto_tip_prv_key
 
@@ -255,16 +294,20 @@ class ReceiverFileDownload(BaseHandler):
                                (models.ReceiverFile, models.InternalTip),
                                (models.ReceiverFile.id == file_id,
                                 models.ReceiverFile.internaltip_id == models.InternalTip.id,
-                                models.InternalTip.id == self.session.user_id))
+                                models.ReceiverFile.visibility == 'public',
+                                models.InternalTip.id == self.session.user_id,
+                                models.InternalTip.tid == tid))
 
         if not wbtip:
             raise errors.ResourceNotFound
 
+        if db_file_is_masked(session, rfile.internaltip_id, rfile.id):
+            raise errors.ForbiddenOperation
+
         if rfile.access_date == datetime_null():
             rfile.access_date = datetime_now()
 
-        log.debug("Download of file %s by whistleblower %s",
-                  rfile.id, self.session.user_id)
+        db_log(session, tid=tid, type='whistleblower_access_file', user_id=self.session.user_id, object_id=rfile.id, data={'internaltip_id': rfile.internaltip_id})
 
         return rfile.name, rfile.id, Base64Encoder.decode(wbtip.crypto_tip_prv_key), ''
 

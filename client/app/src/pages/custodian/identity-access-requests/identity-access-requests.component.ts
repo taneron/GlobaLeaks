@@ -7,14 +7,13 @@ import {
   TipOperationFileIdentityAccessReplyComponent
 } from "@app/shared/modals/tip-operation-file-identity-access-reply/tip-operation-file-identity-access-reply.component";
 import {DatePipe} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-identity-access-requests",
     templateUrl: "./identity-access-requests.component.html",
     standalone: true,
-    imports: [DatePipe, NgbTooltipModule, TranslateModule, TranslatorPipe]
+    imports: [DatePipe, NgbTooltipModule, TranslatePipe]
 })
 export class IdentityAccessRequestsComponent {
   private modalService = inject(NgbModal);
@@ -22,6 +21,15 @@ export class IdentityAccessRequestsComponent {
   protected iarResolver = inject(IarResolver);
   protected utilsService = inject(UtilsService);
 
+  usersNames: Record<string, string> = {};
+
+  constructor() {
+    this.utilsService.runUserOperation("get_users_names", {}, false).subscribe({
+      next: response => {
+        this.usersNames = response as Record<string, string>;
+      }
+    });
+  }
 
   authorizeIdentityAccessRequest(iar_id: string) {
     this.httpService.authorizeIdentity("api/custodian/iars/" + iar_id, {

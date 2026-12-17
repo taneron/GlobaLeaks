@@ -1,56 +1,39 @@
-import {HttpClient} from "@angular/common/http";
-import {Component, ElementRef, OnDestroy, OnInit, ViewChild, inject} from "@angular/core";
+import {Component, ElementRef, OnInit, inject, viewChild} from "@angular/core";
 import {FieldTemplatesResolver} from "@app/shared/resolvers/field-templates-resolver.service";
-import {QuestionnairesResolver} from "@app/shared/resolvers/questionnaires.resolver";
+import {FieldUtilitiesService} from "@app/shared/services/field-utilities.service";
 import {HttpService} from "@app/shared/services/http.service";
 import {UtilsService} from "@app/shared/services/utils.service";
-import {QuestionnaireService} from "@app/pages/admin/questionnaires/questionnaire.service";
-import {Subject, takeUntil} from "rxjs";
+import {ParsedFields} from "@app/models/component-model/parsedFields";
 import {fieldtemplatesResolverModel} from "@app/models/resolvers/field-template-model";
-import {Step, questionnaireResolverModel} from "@app/models/resolvers/questionnaire-model";
-
-import {AddFieldComponent} from "../add-field/add-field.component";
+import {Step, questionnaireResolverModel} from "@app/models/resolvers/questionnaire-model"
+import {AddFieldComponent} from "../add-field/add-field.component";;
 import {FormsModule} from "@angular/forms";
 import {FieldsComponent} from "../fields/fields.component";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
-import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
+import {PaginatedInterfaceComponent} from "@app/shared/components/paginated-interface/paginated-interface.component";
+
 
 @Component({
     selector: "src-questions",
     templateUrl: "./questions.component.html",
     standalone: true,
-    imports: [AddFieldComponent, FormsModule, FieldsComponent, TranslatorPipe, OrderByPipe, TranslateModule]
+    imports: [AddFieldComponent, FieldsComponent, FormsModule, PaginatedInterfaceComponent, TranslatePipe]
 })
-export class QuestionsComponent implements OnInit, OnDestroy {
-  private questionnaireService = inject(QuestionnaireService);
-  private httpClient = inject(HttpClient);
+export class QuestionsComponent implements OnInit {
   private httpService = inject(HttpService);
   private utilsService = inject(UtilsService);
   private fieldTemplates = inject(FieldTemplatesResolver);
-  private questionnairesResolver = inject(QuestionnairesResolver);
+  private fieldUtilities = inject(FieldUtilitiesService);
 
-  showAddQuestion: boolean = false;
-  fields: fieldtemplatesResolverModel[];
+  showAddQuestion = false;
+  fields: fieldtemplatesResolverModel[] = [];
+  parsedFields: Record<string, ParsedFields> = {};
   questionnairesData: questionnaireResolverModel[] = [];
   step: Step;
-  @ViewChild('uploadInput') uploadInput: ElementRef<HTMLInputElement>;
-
-  private destroy$ = new Subject<void>();
+  readonly uploadInput = viewChild<ElementRef<HTMLInputElement>>('uploadInput');
 
   ngOnInit(): void {
-    this.questionnaireService.sharedData = "template";
-    this.questionnaireService.getQuestionnairesData().pipe(takeUntil(this.destroy$)).subscribe(() => {
-      this.getResolver();
-      return this.getQuestionnairesResolver();
-    });
-    this.questionnairesData = this.questionnairesResolver.dataModel;
-    if (Array.isArray(this.fieldTemplates.dataModel)) {
-      this.fields = this.fieldTemplates.dataModel;
-    } else {
-      this.fields = [this.fieldTemplates.dataModel];
-    }
-    this.fields = this.fields.filter((field: { editable: boolean; }) => field.editable);
+    this.getResolver();
   }
 
   toggleAddQuestion() {
@@ -60,13 +43,14 @@ export class QuestionsComponent implements OnInit, OnDestroy {
   importQuestion(files: FileList | null): void {
     if (files && files.length > 0) {
       this.utilsService.readFileAsText(files[0]).subscribe((txt) => {
-        return this.httpClient.post("api/admin/fieldtemplates?multilang=1", txt).subscribe({
+        return this.httpService.requestImportAdminFieldTemplate(txt).subscribe({
           next:()=>{
             this.utilsService.reloadComponent();
           },
           error:()=>{
-            if (this.uploadInput) {
-                this.uploadInput.nativeElement.value = "";
+            const uploadInput = this.uploadInput();
+            if (uploadInput) {
+                uploadInput.nativeElement.value = "";
             }
           }
         });
@@ -74,27 +58,33 @@ export class QuestionsComponent implements OnInit, OnDestroy {
     }
   }
 
-  getQuestionnairesResolver() {
-    return this.httpService.requestQuestionnairesResource().subscribe((response: questionnaireResolverModel[]) => {
-      this.questionnairesResolver.dataModel = response;
-      this.questionnairesData = response;
-    });
-  }
-
   getResolver() {
     return this.httpService.requestAdminFieldTemplateResource().subscribe(response => {
       this.fieldTemplates.dataModel = response;
       this.fields = response;
       this.fields = this.fields.filter((field: { editable: boolean; }) => field.editable);
+      this.parseFields();
     });
   }
 
-  listenToAddField() {
-    this.showAddQuestion = false;
+  parseFields() {
+    this.parsedFields = {};
+    this.fields.forEach(field => {
+      this.parsedFields[field.id] = this.fieldUtilities.parseField(field, {
+        fields: [],
+        fields_by_id: {},
+        options_by_id: {}
+      });
+    });
   }
 
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
+  onAdd() {
+    this.showAddQuestion = false;
+    this.getResolver();
+  }
+
+  onDelete(id: string) {
+    this.fields = this.fields.filter(i => i.id !== id);
+    this.parseFields();
   }
 }

@@ -1,38 +1,52 @@
 # Handlerse dealing with submission interface
+import contextlib
+import copy
 import json
 import re
 
+from datetime import datetime
+
 from nacl.encoding import Base64Encoder
+from nacl.exceptions import CryptoError
 from nacl.public import PrivateKey
 
-from sqlalchemy import exists, func, and_
 
 from globaleaks import models
 from globaleaks.handlers.admin.questionnaire import db_get_questionnaire
+from globaleaks.handlers.auth import db_set_receipt_hash
 from globaleaks.handlers.base import BaseHandler
 from globaleaks.orm import db_get, db_log, transact
 from globaleaks.rest import errors, requests
 from globaleaks.state import State
 from globaleaks.utils.crypto import sha256, GCE
 from globaleaks.utils.json import JSONEncoder
-from globaleaks.utils.utility import get_expiration, datetime_null
+from globaleaks.utils.utility import get_expiration, datetime_null, parse_ISO8601
 
 
-def index_answers(answers, parent_index=''):
+# Maximum nesting depth traversed when indexing/masking questionnaire answers.
+# Bounds every answer-tree recursion (index_answers, redact_answers,
+# db_redact_answers, db_redact_whistleblower_identities) so a report with
+# maliciously deep nesting cannot exhaust the interpreter recursion limit and
+# turn every consumption-time read into a 500 for all viewers.
+MAX_ANSWERS_DEPTH = 64
+
+
+def index_answers(answers, parent_index='', depth=0):
+    if depth >= MAX_ANSWERS_DEPTH:
+        return
+
     for key in answers:
         if not re.match(requests.uuid_regexp, key) or \
                 not isinstance(answers[key], list):
             continue
 
-        index = 0
-        for answer in answers[key]:
+        for index, answer in enumerate(answers[key]):
             str_index = str(index)
             if parent_index:
                str_index = parent_index + "-" + str_index
 
             answer['index'] = str_index
-            index_answers(answer, str_index)
-            index += 1
+            index_answers(answer, str_index, depth + 1)
 
 
 def decrypt_tip(user_key, tip_prv_key, tip):
@@ -58,16 +72,12 @@ def decrypt_tip(user_key, tip_prv_key, tip):
 
     if 'iar' in tip:
         if tip['iar']['request_motivation']:
-            try:
+            with contextlib.suppress(CryptoError, ValueError):
                 tip['iar']['request_motivation'] = GCE.asymmetric_decrypt(tip_key, Base64Encoder.decode(tip['iar']['request_motivation'])).decode()
-            except:
-                pass
 
         if tip['iar']['reply_motivation']:
-            try:
+            with contextlib.suppress(CryptoError, ValueError):
                 tip['iar']['reply_motivation'] = GCE.asymmetric_decrypt(tip_key, Base64Encoder.decode(tip['iar']['reply_motivation'])).decode()
-            except:
-                pass
 
     for x in tip['comments']:
         if x['content']:
@@ -144,6 +154,542 @@ def db_archive_questionnaire_schema(session, questionnaire):
     return hash
 
 
+def iterate_answers(steps, answers):
+    """
+    Iterate the submitted answers against the authoritative questionnaire
+    schema yielding (field, entry) pairs and recursing into fieldgroups.
+    """
+    def iterate_field(field, entries):
+        if not isinstance(entries, list):
+            return
+
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+
+            yield field, entry
+
+            if field['type'] == 'fieldgroup':
+                for child in field.get('children', []):
+                    yield from iterate_field(child, entry.get(child['id'], []))
+
+    for step in steps:
+        for field in step['children']:
+            yield from iterate_field(field, answers.get(field['id'], []))
+
+
+def evaluate_selected_options(field, entry):
+    """
+    Yield the options of a field that result selected by an answer entry
+    """
+    if field['type'] not in ('checkbox', 'selectbox', 'multichoice'):
+        return
+
+    for option in field.get('options', []):
+        if field['type'] == 'checkbox':
+            selected = bool(entry.get(option['id']))
+        else:
+            selected = entry.get('value') == option['id']
+
+        if selected:
+            yield option
+
+
+def db_evaluate_answers_score(context, steps, answers):
+    """
+    Compute the submission score from the submitted answers and the
+    authoritative questionnaire schema.
+
+    The score must be derived server-side and never be trusted from the
+    client request: option score weights are not exposed on the public API
+    and the computation is performed exclusively here.
+
+    The answers are expected to be already reconciled with the trigger logic
+    (see db_clear_disabled_answers) so that only the fields the conditional
+    questionnaire logic enables are counted, exactly as the client does before
+    submitting: counting a trigger-hidden field would let a modified client
+    forge the triage score.
+    """
+    points = {'sum': 0, 'mul': 1}
+
+    for field, entry in iterate_answers(steps, answers):
+        for option in evaluate_selected_options(field, entry):
+            if option['score_type'] == 'addition':
+                points['sum'] += option['score_points']
+            elif option['score_type'] == 'multiplier':
+                points['mul'] *= option['score_points']
+
+    score = points['sum'] * points['mul']
+
+    if score < context.score_threshold_medium:
+        return 0
+    elif score < context.score_threshold_high:
+        return 1
+
+    return 2
+
+
+def db_evaluate_block_submission(steps, answers):
+    """
+    Return whether the submitted answers select an option that the
+    questionnaire marks as blocking. Such options are screening choices that
+    must abort the submission; the official client refuses to finalize, but the
+    invariant must be enforced server-side as well so that a modified client
+    cannot complete a submission the administrator configured to be blocked.
+
+    The answers are expected to be already reconciled with the trigger logic
+    (see db_clear_disabled_answers) so that a blocking option belonging to a
+    field the questionnaire keeps hidden does not abort the submission, exactly
+    as the client only screens the fields it actually enables.
+    """
+    for field, entry in iterate_answers(steps, answers):
+        for option in evaluate_selected_options(field, entry):
+            if option.get('block_submission'):
+                return True
+
+    return False
+
+
+_UNDEFINED = object()
+
+
+def find_answers_field(answers, field_id):
+    """
+    Server-side port of the client FieldUtilitiesService.findField: return the
+    first answer entry of the field identified by field_id, searching the whole
+    answers tree, or _UNDEFINED when the field carries no answer.
+    """
+    for key, value in answers.items():
+        if not isinstance(value, list) or not value:
+            if key == field_id:
+                return _UNDEFINED
+            continue
+
+        if key == field_id:
+            return value[0]
+
+        if isinstance(value[0], dict):
+            r = find_answers_field(value[0], field_id)
+            if r is not _UNDEFINED:
+                return r
+
+    return _UNDEFINED
+
+
+def is_field_triggered(parent_enabled, field, answers, identity_provided, part_of_identity):
+    """
+    Server-side port of the client FieldUtilitiesService.isFieldTriggered:
+    determine whether a field is enabled given the submitted answers and the
+    option triggers configured on the questionnaire schema.
+    """
+    if parent_enabled is not None and not parent_enabled:
+        return False
+
+    if part_of_identity and not identity_provided:
+        return False
+
+    triggers = field.get('triggered_by_options') or []
+    if not triggers:
+        return True
+
+    count = 0
+    for trigger in triggers:
+        answers_field = find_answers_field(answers, trigger['field'])
+        if answers_field is _UNDEFINED or not isinstance(answers_field, dict):
+            continue
+
+        option = trigger['option']
+        if answers_field.get('value') == option or answers_field.get(option):
+            if trigger.get('sufficient'):
+                return True
+            count += 1
+
+    return count == len(triggers)
+
+
+def db_clear_disabled_answers(steps, answers, identity_provided):
+    """
+    Return a deep copy of the submitted answers with the answers of the fields
+    disabled by the questionnaire trigger logic cleared, mirroring the client
+    FieldUtilitiesService.updateAnswers.
+
+    Every server-side consumer that derives a decision from the answers (the
+    recipients override and the triage score) must consider only the fields the
+    conditional questionnaire logic actually enables, exactly as the official
+    client does before submitting. Operating on the raw answers would let a
+    modified client have a trigger-hidden field counted (e.g. selecting the
+    high-score option of a field the questionnaire keeps hidden to forge the
+    triage score). Clearing the disabled fields as the traversal proceeds also
+    ensures, like the client, that a disabled field cannot trigger downstream
+    fields.
+    """
+    answers = copy.deepcopy(answers)
+
+    def walk(parent_enabled, fields, local_answers, part_of_identity):
+        for field in fields:
+            enabled = is_field_triggered(parent_enabled, field, answers, identity_provided, part_of_identity)
+
+            if not enabled and field['id'] in local_answers:
+                local_answers[field['id']] = [{}]
+
+            entries = local_answers.get(field['id'])
+            if not isinstance(entries, list) or not entries:
+                entries = [{}]
+
+            child_part = part_of_identity or field.get('template_id') == 'whistleblower_identity'
+
+            for entry in entries:
+                if isinstance(entry, dict):
+                    walk(enabled, field.get('children', []), entry, child_part)
+
+    for step in steps:
+        step_enabled = is_field_triggered(None, step, answers, identity_provided, False)
+        walk(step_enabled, step['children'], answers, step.get('template_id') == 'whistleblower_identity')
+
+    return answers
+
+
+def evaluate_receivers_override(steps, answers):
+    """
+    Server-side port of the recipients override computed by the client in
+    FieldUtilitiesService.updateAnswers: traverse the enabled fields in schema
+    order and return the recipients triggered by the last answer that triggers
+    any, or None when no override is triggered.
+
+    A checkbox accepts more than one answer at a time: the recipients it
+    triggers are the ones of every box ticked, taken together. The fields
+    answered with a single option contribute that option alone, so the same sum
+    leaves them unchanged, and the last field answering with a trigger keeps
+    replacing the previous one.
+
+    A triggered override replaces the recipients selection entirely, taking
+    precedence over the context configuration including mandatory recipients;
+    replicating the client algorithm exactly ensures that the selection the
+    client would have submitted is the only one the backend accepts.
+
+    The answers are expected to be already reconciled with the trigger logic
+    (see db_clear_disabled_answers), so a disabled field carries no selected
+    option and cannot contribute an override; iterating in schema order then
+    yields the same "last answer wins" precedence as the client (only
+    fieldgroups have children, and they never carry scorable/override options).
+    """
+    override = None
+
+    for field, entry in iterate_answers(steps, answers):
+        triggered = []
+
+        for option in evaluate_selected_options(field, entry):
+            for receiver in option.get('trigger_receiver') or []:
+                if receiver not in triggered:
+                    triggered.append(receiver)
+
+        if triggered:
+            override = triggered
+
+    return override
+
+
+def db_validate_submission_receivers(session, context, steps, answers, requested_receivers):
+    """
+    Enforce server-side the recipients selection policy configured on the
+    context, an invariant otherwise enforced only by the official client:
+
+    - a questionnaire option may trigger a recipients override that replaces
+      any other selection policy: the selection must then be exactly and only
+      the recipients triggered by the answers;
+    - otherwise the selected recipients must be configured on the context;
+    - recipients flagged as forcefully selected must always be included;
+    - when recipients selection is disabled, the selection must match the set
+      the client selects by default: all the recipients configured on the
+      context when select_all_receivers is set, otherwise only the recipients
+      flagged as forcefully selected.
+    """
+    override = evaluate_receivers_override(steps, answers)
+    if override is not None:
+        if requested_receivers != set(override):
+            raise errors.InputValidationError("The selected recipients do not match the recipients triggered by the answers")
+        return
+
+    context_receivers = set()
+    mandatory_receivers = set()
+
+    for receiver_id, forcefully_selected in session.query(models.ReceiverContext.receiver_id, models.User.forcefully_selected) \
+                                                   .filter(models.ReceiverContext.context_id == context.id,
+                                                           models.User.id == models.ReceiverContext.receiver_id,
+                                                           models.User.role == 'receiver',
+                                                           models.User.enabled.is_(True)):
+        context_receivers.add(receiver_id)
+        if forcefully_selected:
+            mandatory_receivers.add(receiver_id)
+
+    if not context.allow_recipients_selection:
+        # Mirror the client: with selection disabled the recipients are the ones
+        # selected by default, i.e. all the context recipients when
+        # select_all_receivers is set and only the mandatory ones otherwise.
+        expected_receivers = context_receivers if context.select_all_receivers else mandatory_receivers
+        if requested_receivers != expected_receivers:
+            raise errors.InputValidationError("The selected recipients do not match the recipients configured on the context")
+        return
+
+    if not requested_receivers.issubset(context_receivers):
+        raise errors.InputValidationError("The selected recipients are not configured on the context")
+
+    if not mandatory_receivers.issubset(requested_receivers):
+        raise errors.InputValidationError("The selected recipients do not include the mandatory recipients")
+
+    if 0 < context.maximum_selectable_receivers < len(requested_receivers):
+        raise errors.InputValidationError("The number of recipients selected exceed the configured limit")
+
+
+# Fixed input_validation patterns the client applies to inputbox answers
+# (see client Constants / FieldUtilitiesService.getValidator). They mirror the
+# client regexps so that an answer the official client accepts is accepted here
+# too. The administrator-defined 'custom' regexp is intentionally not enforced
+# server-side: it is arbitrary, attacker-supplied input would be matched against
+# it, and a poorly written pattern would expose the server to catastrophic
+# backtracking (ReDoS); its enforcement stays a client-side convenience.
+input_validation_patterns = {
+    'email': r'^[\w+-.]{1,100}@[\w+-.]{1,100}\.[A-Za-z]{2,}$',
+    'number': r'^\d+$',
+    'phonenumber': r'^[+]?\d+$',
+}
+
+
+def db_validate_field_entry(field, entry):
+    """
+    Enforce the per-field constraints the official client applies to a single
+    answer entry so that a modified client cannot persist an answer the
+    questionnaire does not allow:
+
+    - text fields (inputbox, textarea) must respect the minimum and maximum
+      length configured on the field, and an inputbox additionally honours the
+      configured input_validation format (email, number, phonenumber);
+    - choice fields (selectbox, multichoice, checkbox) may only select options
+      that the questionnaire actually defines on the field;
+    - date and daterange answers must be well formed so that the recipient-side
+      code reading them (templating/export) cannot be fed a malformed value;
+    - a tos acceptance is a boolean flag.
+
+    Mirroring the client's validators, the constraints are enforced only when an
+    answer is actually provided: an empty value is left to the (conditional)
+    required-field policy, which is out of scope here. Field types that carry no
+    questionnaire-constrained leaf value (fileupload, voice, whose content flows
+    through the attachments pipeline) are left untouched, consistently with the
+    rest of the submission pipeline.
+    """
+    field_type = field['type']
+
+    if field_type in ('inputbox', 'textarea'):
+        value = entry.get('value', '')
+        if value:
+            if not isinstance(value, str):
+                raise errors.InputValidationError("Invalid answer value")
+
+            attrs = field.get('attrs', {})
+
+            try:
+                min_len = int(attrs.get('min_len', {}).get('value'))
+            except (TypeError, ValueError):
+                min_len = 0
+
+            try:
+                max_len = int(attrs.get('max_len', {}).get('value'))
+            except (TypeError, ValueError):
+                max_len = 4096
+
+            if len(value) < min_len:
+                raise errors.InputValidationError("Answer is shorter than the minimum allowed length")
+
+            if 0 <= max_len < len(value):
+                raise errors.InputValidationError("Answer exceeds the maximum allowed length")
+
+            if field_type == 'inputbox':
+                input_validation = attrs.get('input_validation', {}).get('value')
+                pattern = input_validation_patterns.get(input_validation)
+                if pattern is not None and not re.match(pattern, value):
+                    raise errors.InputValidationError("Answer does not match the required format")
+
+    elif field_type in ('selectbox', 'multichoice'):
+        value = entry.get('value', '')
+        if value:
+            option_ids = {option['id'] for option in field.get('options', [])}
+            if not isinstance(value, str) or value not in option_ids:
+                raise errors.InputValidationError("Selected option does not exist")
+
+    elif field_type == 'checkbox':
+        # Checkbox selections are stored as option_id -> flag pairs; any key
+        # shaped like an option id must reference an option defined on the field.
+        option_ids = {option['id'] for option in field.get('options', [])}
+        for key in entry:
+            if re.match(requests.uuid_regexp, key) and key not in option_ids:
+                raise errors.InputValidationError("Selected option does not exist")
+
+    elif field_type == 'date':
+        # A date answer is the ISO 8601 datetime string produced by the client;
+        # require it to be parseable exactly as the recipient-side reader does
+        # (see ISO8601_to_day_str) so a malformed value cannot break the export.
+        value = entry.get('value', '')
+        if value:
+            if not isinstance(value, str):
+                raise errors.InputValidationError("Invalid date value")
+
+            try:
+                parse_ISO8601(value)
+            except (TypeError, ValueError):
+                raise errors.InputValidationError("Invalid date value")
+
+    elif field_type == 'daterange':
+        # A daterange answer is a 'start:end' pair of millisecond timestamps;
+        # require both to be parseable (as the recipient-side reader does) and
+        # ordered, rejecting any value that would later raise on export.
+        value = entry.get('value', '')
+        if value:
+            if not isinstance(value, str):
+                raise errors.InputValidationError("Invalid date range value")
+
+            parts = value.split(':')
+            if len(parts) != 2:
+                raise errors.InputValidationError("Invalid date range value")
+
+            try:
+                start = int(parts[0])
+                end = int(parts[1])
+                datetime.fromtimestamp(start / 1000)
+                datetime.fromtimestamp(end / 1000)
+            except (TypeError, ValueError, OverflowError, OSError):
+                raise errors.InputValidationError("Invalid date range value")
+
+            if start > end:
+                raise errors.InputValidationError("Invalid date range value")
+
+    elif field_type == 'tos':
+        # A terms-of-service acceptance is stored as a boolean flag.
+        value = entry.get('value', '')
+        if value != '' and not isinstance(value, bool):
+            raise errors.InputValidationError("Invalid answer value")
+
+
+def db_validate_submission_answers(steps, answers):
+    """
+    Reduce the submitted answers, in place, to the canonical data the
+    authoritative questionnaire schema defines, an invariant otherwise enforced
+    only by the official client. The traversal is driven by the schema so that
+    what is persisted maps one-to-one onto the questionnaire the administrator
+    configured.
+
+    Every key that does not carry recognised answer data for its field is
+    dropped rather than persisted: the client's transient required_status flag,
+    a field the questionnaire does not define at that position (a question that
+    does not exist), and any key a modified client appends. This is what keeps a
+    modified client from smuggling unbounded content under an arbitrary key past
+    the per-field length and format checks, and bounds the answers nesting to
+    the depth the administrator configured so that arbitrarily deep answers
+    cannot later exhaust the recursion limit when recipients open or export the
+    report.
+
+    The answer value each field does carry is still validated against the
+    field's constraints (see db_validate_field_entry), so that oversized or
+    malformed text answers, selections of options the questionnaire does not
+    define, and ill-formed date/daterange/tos values are rejected rather than
+    stored.
+    """
+    # Field types whose answer entry carries a single leaf 'value' (text, a
+    # selected option id, a date/daterange string or a tos boolean), constrained
+    # per type by db_validate_field_entry. The remaining types carry their
+    # answer differently: checkbox as option_id -> flag pairs, fieldgroup as
+    # child_field_id -> entries, and fileupload/voice carry no leaf value at all
+    # (their content flows through the attachments pipeline).
+    value_field_types = ('inputbox', 'textarea', 'selectbox', 'multichoice',
+                         'date', 'daterange', 'tos')
+
+    def prune_entries(field, entries):
+        field_type = field['type']
+
+        children = {}
+        if field_type == 'fieldgroup':
+            children = {child['id']: child for child in field.get('children', [])}
+
+        option_ids = set()
+        if field_type == 'checkbox':
+            option_ids = {option['id'] for option in field.get('options', [])}
+
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise errors.InputValidationError("Invalid answers structure")
+
+            db_validate_field_entry(field, entry)
+
+            # Keep only the keys that carry recognised answer data for this
+            # field and drop everything else: the recursion descends into the
+            # children of a fieldgroup (the shape index_answers reads), a
+            # checkbox keeps its option flags, a value-bearing field keeps its
+            # leaf value, and any other key is discarded so it is neither
+            # persisted nor able to escape the checks db_validate_field_entry
+            # applied above.
+            for key in list(entry.keys()):
+                value = entry[key]
+
+                if field_type in value_field_types:
+                    if key == 'value':
+                        continue
+                elif field_type == 'fieldgroup':
+                    child = children.get(key)
+                    if child is not None and isinstance(value, list):
+                        prune_entries(child, value)
+                        continue
+                elif field_type == 'checkbox':
+                    if key in option_ids and isinstance(value, bool):
+                        continue
+
+                del entry[key]
+
+    schema_fields = {field['id']: field for step in steps for field in step['children']}
+
+    for key in list(answers.keys()):
+        value = answers[key]
+
+        field = schema_fields.get(key) if re.match(requests.uuid_regexp, key) else None
+        if field is None or not isinstance(value, list):
+            del answers[key]
+            continue
+
+        prune_entries(field, value)
+
+
+def db_validate_answers(session, tid, questionnaire_id, answers, identity_provided):
+    """
+    Load the authoritative questionnaire schema, with templates serialized so
+    that fieldgroup children are present, and enforce that the submitted
+    answers conform to it (see db_validate_submission_answers) and do not
+    select an option the questionnaire marks as blocking (see
+    db_evaluate_block_submission). The schema steps and the answers reconciled
+    with the trigger logic are returned for further server-side processing.
+
+    This is the single entry point shared by the submission and the
+    whistleblower tip endpoints that persist answers, so that the bound on the
+    answers nesting depth and the screening choices that must abort persistence
+    are enforced identically everywhere and cannot be forgotten on a code path a
+    modified client could reach.
+
+    The blocking-option check, like the recipients override and the triage
+    score, is evaluated on the answers reconciled with the trigger logic (see
+    db_clear_disabled_answers): a blocking option belonging to a field the
+    questionnaire keeps hidden must not abort the submission, exactly as the
+    official client only screens the fields it actually enables. The
+    reconciliation is performed once here and the result returned so that the
+    callers do not repeat it.
+    """
+    steps = db_get_questionnaire(session, tid, questionnaire_id, None, True)['steps']
+    db_validate_submission_answers(steps, answers)
+
+    enabled_answers = db_clear_disabled_answers(steps, answers, identity_provided)
+
+    if db_evaluate_block_submission(steps, enabled_answers):
+        raise errors.InputValidationError("Blocked")
+
+    return steps, enabled_answers
+
+
 def db_create_receivertip(session, receiver, internaltip, tip_key):
     """
     Create a receiver tip for the specified receiver
@@ -157,21 +703,36 @@ def db_create_receivertip(session, receiver, internaltip, tip_key):
 
 
 def db_create_submission(session, tid, request, user_session, client_using_tor, client_using_mobile):
+    # Re-evaluate the intake gates at finalization time so that an already
+    # issued submission session cannot complete a report after submissions
+    # have been administratively disabled or stopped by the low-disk lockout.
+    if not State.accept_submissions or State.tenants[tid].cache['disable_submissions']:
+        raise errors.SubmissionDisabled
+
     encryption = db_get(session, models.Config, (models.Config.tid == tid, models.Config.var_name == 'encryption'))
 
     crypto_is_available = State.tenants[tid].cache.encryption
 
     context, questionnaire = db_get(session,
                                     (models.Context, models.Questionnaire),
-                                    (models.Context.id == request['context_id'],
+                                    (models.Context.tid == tid,
+                                     models.Context.id == request['context_id'],
                                      models.Questionnaire.id == models.Context.questionnaire_id))
 
     answers = request['answers']
-    steps = db_get_questionnaire(session, tid, questionnaire.id, None, True)['steps']
+    # The answers are validated and reconciled with the questionnaire trigger
+    # logic once (see db_validate_answers), mirroring the client: the blocking
+    # screening, the recipients override and the triage score are all derived
+    # from the fields the conditional logic actually enables, so a modified
+    # client cannot have a trigger-hidden field counted. The original answers are
+    # kept for storage (the whistleblower identity handling reads them).
+    steps, enabled_answers = db_validate_answers(session, tid, questionnaire.id, answers, request['identity_provided'])
     questionnaire_hash = db_archive_questionnaire_schema(session, steps)
 
+    db_validate_submission_receivers(session, context, steps, enabled_answers, set(request['receivers']))
+
     receivers = []
-    for r in session.query(models.User).filter(models.User.id.in_(request['receivers'])):
+    for r in session.query(models.User).filter(models.User.tid == tid, models.User.id.in_(request['receivers']), models.User.role == 'receiver'):
         if crypto_is_available:
             if r.crypto_pub_key:
                 # This is the regular condition of systems setup on Globaleaks 4
@@ -192,9 +753,6 @@ def db_create_submission(session, tid, request, user_session, client_using_tor, 
     if not receivers:
         raise errors.InputValidationError("Unable to deliver the submission to at least one recipient")
 
-    if 0 < context.maximum_selectable_receivers < len(request['receivers']):
-        raise errors.InputValidationError("The number of recipients selected exceed the configured limit")
-
     itip = models.InternalTip()
     itip.tid = tid
     itip.status = 'new'
@@ -210,8 +768,11 @@ def db_create_submission(session, tid, request, user_session, client_using_tor, 
     if context.tip_reminder > 0:
         itip.reminder_date = get_expiration(context.tip_reminder)
 
-    # Evaluate the score level
-    itip.score = request['score']
+    # Evaluate the score level from the submitted answers using the
+    # authoritative questionnaire schema. The score is computed server-side
+    # and the client-supplied value, if any, is ignored.
+    if State.tenants[tid].cache.enable_scoring_system:
+        itip.score = db_evaluate_answers_score(context, steps, enabled_answers)
 
     itip.tor = client_using_tor
     itip.mobile = client_using_mobile
@@ -226,13 +787,7 @@ def db_create_submission(session, tid, request, user_session, client_using_tor, 
     if whistleblower_identity is not None:
         itip.enable_whistleblower_identity = True
 
-    receipt = request['receipt']
-
-    if len(receipt) == 44:
-        key = Base64Encoder.decode(receipt.encode())
-        itip.receipt_hash = sha256(key).decode()
-    else:
-        key, itip.receipt_hash = GCE.calculate_key_and_hash(receipt, State.tenants[tid].cache.receipt_salt)
+    key = db_set_receipt_hash(session, tid, itip, request['receipt'])
 
     session.add(itip)
     session.flush()
@@ -278,15 +833,20 @@ def db_create_submission(session, tid, request, user_session, client_using_tor, 
         new_file.creation_date = itip.creation_date
         session.add(new_file)
 
+    operator_id = user_session.properties.get('operator_session', '')
+
     for user in receivers:
         if crypto_is_available:
             _tip_key = GCE.asymmetric_encrypt(user.crypto_pub_key, crypto_tip_prv_key)
         else:
             _tip_key = b''
 
-        db_create_receivertip(session, user, itip, _tip_key)
+        rtip = db_create_receivertip(session, user, itip, _tip_key)
 
-    operator_id = user_session.properties.get('operator_session', '')
+        # the operator that loaded the report is not reminded of it as unread
+        if user.id == operator_id:
+            rtip.last_access = itip.update_date
+
     if operator_id:
         # this is actually an operator which is operating on behalf of a whistleblower
         itip.receipt_change_needed = True

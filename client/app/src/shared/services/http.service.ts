@@ -1,6 +1,7 @@
 import {Injectable, inject} from "@angular/core";
 import {HttpClient, HttpHeaders, HttpResponse} from "@angular/common/http";
 import {Observable} from "rxjs";
+import {tap} from "rxjs/operators";
 import {PasswordRecoveryResponseModel} from "@app/models/authentication/password-recovery-response-model";
 import {Router} from "@angular/router";
 import {tenantResolverModel} from "@app/models/resolvers/tenant-resolver-model";
@@ -22,7 +23,7 @@ import {contextResolverModel} from "@app/models/resolvers/context-resolver-model
 import {Root, Status, Substatus} from "@app/models/app/public-model";
 import {notificationResolverModel} from "@app/models/resolvers/notification-resolver-model";
 import {Session, SessionRefresh} from "@app/models/authentication/session";
-import {RFile, Comment} from "@app/models/app/shared-public-model";
+import {Comment} from "@app/models/app/shared-public-model";
 import {preferenceResolverModel} from "@app/models/resolvers/preference-resolver-model";
 import {TokenResponse} from "@app/models/authentication/token-response";
 import {tipsResolverModel} from "@app/models/resolvers/tips-resolver-model";
@@ -35,6 +36,7 @@ import {IarData} from "@app/models/receiver/iar-data";
 import {statusResolverModel} from "@app/models/resolvers/status-resolver-model";
 import {statisticsResolverModel} from "@app/models/resolvers/statistics-resolver-model";
 import {RedactionData} from "@app/models/component-model/redaction";
+import {FlowFile} from "@flowjs/flow.js";
 
 
 @Injectable({
@@ -47,6 +49,10 @@ export class HttpService {
 
   getPublicResource(): Observable<HttpResponse<Root>> {
     return this.httpClient.get<Root>("api/public", {observe: "response"});
+  }
+
+  getPublicContextResource(id: string): Observable<{ context: any, questionnaires: any[] }> {
+    return this.httpClient.get<{ context: any, questionnaires: any[] }>("api/public/contexts/" + id);
   }
 
   requestAuthTokenLogin(param: string): Observable<Session> {
@@ -73,10 +79,6 @@ export class HttpService {
     return this.httpClient.delete<Session>("api/auth/session");
   }
 
-  requestDeleteTenant(url: string): Observable<tenantResolverModel> {
-    return this.httpClient.delete<tenantResolverModel>(url);
-  }
-
   requestUpdateTenant(url: string, data: tenantResolverModel): Observable<tenantResolverModel> {
     return this.httpClient.put<tenantResolverModel>(url, data);
   }
@@ -88,24 +90,20 @@ export class HttpService {
     return this.httpClient.put<{ reply: string, reply_motivation: string }>(url, data);
   }
 
-  deleteDBFile(id: string): Observable<RFile> {
-    return this.httpClient.delete<RFile>("api/recipient/rfiles/" + id);
-  }
-
-  requestOperations(data: { operation: string, args: { [key: string]: string } }, header?: HttpHeaders): Observable<{
+  requestOperations(data: { operation: string, args: Record<string, string> }, header?: HttpHeaders): Observable<{
     operation: string,
-    args: { [key: string]: string }
+    args: Record<string, string>
   }> {
     const options = {headers: header};
     return this.httpClient.put<{
       operation: string,
-      args: { [key: string]: string }
+      args: Record<string, string>
     }>("api/user/operations", data, options);
   }
 
   requestOperationsRecovery(data: {
     operation: string,
-    args: { [key: string]: string }
+    args: Record<string, string>
   }, confirmation: string): Observable<any> {
     const headers = {"X-Confirmation": confirmation};
     return this.httpClient.put<any>("api/user/operations", data, {headers});
@@ -281,16 +279,16 @@ export class HttpService {
     return this.httpClient.put<nodeResolverModel>("api/admin/node", data);
   }
 
-  requestAdminL10NResource(lang: string): Observable<{ [key: string]: string }> {
-    return this.httpClient.get<{ [key: string]: string }>("api/admin/l10n/" + lang);
+  requestAdminL10NResource(lang: string): Observable<Record<string, string>> {
+    return this.httpClient.get<Record<string, string>>("api/admin/l10n/" + lang);
   }
 
-  requestUpdateAdminL10NResource(data: { [key: string]: string }, lang: string): Observable<{ [key: string]: string }> {
-    return this.httpClient.put<{ [key: string]: string }>("api/admin/l10n/" + lang, data);
+  requestUpdateAdminL10NResource(data: Record<string, string>, lang: string): Observable<Record<string, string>> {
+    return this.httpClient.put<Record<string, string>>("api/admin/l10n/" + lang, data);
   }
 
-  requestDefaultL10NResource(lang: string): Observable<{ [key: string]: string }> {
-    return this.httpClient.get<{ [key: string]: string }>("/data/l10n/" + lang + ".json");
+  requestDefaultL10NResource(lang: string): Observable<Record<string, string>> {
+    return this.httpClient.get<Record<string, string>>("/data/l10n/" + lang + ".json");
   }
 
   requestAdminAuditLogResource(): Observable<auditlogResolverModel> {
@@ -366,10 +364,6 @@ export class HttpService {
     return this.httpClient.put<userResolverModel>("api/admin/users/" + id, param);
   }
 
-  requestDeleteAdminUser(id: string): Observable<userResolverModel> {
-    return this.httpClient.delete<userResolverModel>("api/admin/users/" + id);
-  }
-
   requestAddAdminContext(param: NewContext): Observable<contextResolverModel> {
     return this.httpClient.post<contextResolverModel>("api/admin/contexts", param);
   }
@@ -406,10 +400,6 @@ export class HttpService {
     return this.httpClient.put<contextResolverModel>("api/admin/contexts/" + id, param);
   }
 
-  requestDeleteAdminContext(id: string): Observable<contextResolverModel> {
-    return this.httpClient.delete<contextResolverModel>("api/admin/contexts/" + id);
-  }
-
   requestDeleteStatus(url: string): Observable<Status> {
     return this.httpClient.delete<Status>(url);
   }
@@ -438,16 +428,20 @@ export class HttpService {
       args: args
     };
 
-    if (refresh) {
-      setTimeout(() => {
-        const currentUrl = this.router.url;
-        this.router.navigateByUrl("routing", {skipLocationChange: true, replaceUrl: true}).then(() => {
-          this.router.navigate([currentUrl]).then();
-        });
-      }, 150);
+    const request = this.httpClient.put(url, data);
+
+    if (!refresh) {
+      return request;
     }
 
-    return this.httpClient.put(url, data);
+    // Reload the current route once the operation has succeeded, so the
+    // page shows the state the operation produced.
+    return request.pipe(tap(() => {
+      const currentUrl = this.router.url;
+      this.router.navigateByUrl("routing", {skipLocationChange: true, replaceUrl: true}).then(() => {
+        this.router.navigate([currentUrl]).then();
+      });
+    }));
   }
 
   tipOperation = (operation: string, args: any, tipId: string) => {
@@ -457,5 +451,61 @@ export class HttpService {
     };
     return this.httpClient.put("api/recipient/rtips/" + tipId, req);
   };
+
+  requestDeleteReceiverTip(id: string): Observable<unknown> {
+    return this.httpClient.delete("api/recipient/rtips/" + id);
+  }
+
+  requestIdentityAccess(id: string, request_motivation: string): Observable<unknown> {
+    return this.httpClient.post("api/recipient/rtips/" + id + "/iars", {"request_motivation": request_motivation});
+  }
+
+  requestWhistleblowerOperations(data: { operation: string, args: Record<string, string> }): Observable<unknown> {
+    return this.httpClient.put('api/whistleblower/operations', data);
+  }
+
+  requestRunOperation(api: string, operation: string, args: object, headers?: HttpHeaders): Observable<unknown> {
+    return this.httpClient.put(api, {"operation": operation, "args": args}, {headers});
+  }
+
+  requestBlobResource(url: string, headers: HttpHeaders | Record<string, string>): Observable<Blob> {
+    return this.httpClient.get(url, {headers: headers, responseType: "blob"});
+  }
+
+  requestDeleteResource(url: string, headers?: HttpHeaders): Observable<void> {
+    return this.httpClient.delete<void>(url, {headers});
+  }
+
+  requestAdminFilesResource(): Observable<FlowFile[]> {
+    return this.httpClient.get<FlowFile[]>("api/admin/files");
+  }
+
+  requestImportAdminQuestionnaire(data: string): Observable<unknown> {
+    return this.httpClient.post("api/admin/questionnaires?multilang=1", data);
+  }
+
+  requestImportAdminFieldTemplate(data: string): Observable<unknown> {
+    return this.httpClient.post("api/admin/fieldtemplates?multilang=1", data);
+  }
+
+  requestDuplicateAdminQuestionnaire(param: { questionnaire_id: string, new_name: string }): Observable<unknown> {
+    return this.httpClient.post("api/admin/questionnaires/duplicate", param);
+  }
+
+  requestReorderAdminContexts(param: { operation: string, args: { ids: string[] } }): Observable<unknown> {
+    return this.httpClient.put("api/admin/contexts", param);
+  }
+
+  requestReorderAdminQuestionnaireSteps(param: { operation: string, args: { ids: string[], questionnaire_id: string } }): Observable<unknown> {
+    return this.httpClient.put("api/admin/steps", param);
+  }
+
+  requestAddAdminSubstatus(statusId: string, param: { label: string, order: number, tip_timetolive: number }): Observable<Substatus> {
+    return this.httpClient.post<Substatus>(`api/admin/statuses/${statusId}/substatuses`, param);
+  }
+
+  requestReorderAdminSubstatuses(statusId: string, param: { operation: string, args: { ids: string[] } }): Observable<unknown> {
+    return this.httpClient.put(`api/admin/statuses/${statusId}/substatuses`, param);
+  }
 
 }

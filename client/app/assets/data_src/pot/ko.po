@@ -6,13 +6,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2016-2018,2020-2022\n"
-"Language-Team: Korean (http://app.transifex.com/otf/globaleaks/language/ko/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Korean <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/ko/>\n"
+"Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -37,14 +40,12 @@ msgid "Access requested"
 msgstr "액세스 요청"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "내부 고발자의 신원 액세스 권한이 관리인에게 요청되었습니다."
 
 msgid "Account recovery key"
 msgstr "계정 복구 키"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "활동"
@@ -91,16 +92,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "수신자가 보고서를 삭제할 수 있도록 허용"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "내부 고발자가 보고서에 첨부 파일을 추가하도록 허용"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "내부 고발자가 댓글을 작성하도록 허용"
 
 msgid "Allow users to sign up"
 msgstr "사용자가 가입하도록 허용"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "내부 고발자가 수신자를 선택하도록 허용"
 
 msgid "Allowed IP addresses"
@@ -160,7 +161,7 @@ msgstr "승인"
 msgid "Authorize"
 msgstr "승인"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "내부 고발자 신원 액세스 부여"
 
 msgid "Authorized"
@@ -323,7 +324,7 @@ msgstr "거부됨"
 msgid "Deny"
 msgstr "거부"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "내부 고발자 신원 액세스 거부"
 
 msgid "Description"
@@ -446,6 +447,9 @@ msgstr "허용돔"
 msgid "Enter a name for the copy"
 msgstr "사본 이름 입력"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "이중 요인 인증 코드 입력"
 
@@ -512,7 +516,7 @@ msgstr ""
 msgid "Footer"
 msgstr "각주"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -567,7 +571,7 @@ msgstr ""
 msgid "Group of questions"
 msgstr "질문 그룹"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "이미 보고서를 보관하셨습니까? 키 코드를 입력하십시오."
 
 msgid "Hidden"
@@ -582,6 +586,7 @@ msgstr "높음"
 msgid "Hint"
 msgstr "힌트"
 
+#, fuzzy
 msgid "Home"
 msgstr "홈"
 
@@ -693,6 +698,9 @@ msgstr "Tor 없는 플랫폼 액세스 허용"
 
 msgid "License"
 msgstr "라이선스"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "내부 사용자 액세스 기록"
@@ -845,6 +853,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "한 명 이상의 수신자가 한 번도 로그인하지 않았습니다. 해당 사용자는 보고서를 수신할 수 없습니다."
 
+msgid "Open"
+msgstr "열림"
+
 msgid "Opened"
 msgstr "열림"
 
@@ -941,7 +952,7 @@ msgstr "질문 그룹"
 msgid "Question templates"
 msgstr "질문 템플릿"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "가능한 내부 고발자 요청을 위한 질문"
 
 msgid "Questionnaire"
@@ -955,6 +966,9 @@ msgstr "설문지"
 
 msgid "Questions"
 msgstr "질문"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -992,7 +1006,7 @@ msgstr "정규식"
 msgid "Regular expression validator"
 msgstr "정규식 검증"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "보고서 수신을 기억하십시오."
 
 msgid "Reminder date"
@@ -1022,7 +1036,7 @@ msgstr "상태 보고"
 msgid "Reports"
 msgstr "보고서"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "내부 고발자 신원 액세스 요청"
 
 msgid "Request date"
@@ -1067,7 +1081,7 @@ msgstr "리소스를 찾을 수 없음"
 msgid "Restrict access to specific IP addresses"
 msgstr "특정 IP 주소 액세스 제한"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1241,7 +1255,13 @@ msgstr "제출 중단됨"
 msgid "Submit"
 msgstr "제출"
 
+msgid "Submit a report"
+msgstr "보고서 보관"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1315,6 +1335,7 @@ msgid ""
 "deselected:"
 msgstr "다음 수신자는 보고서를 받게 되며 선택 사항을 취소할 수 없습니다."
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
@@ -1351,7 +1372,7 @@ msgstr "제공된 복구 키가 유효하지 않습니다."
 msgid "The provided reset token is invalid or expired."
 msgstr "제공된 재설정 토큰이 유효하지 않거나 만료되었습니다."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "수신이 유효하지 않거나 만료되었습니다."
 
 msgid "The specified input is not valid."
@@ -1375,10 +1396,10 @@ msgstr "사용자는 다음 로그인 시 비밀번호를 변경해야 합니다
 msgid "The validation link is either incorrect or has expired."
 msgstr "검증 링크가 올바르지 않거나 만료되었습니다."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "내부 고발자가 이미 최신 업데이트를 확인했습니다"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "내부 고발자가 아직 최신 업데이트를 확인하지 않았습니다"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1465,8 +1486,8 @@ msgid "Use as default"
 msgstr "기본값으로 사용"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "16자리의 수신 코드로 로그인하십시오. 이를 통해 당사가 보낸 모든 메시지를 볼 수 있으며, 여분의 정보를 추가할 수도 있습니다."
 
 msgid "Use the first site for administrative purposes only"
@@ -1517,12 +1538,16 @@ msgstr "파일 업로드가 완료되기를 기다리고 있습니다."
 msgid "Warning"
 msgstr "경고"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "수신자가 비밀번호를 잊어버린 경우 데이터가 손실되지 않도록 보호하려면 해당 옵션을 선택하는 것이 좋습니다. 반면, 수신자만 제출에 액세스할 수 있는 시스템을 설정하려는 경우 해당 기능을 사용하지 않는 것이 좋습니다."
+msgstr ""
+"수신자가 비밀번호를 잊어버린 경우 데이터가 손실되지 않도록 보호하려면 해당 "
+"옵션을 선택하는 것이 좋습니다. 반면, 수신자만 제출에 액세스할 수 있는 "
+"시스템을 설정하려는 경우 해당 기능을 사용하지 않는 것이 좋습니다."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1540,10 +1565,10 @@ msgstr "약함"
 msgid "Welcome!"
 msgstr "환영합니다!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "내부 고발자"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "마지막 내부 고발자 액세스"
 
 msgid "Whistleblowing Policy"
@@ -1563,7 +1588,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "사용자는 익명성 보장이 되지 않는 서버에 연결하고 있으며 본 서버는 익명 제출만 지원합니다."
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1589,6 +1614,7 @@ msgstr "새 이메일 주소가 검증되었습니다."
 msgid "Your report was successful."
 msgstr "보고서 제출에 성공했습니다."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "내부 고발 플랫폼이 거의 준비 완료되었습니다!"
 
@@ -1612,9 +1638,6 @@ msgstr "숫자만 입력하십시오."
 
 msgid "seconds"
 msgstr "초"
-
-msgid "File a report"
-msgstr "보고서 보관"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1731,6 +1754,7 @@ msgstr "감사합니다."
 msgid "Account activation"
 msgstr "계정 활성화"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "이제 다음 링크에서 내부 고발 플랫폼에 액세스할 수 있습니다."
 
@@ -1745,22 +1769,6 @@ msgstr "플랫폼은 다음에서 자동으로 삭제됩니다."
 
 msgid "Access instructions"
 msgstr "액세스 지침"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "최근에 감지된 활동 수가 통상보다 높게 나타납니다."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "공격의 징후(사용자에 대한 가짜 정보를 서버에 배포하는 등의 행위)이거나 단순한 프로젝트의 증가 가시성으로 인한 사용량 증가로 인한 것일 수 있습니다."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "문제를 조사하여 합법적인지 확인하십시오."
-
-msgid "The activities with unusual stats are:"
-msgstr "특이한 통계와 활동은 다음과 같습니다."
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1781,14 +1789,6 @@ msgid ""
 msgstr "GlobaLeaks 기술에는 사용자의 관심을 끌어야 하는 경우에 사용자에게 경고할 서버 상태 확인 구성 요소가 포함되어 있습니다."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "자세한 내용은 관리 인터페이스에 로그인하여 \"시스템 통계\" 및 \"이상\" 섹션을 참조하십시오."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "{NodeName}에서 이상이 감지됨"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "다음 사용자의 PGP 키가 만료 예정 또는 이미 만료되었음을 알리는 이메일입니다."
@@ -1801,6 +1801,7 @@ msgstr "유효한 PGP 키가 없으면, 시스템에서 암호화된 알림을 �
 msgid "PGP key expiration alert"
 msgstr "PGP 키 만료 경고"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "새 내부 고발 사이트가 등록되었습니다."
 
@@ -1816,6 +1817,7 @@ msgstr "이름: {Name}"
 msgid "Email: {Email}"
 msgstr "이메일: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "새 내부 고발 사이트 등록"
 
@@ -1853,6 +1855,7 @@ msgstr "발신자: {Author}"
 msgid "Date: {EventTime}"
 msgstr "날짜: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "발신자: 내부 고발자"
 
@@ -1894,42 +1897,48 @@ msgstr "시스템에서 계속 시도합니다."
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS 인증서 갱신 실패"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "관리자가 {TipNum} 보고서의 내부 고발 신원 액세스 권한을 사용자에게 승인했음을 알리는 이메일입니다."
+msgstr ""
+"관리자가 {TipNum} 보고서의 내부 고발 신원 액세스 권한을 사용자에게 "
+"승인했음을 알리는 이메일입니다."
 
 msgid "The report can be accessed at:"
 msgstr "보고서는 다음 위치에서 액세스할 수 있습니다."
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "내부 고발자의 신원 액세스 권한 승인"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "관리인이 {TipNum} 보고서의 내부 고발 신원 액세스 권한을 사용자에 대해 거부했음을 알리는 이메일입니다."
+msgstr ""
+"관리인이 {TipNum} 보고서의 내부 고발 신원 액세스 권한을 사용자에 대해 "
+"거부했음을 알리는 이메일입니다."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "내부 고발자의 신원 액세스 권한을 거부"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "수신자가 {TipNum} 보고서의 내부 고발 신원 액세스 권한을 요청했음을 알리는 이메일입니다."
 
 msgid "The request can be accessed at:"
 msgstr "해당 요청은 다음 위치에서 액세스할 수 있습니다."
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "내부 고발자의 신원 액세스 권한을 요청"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "{TipNum} 보고서의 내부 고발자가 자신의 신원을 제공했음을 알리는 이메일입니다."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "내부 고발자가 자신의 신원을 제공했습니다"
 
 msgid ""
@@ -2033,3 +2042,6 @@ msgstr "역할: {Role}"
 
 msgid "Password: {Password}"
 msgstr "비밀번호: {Password}"
+
+msgid "Reset password"
+msgstr "패스워드 설정"

@@ -9,9 +9,10 @@ export class Root {
 }
 
 export class Node {
+  kdf_opslimit?: number;
+  kdf_memlimit?: number;
   viewer: boolean;
   acme: boolean;
-  timezone: number;
   allow_indexing: boolean;
   adminonly: boolean;
   pgp: boolean;
@@ -23,12 +24,13 @@ export class Node {
   default_questionnaire: string;
   description: string;
   disable_privacy_badge: boolean;
-  disable_submissions: boolean = false;
+  disable_submissions = false;
   enable_custom_privacy_badge: boolean;
   enable_scoring_system: boolean;
   enable_signup: boolean;
+  homepage: string;
   hostname: string;
-  https_whistleblower: boolean = false;
+  https_whistleblower = false;
   maximum_filesize: number;
   mode: string;
   name: string;
@@ -87,12 +89,6 @@ export interface Status {
   system_defined: boolean;
   substatuses: Substatus[];
   label: string;
-}
-
-export interface Error {
-  message: string,
-  code: number,
-  arguments: []
 }
 
 export interface Context {

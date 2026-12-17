@@ -7,13 +7,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2024\n"
-"Language-Team: Greenlandic (http://app.transifex.com/otf/globaleaks/language/kl/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Greenlandic <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/kl/>\n"
+"Language: kl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: kl\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -38,14 +41,12 @@ msgid "Access requested"
 msgstr "Isissutissaq qinnutigineqarpoq"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Whistleblowerip kinaassusaata kinaassusersinneqarnissaa ingerlatsisumiit takuumaneqarpoq. "
 
 msgid "Account recovery key"
 msgstr "Kontop ammaqqinnissaanut matuersaat"
-
-msgid "Act on behalf of a whistleblower"
-msgstr "Whistleblowerip sinnerlugu iliuseqarit"
 
 msgid "Activities"
 msgstr "Iliuutsit"
@@ -92,16 +93,16 @@ msgstr "Tigusisussaq nalunaarusiap ulloq qaangiuttoorfissaa allanngortissinnaang
 msgid "Allow the recipient to delete reports"
 msgstr "Tigusisussaq nalunaarusianik piiaasinnaatillugu pisinnaatiguk"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Whistleblower pisinnaatiguk kakkiussanik ilanngussisinnaanngorlugu"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Whistleblower pisinnaatiguk oqaatigiumasaanik allattuisinnaatillugu"
 
 msgid "Allow users to sign up"
 msgstr "Atuisut allatsissinnaangortikkit"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Whistleblower tigusisussanik toqqaanissaanik pisinnaatiguk"
 
 msgid "Allowed IP addresses"
@@ -161,7 +162,7 @@ msgstr "Akuersineq"
 msgid "Authorize"
 msgstr "Akueraa"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Whistleblowerip kinaassusersinneqarnissaanut isersinnaanngornissaa akueriuk"
 
 msgid "Authorized"
@@ -324,7 +325,7 @@ msgstr "Naaggaarneqarpoq"
 msgid "Deny"
 msgstr "Naaggaarpoq"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Whistleblowerip kinaassusersinneqarnissaanut itigartiguk"
 
 msgid "Description"
@@ -447,6 +448,9 @@ msgstr "Atuutilersinneqarpoq"
 msgid "Enter a name for the copy"
 msgstr "Ateq ikkutiguk kopi-mik pisussaq"
 
+msgid "Enter a report"
+msgstr "Whistleblowerip sinnerlugu iliuseqarit"
+
 msgid "Enter the two factor authentication code"
 msgstr "Marlunnut akuerisassaq kodea allaguk"
 
@@ -513,7 +517,7 @@ msgstr "Aningaasartuutissanut inatsit"
 msgid "Footer"
 msgstr "Quppernerup naqqa"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr "Sillimaniarnerup peqqutaalluni isertaateq taarsertariaqarpoq."
 
 msgid ""
@@ -568,7 +572,7 @@ msgstr "Atuisinnaatileruk"
 msgid "Group of questions"
 msgstr "Apeqqutit ataatsimoortut arlallit"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Nalunaarusiaq immersoreerpiuk? Uppernarsaat allagartaa naqiguk. "
 
 msgid "Hidden"
@@ -583,6 +587,7 @@ msgstr "Qaffasissoq"
 msgid "Hint"
 msgstr "Oqamisaarneq"
 
+#, fuzzy
 msgid "Home"
 msgstr "Angerlarsimaffik"
 
@@ -694,6 +699,9 @@ msgstr "Platformi atorsinnaanngortiguk Tor atunngikkaluarlugu"
 
 msgid "License"
 msgstr "Pisinnaatitsissut"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Quppernermi atuisunut iserfissaq"
@@ -846,6 +854,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Tigusisussaq ataaseq imaluunniit arlallit suli login siulleq pisimanngilaat. Taanna isumaqarpoq suli nalunaarusianik tigusaqanngitsut. "
 
+msgid "Open"
+msgstr ""
+
 msgid "Opened"
 msgstr "Ammarsimavoq"
 
@@ -942,7 +953,7 @@ msgstr "Apeqquteqarfiit"
 msgid "Question templates"
 msgstr "Apeqqutit inissisimaffii (skabeloner)"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Pasinapiluttunik kalerriisuusinnaasunik qinnuteqarnermut apeqqutit"
 
 msgid "Questionnaire"
@@ -956,6 +967,9 @@ msgstr "Spørgeskema"
 
 msgid "Questions"
 msgstr "Apeqqutit"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "Tigusisussat"
@@ -993,7 +1007,7 @@ msgstr "Taaguutit naliginnaasut"
 msgid "Regular expression validator"
 msgstr "Taaguutit naliginnaasut uppernarsarneri"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Nalunaarusiap allagartaa eqqaamassavat."
 
 msgid "Reminder date"
@@ -1023,7 +1037,7 @@ msgstr "Nalunaarusiat killiffiit"
 msgid "Reports"
 msgstr "Nalunaarusiat"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Whistleblowerip kinaassusaa paasinissaanut piumaguk"
 
 msgid "Request date"
@@ -1068,7 +1082,7 @@ msgstr "Attaveqaat nassaarineqanngilaq"
 msgid "Restrict access to specific IP addresses"
 msgstr "IP-adressit aaliangersimasunut isersinnaatitaaneq killileruk"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr "Whistleblowerit uteqqittut"
 
 msgid "Revoke access"
@@ -1242,8 +1256,14 @@ msgstr "Nassiussat atorunnaarsinneqarput"
 msgid "Submit"
 msgstr "Nassiutiguk"
 
+msgid "Submit a report"
+msgstr "Nalunaarusiamik nassiussigit"
+
 msgid "Subscribed"
 msgstr "Pisartagaqalerpoq"
+
+msgid "Subscribed later"
+msgstr ""
 
 msgid "Subscription date"
 msgstr "Pisartakkap ullua"
@@ -1316,10 +1336,14 @@ msgid ""
 "deselected:"
 msgstr "Tigusisussat uku nalunaarusiannik tigusissapput peerneqarsinnaanatillu:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Najoqqutassat tulleriissakkat uku pasinapiluttumik kalerriinermi paasissutissanik siammarterivimmi pilersitsiniarnerni aqqutissiutissavaatsit. "
+msgstr ""
+"Najoqqutassat tulleriissakkat uku pasinapiluttumik kalerriinermi "
+"paasissutissanik siammarterivimmi pilersitsiniarnerni "
+"aqqutissiutissavaatsit. "
 
 msgid "The link will expire in 7 days."
 msgstr "Linkeq ullut 7 qaangiuppata qaangiuttuussaaq"
@@ -1352,7 +1376,7 @@ msgstr "Atuutilersinneqaqqinnissaanut matuersaat atuutinngilaq."
 msgid "The provided reset token is invalid or expired."
 msgstr "Isertaativit taarsernissaanut iserfissaq atuutinngilaq qaangiussimalluniluunniit."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Allagartaq ajorpoq imaluunniit nalunaarusiaq qaanngiuttoorsimavoq."
 
 msgid "The specified input is not valid."
@@ -1376,10 +1400,10 @@ msgstr "Atuisoq tulliani login-ilerpat pinngitsaalisamik isertaat allanngortinne
 msgid "The validation link is either incorrect or has expired."
 msgstr "Uppernarsaasiinermut iserfissaq kukkusuunngikkuni qaangiussimavoq."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Whistleblowerip nutaarsiassaq kingulleq atuareersimavaa"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Whistleblowerip nutaarsiassaq kingulleq suli atuarsimanngilaa"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1466,8 +1490,8 @@ msgid "Use as default"
 msgstr "Malittarisassatut atoruk"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Allagartaq 16-nik kisitsisitalik iserniarnermi atoruk. Taanna atorlugu allagarsiat nassiussimasagut tamaasa takusinnaalissavatit paasissutissanillu allanik ilanngussisinnaallutit. "
 
 msgid "Use the first site for administrative purposes only"
@@ -1518,12 +1542,18 @@ msgstr "Filit uploadternerata naammassinissaa utaqqineqarput."
 msgid "Warning"
 msgstr "Mianersoqqussut"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Innersuutigissavarput, aalajangersagaq una paasissutissaativit tigusisussap isertaatimi annaaneratigut tammannginnissaannut illersorniarlugit  toqqassagit. Illua tungaani una atuuffik systemimik  tigusisussaq kisimi nassiunneqartunut isersinnaalertussanngorlugu pilersitserusukkuit  innersuussutiginngilarput."
+msgstr ""
+"Innersuutigissavarput, aalajangersagaq una paasissutissaativit tigusisussap "
+"isertaatimi annaaneratigut tammannginnissaannut illersorniarlugit  "
+"toqqassagit. Illua tungaani una atuuffik systemimik  tigusisussaq kisimi "
+"nassiunneqartunut isersinnaalertussanngorlugu pilersitserusukkuit  "
+"innersuussutiginngilarput."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1541,10 +1571,10 @@ msgstr "Sanngiitsoq"
 msgid "Welcome!"
 msgstr "Tikilluarit!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Whistlebloweri"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Whistleblowerip kingullermik iserfia"
 
 msgid "Whistleblowing Policy"
@@ -1564,8 +1594,8 @@ msgid ""
 "only anonymous submissions"
 msgstr "Kinaassutsinnik isertuussinak server-imut attaveqarputit, uanilu server-imi nassiussat kinaassutsimik isertuussiviusut kisimik tapersersorneqarput"
 
-msgid "You are operating on behalf of a whistleblower."
-msgstr "Pasinapiluttumik kalerriisoq sinnerlugu ingerlatsivutit."
+msgid "You are entering a report received through other channels."
+msgstr ""
 
 msgid ""
 "You are strongly advised to visit this site using the app called Tor "
@@ -1590,8 +1620,11 @@ msgstr "Emailadresse nutaaq uppernassusaa akuerineqarpoq"
 msgid "Your report was successful."
 msgstr "Nalunaarusiat iluatsippoq."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
-msgstr "Pasinapiluttumik kalerriinermi paasissutissanik siammarteriviit naammassingajalerpoq!"
+msgstr ""
+"Pasinapiluttumik kalerriinermi paasissutissanik siammarteriviit "
+"naammassingajalerpoq!"
 
 msgid "days"
 msgstr "ullut"
@@ -1613,9 +1646,6 @@ msgstr "Normut kisimi allakkit."
 
 msgid "seconds"
 msgstr "Sekundit"
-
-msgid "File a report"
-msgstr "Nalunaarusiamik nassiussigit"
 
 msgid "Select a reporting channel:"
 msgstr "Nalunaarusiaq sukkut nassiutissanersoq qineruk:"
@@ -1732,8 +1762,11 @@ msgstr "Inussiarnersumik inuulluaqqusillunga,"
 msgid "Account activation"
 msgstr "Konto atuutilernissaa"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
-msgstr "Maanna pasinapiluttumik kalerriinermi paasissutissanik siammarteriviit maana iserfigisinnaanngorpat: "
+msgstr ""
+"Maanna pasinapiluttumik kalerriinermi paasissutissanik siammarteriviit maana "
+"iserfigisinnaanngorpat: "
 
 msgid "To log in, visit:"
 msgstr "Isernissannut, una takuguk:"
@@ -1746,22 +1779,6 @@ msgstr "Paasissutissanik siammarserivik peerneqassaaq ulloq:"
 
 msgid "Access instructions"
 msgstr "Atornissaanut ilitsersuut"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Pisut amerlassusaat kingullertigut naliginnaasunit amerlanerusutut nalunaarsorneqarsimasut."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Una innimiiserfigitinnermut ersiutaasinnaavoq (assersuutigalugu arlaata serverit paasissutissanik eqqunngitsunik immersoraa) imaluunniit suliniutivit ersarinneratigut atorneqarnera annertusisoq."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Ajornartorsiut inatsisitigut unioqqutitsinerunersoq misissoruk."
-
-msgid "The activities with unusual stats are:"
-msgstr "Pisut naatsorsueqqissaarnernik naliginnaanngitsortallit:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr "Disk inissaqartoq: {FreeMemory}/{TotalMemory}"
@@ -1782,14 +1799,6 @@ msgid ""
 msgstr "GlobaLeaks-teknologi serverip killiffianik aqutsisinnaasumik atortoqarportaaq, taannalu arlaannik eqqumaffigisassaqarpat aarlerisaarissaaq."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Paasissutissat sukumiinerusut piumallugit allaffissornikkut aaqqissuiffik iserfigiuk immikkoortorlu \"Systemimik naatsorsueqqissaarnerit\" aamma \"Pissusissamisuunngitsut\"."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Pissusissamisuunngitsunik nanissaasoqarpoq uani  {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Una e-mailiuvoq ilinnik PGP-matuersaatip qaangiutilerneranik imaluunniit qaangiutereersimaneraneranik ilisimatitsisoq:"
@@ -1802,8 +1811,11 @@ msgstr "PGP-matuersaammik atuuttumik peqanngikkaanni systemi nalunaarutinik ille
 msgid "PGP key expiration alert"
 msgstr "PGP-matuersaat qaangiuttoornissaanut mianersoqqussut"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
-msgstr "Pasinapiluttumik kalerriinermi nutaamik nittartartakkamik nalunaarsugaqartoqarsimavoq."
+msgstr ""
+"Pasinapiluttumik kalerriinermi nutaamik nittartartakkamik "
+"nalunaarsugaqartoqarsimavoq."
 
 msgid "Registration data:"
 msgstr "Paasissutissat nalunaarsorneqartut:"
@@ -1817,6 +1829,7 @@ msgstr "Ateq: {Name}"
 msgid "Email: {Email}"
 msgstr "Email: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Pasinapiluttumik kalerriinermi quppernermik nutaamik nalunaarsugaqarpoq"
 
@@ -1854,6 +1867,7 @@ msgstr "Uannga: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Ulloq: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Uannga: Whistlebloweri"
 
@@ -1895,42 +1909,50 @@ msgstr "Systemi misileeqattaasooq."
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS-mik nutarteriniarneq iluatsinngitsoorpoq"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Tassani emailikkut nalunaarfigineqarputit depotforvalterip pisinnaatikkaatit nalunaarutiginiakkat pillugu whistleblowing-identitetimut isersinnaatillutit {TipNum}."
+msgstr ""
+"Tassani emailikkut nalunaarfigineqarputit depotforvalterip pisinnaatikkaatit "
+"nalunaarutiginiakkat pillugu whistleblowing-identitetimut isersinnaatillutit "
+"{TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "Nalunaarusiaq uani takuneqarsinnaavoq: "
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Whistleblowerip kinaassusersinneqarnissaanut akuerineqarpoq"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Tassani emailikkut nalunaarfigineqarputit depotforvalterip nalunaarutiginiakkat pillugu whistleblowing-identitetimut isersinnaanissat akuerinngikkaa {TipNum}."
+msgstr ""
+"Tassani emailikkut nalunaarfigineqarputit depotforvalterip "
+"nalunaarutiginiakkat pillugu whistleblowing-identitetimut isersinnaanissat "
+"akuerinngikkaa {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Whistleblowerip kinaassusaa paasinissaanut itigartinneqarpoq"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Una e-mailiuvoq tigusisup pasinapiluttumik kalerriisup nalunaarutiginninnermi kinaassusaanik paasinnikkusulluni isersinnaanissamik kissaateqarsimaneranik ilisimatitsisoq {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "Qinnuteqaat uani takuneqarsinnaavoq: "
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Pasinapiluttumik kalerriisup kinaassusaanik paasinnikkusulluni kissaateqarneq nutaaq"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Una e-mail ilinnik pasinapiluttumik kalerriisup kinaassutsimut paasissutissanik {TipNum} ilisimatitsineranik nalunaartoq."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Pasinapiluttumik kalerriisup kinaassutsimut paasissutissani nalunaarutigai"
 
 msgid ""
@@ -2034,3 +2056,6 @@ msgstr "Atuuffia: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Isertaat: {Isertaat}"
+
+msgid "Reset password"
+msgstr "Isissutissaq inissiguk"

@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit, ViewChild, inject} from '@angular/core';
+import {Component, ElementRef, OnInit, inject, viewChild} from '@angular/core';
 import {ReceiverTipService} from '@app/services/helper/receiver-tip.service';
 import {PreferenceResolver} from '@app/shared/resolvers/preference.resolver';
 import {MaskService} from '@app/shared/services/mask.service';
@@ -6,8 +6,7 @@ import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {RedactionData} from "@app/models/component-model/redaction";
 
 import {FormsModule} from '@angular/forms';
-import {TranslateModule} from '@ngx-translate/core';
-import {TranslatorPipe} from '@app/shared/pipes/translate';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'src-redact-information',
@@ -15,8 +14,7 @@ import {TranslatorPipe} from '@app/shared/pipes/translate';
     standalone: true,
     imports: [
     FormsModule,
-    TranslateModule,
-    TranslatorPipe
+    TranslatePipe
 ],
 })
 export class RedactInformationComponent implements OnInit{
@@ -25,19 +23,19 @@ export class RedactInformationComponent implements OnInit{
   private modalService = inject(NgbModal);
   private receiverTipService = inject(ReceiverTipService);
 
-  @ViewChild('redact', { static: false }) redactTextArea: ElementRef;
-  @Input() arg:any;
+  readonly redactTextArea = viewChild.required<ElementRef>('redact');
+  arg: any;
   redaction: any = null;
-  forced_visible: boolean = false;
+  forced_visible = false;
   vars = {
     redaction_switch: true,
   };
   ranges_selected: any
   temporary_redaction: any[] = [];
   permanent_redaction: any[] = [];
-  unmaskedContent: string = "";
-  content: string = "";
-  originalContent: string = "";
+  unmaskedContent = "";
+  content = "";
+  originalContent = "";
 
   cancel() {
     this.modalService.dismissAll();
@@ -82,7 +80,7 @@ export class RedactInformationComponent implements OnInit{
   }
 
   selectContent() {
-    const response:any = this.maskService.getSelectedRanges(true, this.ranges_selected,this.redactTextArea);
+    const response:any = this.maskService.getSelectedRanges(true, this.ranges_selected,this.redactTextArea());
 
     if (!this.vars.redaction_switch) {
       this.ranges_selected = this.maskService.intersectRanges(this.temporary_redaction, response.new_ranges);
@@ -100,7 +98,7 @@ export class RedactInformationComponent implements OnInit{
   }
 
   unSelectContent() {
-    const response:any = this.maskService.getSelectedRanges(false, this.ranges_selected,this.redactTextArea);
+    const response:any = this.maskService.getSelectedRanges(false, this.ranges_selected,this.redactTextArea());
     this.ranges_selected = response.new_ranges;
     this.content = this.maskService.onUnHighlight(this.content, this.unmaskedContent, [response.selected_ranges]);
   }
@@ -126,9 +124,9 @@ export class RedactInformationComponent implements OnInit{
 
     if (this.redaction) {
       redactionData.id = this.redaction.id;
-      this.receiverTipService.updateRedaction(redactionData);
+      this.receiverTipService.updateRedaction(redactionData, this.arg.tip.id);
     } else {
-      this.receiverTipService.newRedaction(redactionData);
+      this.receiverTipService.newRedaction(redactionData, this.arg.tip.id);
     }
 
     this.cancel();

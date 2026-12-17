@@ -23,7 +23,6 @@ export interface Children {
   questionnaire_id: string;
   multi_entry: boolean;
   required: boolean;
-  preview: boolean;
   attrs: Attrs;
   x: number;
   y: number;
@@ -146,6 +145,7 @@ export interface WbFile {
   size: number;
   type: string;
   reference_id: string;
+  masked: boolean;
   error: boolean;
 }
 
@@ -157,8 +157,9 @@ export interface RFile {
   type: string;
   description: string;
   visibility: string;
+  masked: boolean;
   error: boolean;
-  author: string;
+  author_id: string;
   downloads: number;
 }
 

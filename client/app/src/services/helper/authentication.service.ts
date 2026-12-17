@@ -8,18 +8,16 @@ import {AppDataService} from "@app/app-data.service";
 import {ErrorCodes} from "@app/models/app/error-code";
 import {Session} from "@app/models/authentication/session";
 import {TitleService} from "@app/shared/services/title.service";
-import {HttpClient, HttpErrorResponse, HttpHeaders} from "@angular/common/http";
+import {HttpErrorResponse, HttpHeaders} from "@angular/common/http";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {OtkcAccessComponent} from "@app/shared/modals/otkc-access/otkc-access.component";
 import {DomSanitizer} from '@angular/platform-browser';
 import {CryptoService} from "@app/shared/services/crypto.service";
-import {TokenResponse} from "@app/models/authentication/token-response";
 
 @Injectable({
   providedIn: "root"
 })
 export class AuthenticationService {
-  private http = inject(HttpClient);
   private modalService = inject(NgbModal);
   private titleService = inject(TitleService);
   private activatedRoute = inject(ActivatedRoute);
@@ -31,20 +29,9 @@ export class AuthenticationService {
 
   public session: any = undefined;
   permissions: { can_upload_files: boolean }
-  loginInProgress: boolean = false;
-  requireAuthCode: boolean = false;
+  loginInProgress = false;
+  requireAuthCode = false;
   loginData: LoginDataRef = new LoginDataRef();
-
-  constructor() {
-    this.init();
-  }
-
-  init() {
-    this.session = window.sessionStorage.getItem("session");
-    if (typeof this.session === "string") {
-      this.session = JSON.parse(this.session);
-    }
-  }
 
   public reset() {
     this.loginInProgress = false;
@@ -56,26 +43,17 @@ export class AuthenticationService {
     const role = this.session ? this.session.role : 'recipient';
 
     this.session = null;
-    window.sessionStorage.clear();
 
     if (role === "whistleblower") {
       window.location.replace("about:blank");
     } else {
-      this.loginRedirect();
+      window.location.hash = "/login";
+      window.location.reload();
     }
   };
 
   setSession(response: Session) {
     this.session = response;
-    if (this.session.role === "whistleblower") {
-      this.session.homepage = "/";
-    } else {
-      const role = this.session.role === "receiver" ? "recipient" : this.session.role;
-
-      this.session.homepage = "/" + role + "/home";
-      this.session.preferencespage = "/" + role + "/preferences";
-      window.sessionStorage.setItem("session", JSON.stringify(this.session));
-    }
   }
 
   resetPassword(username: string) {
@@ -135,9 +113,19 @@ export class AuthenticationService {
                 this.router.navigate([response.redirect]).then();
               }
             }
+
+            if (response.role === "whistleblower") {
+              response.homepage = "/";
+            } else {
+               const role = response.role === "receiver" ? "recipient" : response.role;
+               response.homepage = "/" + role + "/home";
+               response.preferencespage = "/" + role + "/preferences";
+            }
+
             this.setSession(response);
-            if (response && response && response.properties && response.properties.new_receipt) {
-              const receipt = response.properties.new_receipt;
+
+            if (response && response.properties && response.properties.receipt_change_needed) {
+              const receipt = this.cryptoService.generateReceipt();
               const formattedReceipt = this.formatReceipt(receipt);
 
               const modalRef = this.modalService.open(OtkcAccessComponent,{backdrop: 'static', keyboard: false});
@@ -145,10 +133,17 @@ export class AuthenticationService {
                 receipt: receipt,
                 formatted_receipt: formattedReceipt
               };
-              modalRef.componentInstance.confirmFunction = () => {
-                this.http.put('api/whistleblower/operations', {
+              modalRef.componentInstance.confirmFunction = async () => {
+                const res = await firstValueFrom(this.httpService.requestAuthType(JSON.stringify({'username': ''})));
+                let newReceipt: string;
+                if (res.type === 'key') {
+                  newReceipt = await this.cryptoService.hashArgon2(receipt, res.salt);
+                } else {
+                  newReceipt = receipt;
+                }
+                this.httpService.requestWhistleblowerOperations({
                   operation: 'change_receipt',
-                  args: {}
+                  args: {receipt: newReceipt}
                   }).subscribe(() => {
                   this.titleService.setPage('tippage');
                   modalRef.close();
@@ -159,31 +154,42 @@ export class AuthenticationService {
 
             if (this.session.role === "whistleblower") {
               if (password) {
-                this.appDataService.receipt = password;
+                // A receipt was provided: a report exists and is the page to
+                // reach
                 this.titleService.setPage("tippage");
-              } else if (this.session.properties.operator_session) {
                 this.router.navigate(['/']);
               }
             } else {
               if (!callback) {
                 this.reset();
 
-                let redirect = this.activatedRoute.snapshot.queryParams['redirect'] || undefined;
-                redirect = this.activatedRoute.snapshot.queryParams['redirect'] || '/';
+                if (this.session.properties.password_change_needed) {
+                  // A confined session must reach the forced page directly: the
+                  // role landing route runs sibling resolvers that the backend
+                  // now rejects, which would otherwise tear down the session.
+                  this.router.navigate(['/action/forcedpasswordchange']).then();
+                } else if (this.session.properties.require_two_factor) {
+                  this.router.navigate(['/action/forcedtwofactor']).then();
+                } else {
+                let redirect = this.activatedRoute.snapshot.queryParams['redirect'] || '/';
                 redirect = decodeURIComponent(redirect);
 
 	        if (redirect !== "/") {
                   redirect = this.sanitizer.sanitize(SecurityContext.URL, redirect) || '';
 
-                  // Honor only local redirects
-                  if (redirect.startsWith("/")) {
-                    this.router.navigate([redirect]);
+                  // Honor only local redirects; a protocol relative one names
+                  // another host and is not local
+                  if (redirect.startsWith("/") && !redirect.startsWith("//")) {
+                    // The destination may carry its own query string: it is
+                    // navigated as a url and not as a single path segment
+                    this.router.navigateByUrl(redirect);
                   }
                 } else {
                 this.router.navigate([this.session.homepage], {
                     queryParams: this.activatedRoute.snapshot.queryParams,
                     queryParamsHandling: "merge"
                   }).then();
+                }
                 }
               }
             }
@@ -211,7 +217,7 @@ export class AuthenticationService {
       );
 
       return requestObservable;
-    } catch (error) {
+    } catch {
       this.appDataService.updateShowLoadingPanel(false);
       return of('Failure');
     }
@@ -261,11 +267,4 @@ export class AuthenticationService {
     );
   };
 
-  loginRedirect() {
-    const source_path = location.pathname;
-
-    if (source_path !== "/login") {
-      this.router.navigateByUrl("/login").then();
-    }
-  };
 }

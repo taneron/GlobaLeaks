@@ -4,15 +4,14 @@ from globaleaks.settings import Settings
 from globaleaks.state import State
 from globaleaks.utils.crypto import sha256, GCE
 from globaleaks.utils.tempdict import TempDict
-from globaleaks.utils.utility import datetime_now, uuid4
+from globaleaks.utils.utility import uuid4
 
 
 class Session(dict):
-    def __init__(self, tid, user_id, user_tid, user_role, cc='', ek=''):
+    def __init__(self, tid, user_id, user_tid, user_role, cc='', ek=False):
         dict.__init__(self, {
           'id': nacl_random(32).hex(),
           'cc': cc,
-          'ek': ek,
           'expireCall': None
         })
 
@@ -22,12 +21,14 @@ class Session(dict):
             'user_tid': user_tid,
             'username': '',
             'role': user_role,
-            'ratelimit_time': datetime_now(),
-            'ratelimit_count': 0,
+            'ek': ek,
             'files': [],
             'token': State.tokens.new(tid),
             'properties': {},
-            'permissions': {}
+            'permissions': {},
+            # RFC 9449 DPoP binding: thumbprint (jkt) of the client public key
+            # bound to this session.
+            'dpop_jkt': ''
         }
 
     def __getattr__(self, name):
@@ -49,13 +50,11 @@ class Session(dict):
         key = bytes.fromhex(self.id)
         session.id = sha256(self.id)
         session.cc = GCE.symmetric_encrypt(key, self.cc)
-        session.ek = GCE.symmetric_encrypt(key, self.ek)
         return session
 
     def decrypt(self, key):
         key = bytes.fromhex(key)
         self.cc = GCE.symmetric_decrypt(key, self.cc)
-        self.ek = GCE.symmetric_decrypt(key, self.ek)
 
     def getTime(self):
         return self.expireCall.getTime() if self.expireCall else 0
@@ -93,16 +92,22 @@ class SessionsFactory(TempDict):
             if v.tid == tid and v.user_id == user_id:
                 del self[k]
 
-    def new(self, tid, user_id, user_tid, user_role, cc='', ek=''):
+    def new(self, tid, user_id, user_tid, user_role, cc='', ek='', dpop_jkt=''):
         self.revoke(tid, user_id)
         session = Session(tid, user_id, user_tid, user_role, cc, ek)
+        session.dpop_jkt = dpop_jkt
         encrypted_session = session.encrypt()
         self[encrypted_session.id] = encrypted_session
         return session
 
-    def regenerate(self, session):
+    def regenerate(self, session, dpop_jkt=None):
         del self[session.id]
         session.id = nacl_random(32).hex()
+        # A regenerated session (e.g. cross-tenant handoff) is presented by a
+        # freshly loaded client with a new key pair: rebind the thumbprint so
+        # the handoff is bound to the new key.
+        if dpop_jkt is not None:
+            session.dpop_jkt = dpop_jkt
         encrypted_session = session.encrypt()
         self[encrypted_session.id] = encrypted_session
         return session
@@ -111,6 +116,6 @@ class SessionsFactory(TempDict):
 Sessions = SessionsFactory(timeout=Settings.authentication_lifetime)
 
 
-def initialize_submission_session(tid):
+def initialize_submission_session(tid, dpop_jkt=''):
     prv_key, pub_key = GCE.generate_keypair()
-    return Sessions.new(tid, uuid4(), tid, 'whistleblower', prv_key)
+    return Sessions.new(tid, uuid4(), tid, 'whistleblower', prv_key, dpop_jkt=dpop_jkt)

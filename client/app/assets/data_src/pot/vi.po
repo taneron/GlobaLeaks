@@ -20,13 +20,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Nathan Tran, 2021,2023\n"
-"Language-Team: Vietnamese (http://app.transifex.com/otf/globaleaks/language/vi/)\n"
+"PO-Revision-Date: 2026-03-19 11:46+0000\n"
+"Last-Translator: Anonymous "
+"<anonymous@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Vietnamese <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/vi/>\n"
+"Language: vi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.16.2\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -51,14 +54,12 @@ msgid "Access requested"
 msgstr "Yêu cầu truy cập "
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Yêu cầu xem danh tính của người tố giác đã được gửi tới người bảo quản."
 
 msgid "Account recovery key"
 msgstr "Chìa khóa khôi phục tài khoản"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Các hoạt động"
@@ -105,16 +106,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Cho phép người nhận xóa báo cáo"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Cho phép người tố giác thêm tập tin đính kèm"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Cho phép người tố giác góp ý kiến"
 
 msgid "Allow users to sign up"
 msgstr "Cho phép người dùng đăng ký"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Cho phép người tố giác chọn người nhận"
 
 msgid "Allowed IP addresses"
@@ -174,7 +175,7 @@ msgstr "Xin phép"
 msgid "Authorize"
 msgstr "Cho phép"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Cho phép truy cập danh tính của người tố giác"
 
 msgid "Authorized"
@@ -337,7 +338,7 @@ msgstr "Bị từ chối"
 msgid "Deny"
 msgstr "Từ chối"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Từ chối truy cập danh tính của người tố giác"
 
 msgid "Description"
@@ -460,6 +461,9 @@ msgstr "Bật mở"
 msgid "Enter a name for the copy"
 msgstr "Nhập tên cho bản sao"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Nhập mã xác thực 2 yếu tố "
 
@@ -526,7 +530,7 @@ msgstr "Mã số tài khóa"
 msgid "Footer"
 msgstr "Ghi chú cuối trang"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -581,7 +585,7 @@ msgstr "Cho phép truy cập"
 msgid "Group of questions"
 msgstr "Nhóm câu hỏi"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Bạn đã nộp một báo cáo? Điền biên nhận vào."
 
 msgid "Hidden"
@@ -596,6 +600,7 @@ msgstr "Cao"
 msgid "Hint"
 msgstr "Gợi ý"
 
+#, fuzzy
 msgid "Home"
 msgstr "Trang nhà"
 
@@ -707,6 +712,9 @@ msgstr "Hãy để hệ thống truy cập được mà không cần Tor"
 
 msgid "License"
 msgstr "Giấy phép"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Ghi lại truy cập của người dùng nội bộ"
@@ -859,6 +867,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Một hoặc nhiều người nhận chưa thực hiện đăng nhập lần đầu. Điều này có nghĩa là họ sẽ không nhận được báo cáo"
 
+msgid "Open"
+msgstr "Open"
+
 msgid "Opened"
 msgstr "Đã mở"
 
@@ -955,7 +966,7 @@ msgstr "Nhóm câu hỏi"
 msgid "Question templates"
 msgstr "Các mẫu câu hỏi"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Câu hỏi để mời gọi người có thể tố giác "
 
 msgid "Questionnaire"
@@ -969,6 +980,9 @@ msgstr "Bảng câu hỏi"
 
 msgid "Questions"
 msgstr "Các câu hỏi"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "Người nhận"
@@ -1006,7 +1020,7 @@ msgstr "Biểu thức chính quy"
 msgid "Regular expression validator"
 msgstr "Trình xác nhận biểu thức chính quy"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Ghi nhớ biên nhận cho báo cáo này."
 
 msgid "Reminder date"
@@ -1036,7 +1050,7 @@ msgstr "Trạng thái của báo cáo"
 msgid "Reports"
 msgstr "Báo cáo"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Yêu cầu truy cập danh tính của người tố giác"
 
 msgid "Request date"
@@ -1081,7 +1095,7 @@ msgstr "Không tìm thấy nguồn"
 msgid "Restrict access to specific IP addresses"
 msgstr "Hạn chế truy cập trong một số địa chỉ IP riêng biệt"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1255,7 +1269,13 @@ msgstr "Không nhận báo cáo"
 msgid "Submit"
 msgstr "Đệ nạp"
 
+msgid "Submit a report"
+msgstr "Nộp báo cáo"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1329,10 +1349,12 @@ msgid ""
 "deselected:"
 msgstr "Những người sau đây sẽ nhận được báo cáo của bạn và không thể bị hủy chọn:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Quy trình từng bước sau đây sẽ hướng dẫn cách tạo ra hệ thống tố giác của bạn"
+msgstr ""
+"Quy trình từng bước sau đây sẽ hướng dẫn cách tạo ra hệ thống tố giác của bạn"
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1365,7 +1387,7 @@ msgstr "Chìa khóa khôi phục không hợp lệ."
 msgid "The provided reset token is invalid or expired."
 msgstr "Mã token để đặt lại không hợp lệ hoặc đã hết hạn."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Biên nhận không hợp lệ hoặc báo cáo đã hết hạn."
 
 msgid "The specified input is not valid."
@@ -1389,10 +1411,10 @@ msgstr "Người dùng sẽ buộc phải thay đổi mật khẩu trong lần �
 msgid "The validation link is either incorrect or has expired."
 msgstr "Liên kết kiểm nhận không chính xác hoặc đã hết hạn"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Người tố giác đã đọc bản cập nhật cuối"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Người tố giác chưa đọc bản cập nhật cuối"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1479,8 +1501,8 @@ msgid "Use as default"
 msgstr "Dùng như mặc định"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Sử dụng biên nhận 16 ký số để đăng nhập. Nó sẽ cho phép xem tin nhắn chúng tôi gửi cho bạn và cũng để bổ sung thêm thông tin."
 
 msgid "Use the first site for administrative purposes only"
@@ -1531,12 +1553,17 @@ msgstr "Chờ cho (các) tập tin tải lên."
 msgid "Warning"
 msgstr "Cảnh báo"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Chúng tôi khuyên bạn lấy lựa chọn này nếu muốn bảo vệ dữ liệu khỏi bị mất trong trường hợp người nhận mất mật khẩu của họ. Trong trường hợp khác, chúng tôi khuyên không nên dùng tính năng này nếu bạn muốn có một hệ thống mà chỉ có nhóm người nhận truy cập được các báo cáo."
+msgstr ""
+"Chúng tôi khuyên bạn lấy lựa chọn này nếu muốn bảo vệ dữ liệu khỏi bị mất "
+"trong trường hợp người nhận mất mật khẩu của họ. Trong trường hợp khác, "
+"chúng tôi khuyên không nên dùng tính năng này nếu bạn muốn có một hệ thống "
+"mà chỉ có nhóm người nhận truy cập được các báo cáo."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1554,10 +1581,10 @@ msgstr "Yếu"
 msgid "Welcome!"
 msgstr "Chào mừng bạn!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Người tố giác"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Lần truy cập cuối của người tố giác"
 
 msgid "Whistleblowing Policy"
@@ -1577,7 +1604,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Bạn kết nối với máy chủ mà thiếu ẩn danh trong khi máy chủ này chỉ nhận báo cáo gửi ẩn danh"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1603,6 +1630,7 @@ msgstr "Địa chỉ email của bạn đã được kiểm nhận."
 msgid "Your report was successful."
 msgstr "Báo cáo của bạn đã thành công."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Hệ thống tố giác của bạn đã gần xong!"
 
@@ -1626,9 +1654,6 @@ msgstr "xin chỉ nhập ký số."
 
 msgid "seconds"
 msgstr "giây"
-
-msgid "File a report"
-msgstr "Nộp báo cáo"
 
 msgid "Select a reporting channel:"
 msgstr "Chọn kênh báo cáo:"
@@ -1745,6 +1770,7 @@ msgstr "Trân trọng,"
 msgid "Account activation"
 msgstr "Kích hoạt tài khoản"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Hệ thống tố giác có thể được truy cập tại:"
 
@@ -1759,22 +1785,6 @@ msgstr "Hệ thống sẽ được xóa tự động vào lúc:"
 
 msgid "Access instructions"
 msgstr "Hướng dẫn truy cập"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Số lượng các hoạt động được phát hiện gần đây dường như là cao hơn bình thường."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Đây có thể là dấu hiệu của một cuộc tấn công từ chối dịch vụ (ví dụ: ai đó làm ngập máy chủ của bạn với thông tin rác) hoặc chỉ vì có nhiều người dùng biết đến dự án của bạn."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Xem xét lại sự việc để xác định việc gia tăng này chính đáng hay không."
-
-msgid "The activities with unusual stats are:"
-msgstr "Các hoạt động với chỉ số bất bình thường là:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr "Chỗ chứa của đĩa còn: {FreeMemory}/{TotalMemory}"
@@ -1795,14 +1805,6 @@ msgid ""
 msgstr "Công nghệ GlobaLeaks bao gồm một cơ phận kiểm tra tình trạng máy chủ để giúp cảnh báo bạn những điều phải lưu tâm."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Để biết thêm thông tin, đăng nhập vào giao diện Quản trị và xem phần \"Thống kê hệ thống\" và phần \"Bất thường\"."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Phát hiện bất thường trong {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Email này thông báo cho bạn biết chìa khóa PGP của những người sử dụng sau đây sắp hết hoặc đã hết hạn:"
@@ -1815,6 +1817,7 @@ msgstr "Nếu không có chìa khóa PGP hợp lệ, hệ thống sẽ không th
 msgid "PGP key expiration alert"
 msgstr "Cảnh báo khóa PGP hết hạn"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Một trang web tố giác mới đã được đăng ký."
 
@@ -1830,6 +1833,7 @@ msgstr "Tên: {Name}"
 msgid "Email: {Email}"
 msgstr "Email: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Trang web tố giác mới đăng ký"
 
@@ -1867,6 +1871,7 @@ msgstr "Từ: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Ngày: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Từ: Người Tố Giác"
 
@@ -1908,42 +1913,48 @@ msgstr "Hệ thống sẽ tiếp tục thử lại."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Việc gia hạn chứng chỉ HTTPS thất bại"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Email này thông báo cho bạn biết là người bảo quản đã cho phép bạn truy cập vào danh tính người tố giác của báo cáo {TipNum}."
+msgstr ""
+"Email này thông báo cho bạn biết là người bảo quản đã cho phép bạn truy cập "
+"vào danh tính người tố giác của báo cáo {TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "Báo cáo có thể được truy cập nơi đây:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Được phép truy cập vào danh tính người tố giác"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Email này thông báo cho bạn biết người bảo quản đã từ chối không cho phép bạn truy cập vào danh tính người tố giác của báo cáo {TipNum}."
+msgstr ""
+"Email này thông báo cho bạn biết người bảo quản đã từ chối không cho phép "
+"bạn truy cập vào danh tính người tố giác của báo cáo {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Bị từ chối truy cập vào danh tính người tố giác"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Email này thông báo cho bạn biết một người nhận đã yêu cầu truy cập danh tính của người tố giác của báo cáo {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "Yêu cầu có thể được truy cập tại:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Có yêu cầu mới muốn biết danh tính của người tố giác"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Đây là một email thông báo cho bạn biết người tố giác của báo cáo {TipNum} đã cung cấp danh tính của họ."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Người tố giác đã cung cấp danh tính của họ"
 
 msgid ""

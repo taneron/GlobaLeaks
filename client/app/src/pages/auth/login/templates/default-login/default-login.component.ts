@@ -1,12 +1,10 @@
-import {Component, Input, inject} from "@angular/core";
+import {Component, inject, input} from "@angular/core";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {LoginDataRef} from "@app/pages/auth/login/model/login-model";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {ControlContainer, NgForm, FormsModule} from "@angular/forms";
-import {AppDataService} from "@app/app-data.service";
 import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "app-default-login",
@@ -16,14 +14,13 @@ import {TranslatorPipe} from "@app/shared/pipes/translate";
     imports: [
     FormsModule,
     NgbTooltipModule,
-    TranslateModule,
-    TranslatorPipe
+    TranslatePipe
 ],
 })
 export class DefaultLoginComponent {
   protected utilsService = inject(UtilsService);
   protected authentication = inject(AuthenticationService);
 
-  @Input() loginData: LoginDataRef;
-  @Input() loginValidator: NgForm;
+  readonly loginData = input<LoginDataRef>();
+  readonly loginValidator = input.required<NgForm>();
 }

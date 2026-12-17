@@ -1,10 +1,12 @@
-import {Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject} from "@angular/core";
+import {Component, ElementRef, OnInit, inject, input, viewChild, output} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {NgForm, FormsModule} from "@angular/forms";
 import {NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {AppDataService} from "@app/app-data.service";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {Constants} from "@app/shared/constants/constants";
 import {DeleteConfirmationComponent} from "@app/shared/modals/delete-confirmation/delete-confirmation.component";
+import {PasswordSetComponent} from "@app/shared/modals/password-set/password-set.component";
 import {NodeResolver} from "@app/shared/resolvers/node.resolver";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
 import {UtilsService} from "@app/shared/services/utils.service";
@@ -12,18 +14,16 @@ import {Observable} from "rxjs";
 import {userResolverModel} from "@app/models/resolvers/user-resolver-model";
 import {nodeResolverModel} from "@app/models/resolvers/node-resolver-model";
 import {preferenceResolverModel} from "@app/models/resolvers/preference-resolver-model";
-import {NgClass, DatePipe} from "@angular/common";
+import {DatePipe} from "@angular/common";
 import {ImageUploadDirective} from "@app/shared/directive/image-upload.directive";
-import {PasswordStrengthValidatorDirective} from "@app/shared/directive/password-strength-validator.directive";
-import {PasswordMeterComponent} from "@app/shared/components/password-meter/password-meter.component";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
 import {CryptoService} from "@app/shared/services/crypto.service";
+import {ListItemComponent} from "@app/shared/components/list-item/list-item.component";
 
 @Component({
     selector: "src-user-editor",
     templateUrl: "./user-editor.component.html",
     standalone: true,
-    imports: [ImageUploadDirective, FormsModule, PasswordStrengthValidatorDirective, NgbTooltipModule, NgClass, PasswordMeterComponent, DatePipe, TranslatorPipe]
+    imports: [TranslatePipe, ImageUploadDirective, FormsModule, NgbTooltipModule, DatePipe, ListItemComponent]
 })
 export class UserEditorComponent implements OnInit {
   private modalService = inject(NgbModal);
@@ -34,16 +34,14 @@ export class UserEditorComponent implements OnInit {
   private utilsService = inject(UtilsService);
   private cryptoService = inject(CryptoService);
 
-  @Input() user: userResolverModel;
-  @Input() users: userResolverModel[];
-  @Input() index: number;
-  @Input() editUser: NgForm;
-  @Output() dataToParent = new EventEmitter<string>();
-  @ViewChild("uploader") uploaderInput: ElementRef;
+  readonly user = input.required<userResolverModel>();
+  readonly users = input<userResolverModel[]>();
+  readonly index = input<number>();
+  readonly editUser = input.required<NgForm>();
+  readonly deleted = output<string>();
+  readonly uploaderInput = viewChild<ElementRef>("uploader");
   editing = false;
-  setPasswordArgs: { user_id: string, password: string };
   changePasswordArgs: { password_change_needed: string };
-  passwordStrengthScore: number = 0;
   nodeData: nodeResolverModel;
   preferenceData: preferenceResolverModel;
   authenticationData: AuthenticationService;
@@ -63,35 +61,35 @@ export class UserEditorComponent implements OnInit {
     if (this.appDataService) {
       this.appServiceData = this.appDataService;
     }
-    this.setPasswordArgs = {
-      user_id: this.user.id,
-      password: ""
-    };
     this.changePasswordArgs = {
       password_change_needed: ""
     };
   }
 
-  toggleEditing() {
-    this.editing = !this.editing;
-  }
-
-  onPasswordStrengthChange(score: number) {
-    this.passwordStrengthScore = score;
-  }
-
   disable2FA(user: userResolverModel) {
-    this.utilsService.runAdminOperation("disable_2fa", {"value": user.id}, true).subscribe();
+    this.utilsService.runAdminOperation("disable_2fa", {"value": user.id}, false).subscribe(() => {
+      user.two_factor = false;
+    });
   }
 
-  async setPassword(setPasswordArgs: { user_id: string, password: string }) {
-    this.appDataService.updateShowLoadingPanel(true);
-    setPasswordArgs.password = await this.cryptoService.hashArgon2(setPasswordArgs.password, this.user.salt);
-    this.appDataService.updateShowLoadingPanel(false);
+  async setPassword(user: userResolverModel) {
+    // Generate a random password on the client. The plaintext is shown to the
+    // administrator only after the change has been confirmed and applied so
+    // that it can be communicated to the user; only the derived hash is sent.
+    const password = this.cryptoService.generatePassword();
 
-    this.utilsService.runAdminOperation("set_user_password", setPasswordArgs, false).subscribe();
-    this.user.newpassword = false;
-    this.setPasswordArgs.password = "";
+    let hash: string;
+    this.appDataService.updateShowLoadingPanel(true);
+    try {
+      hash = await this.cryptoService.hashArgon2(password, user.salt);
+    } finally {
+      this.appDataService.updateShowLoadingPanel(false);
+    }
+
+    this.utilsService.runAdminOperation("set_user_password", {user_id: user.id, password: hash}, false).subscribe(() => {
+      const modalRef = this.modalService.open(PasswordSetComponent, {backdrop: "static", keyboard: false, ariaLabelledBy: "modal-title"});
+      modalRef.componentInstance.password = password;
+    });
   }
 
   saveUser(userData: userResolverModel) {
@@ -103,19 +101,13 @@ export class UserEditorComponent implements OnInit {
       user.pgp_key_remove = false;
     }
     return this.utilsService.updateAdminUser(userData.id, userData).subscribe({
-      next:()=>{
-        this.sendDataToParent();
-      },
       error:()=>{
-        if (this.uploaderInput) {
-          this.uploaderInput.nativeElement.value = "";
+        const uploaderInput = this.uploaderInput();
+        if (uploaderInput) {
+          uploaderInput.nativeElement.value = "";
         }
       }
     });
-  }
-
-  sendDataToParent() {
-    this.dataToParent.emit();
   }
 
   deleteUser(user: userResolverModel) {
@@ -124,15 +116,14 @@ export class UserEditorComponent implements OnInit {
 
   openConfirmableModalDialog(arg: userResolverModel, scope: any): Observable<string> {
     scope = !scope ? this : scope;
-    return new Observable((observer) => {
+    return new Observable(() => {
       const modalRef = this.modalService.open(DeleteConfirmationComponent, {backdrop: 'static', keyboard: false});
       modalRef.componentInstance.arg = arg;
       modalRef.componentInstance.scope = scope;
 
       modalRef.componentInstance.confirmFunction = () => {
-        observer.complete()
-        return this.utilsService.deleteAdminUser(arg.id).subscribe(_ => {
-          this.utilsService.deleteResource(this.users, arg);
+        return this.utilsService.deleteAdminUser(arg.id).subscribe(() => {
+          this.deleted.emit(this.user().id);
         });
       };
     });
@@ -146,7 +137,7 @@ export class UserEditorComponent implements OnInit {
     if (files && files.length > 0) {
       this.utilsService.readFileAsText(files[0])
         .subscribe((txt: string) => {
-          this.user.pgp_key_public = txt;
+          this.user().pgp_key_public = txt;
           return this.saveUser(user);
         });
     }
@@ -158,7 +149,6 @@ export class UserEditorComponent implements OnInit {
 
   toggleUserEscrow(user: userResolverModel) {
     this.utilsService.runAdminOperation("toggle_user_escrow", {"value": user.id}, true).subscribe({
-      next:()=>{},
       error:()=>{
         user.escrow = !user.escrow;
       }

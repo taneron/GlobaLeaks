@@ -2,13 +2,19 @@
 #   ***
 #
 #   This file defines the URI mapping for the GlobaLeaks API and its factory
+import base64
+import contextlib
 import inspect
 import json
 import re
+import secrets
+
+from functools import lru_cache
+from typing import List, Tuple
 
 from sqlalchemy.orm.exc import NoResultFound
 
-from twisted.internet import defer
+from twisted.internet import address, defer
 from twisted.python.failure import Failure
 from twisted.web.resource import Resource
 from twisted.web.server import NOT_DONE_YET
@@ -29,7 +35,6 @@ from globaleaks.handlers import admin, \
                                 security, \
                                 signup, \
                                 sitemap, \
-                                support, \
                                 staticfile, \
                                 support, \
                                 user, \
@@ -46,9 +51,14 @@ uuid_regexp = r'([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})'
 uuid_regexp_or_closed = r'([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|closed)'
 key_regexp = r'([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-z_]{0,100})'
 
+COMPILED_RE_MOBILE_UA = re.compile(br'Mobi|Android', re.IGNORECASE)
+COMPILED_RE_TID_UUID = re.compile(br'^/t/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})(/.*)$')
+COMPILED_RE_TID_SUB = re.compile(br'^/t/([0-9a-z-]+)(/.*)$')
+
 api_spec = [
     ('/api/health', health.HealthStatusHandler),
     ('/api/public', public.PublicResource),
+    ('/api/public/contexts', public.ContextInstance, r'/api/public/contexts/' + uuid_regexp),
     ('/api/report', report.ReportHandler),
     ('/api/support', support.SupportHandler),
     ('/api/wizard', wizard.Wizard),
@@ -61,7 +71,6 @@ api_spec = [
     ('/api/auth/receiptauth', auth.ReceiptAuthHandler),
     ('/api/auth/session', auth.SessionHandler),
     ('/api/auth/tenantauthswitch/', auth.TenantAuthSwitchHandler, r'/api/auth/tenantauthswitch/' + tid_regexp),
-    ('/api/auth/operatorauthswitch', auth.OperatorAuthSwitchHandler),
 
     # User Preferences Handler
     ('/api/user/preferences', user.UserInstance),
@@ -71,13 +80,14 @@ api_spec = [
     ('/api/user/validate/email', user.validate_email.EmailValidation, r'/api/user/validate/email/(.+)'),
 
     # Receiver Handlers
-    ('/api/recipient/operations', recipient.Operations),
     ('/api/recipient/rtips', recipient.TipsCollection),
     ('/api/recipient/rtips', recipient.rtip.RTipInstance, r'/api/recipient/rtips/' + uuid_regexp),
     ('/api/recipient/rtips', recipient.rtip.RTipCommentCollection, r'/api/recipient/rtips/' + uuid_regexp + r'/comments'),
     ('/api/recipient/rtips', recipient.rtip.IdentityAccessRequestsCollection, r'/api/recipient/rtips/' + uuid_regexp + r'/iars'),
     ('/api/recipient/rtips', recipient.export.ExportHandler, r'/api/recipient/rtips/' + uuid_regexp + r'/export'),
     ('/api/recipient/rtips', recipient.rtip.ReceiverFileUpload, r'/api/recipient/rtips/' + uuid_regexp + r'/rfiles'),
+    ('/api/recipient/rtips/insertion', recipient.insertion.RTipsInsertion),
+    ('/api/recipient/rtips/insertion/attachment', recipient.insertion.InsertionAttachment),
     ('/api/recipient/redactions', recipient.rtip.RTipRedactionCollection),
     ('/api/recipient/redactions', recipient.rtip.RTipRedactionCollection, r'/api/recipient/redactions/' + uuid_regexp),
     ('/api/recipient/rfiles', recipient.rtip.ReceiverFileDownload, r'/api/recipient/rfiles/' + uuid_regexp),
@@ -169,6 +179,51 @@ default_api = staticfile.StaticFileHandler
 default_regexp = re.compile(r'/([a-zA-Z0-9_\-\/\.\@]*)')
 
 
+@lru_cache(maxsize=128)
+def expand_language(lang: str):
+    parts = lang.split('_')
+    return [
+        '_'.join(parts[:i])
+        for i in range(len(parts), 0, -1)
+    ]
+
+@lru_cache(maxsize=512)
+def parse_accept_language(raw_header: str) -> List[str]:
+    """
+    Parse Accept-Language according to RFC.
+    Returns language tags ordered by preference.
+    """
+    if not raw_header:
+        return []
+
+    parsed: List[Tuple[str, float, int]] = []
+
+    for index, item in enumerate(raw_header.split(',')):
+        parts = item.strip().split(';')
+        lang = parts[0].replace('-', '_')
+
+        if not lang:
+            continue
+
+        q = 1.0
+        for param in parts[1:]:
+            param = param.strip()  # noqa: PLW2901
+            if param.startswith('q='):
+                try:
+                    q = float(param[2:])
+                except ValueError:
+                    q = 0.0
+
+        parsed.append((lang, q, index))
+
+    # Order by:
+    # 1. highest q-value
+    # 2. original order (stable)
+    parsed.sort(key=lambda x: (-x[1], x[2]))
+
+    return [lang for lang, _, _ in parsed]
+
+
 class TrieNode:
     def __init__(self):
         self.children = {}
@@ -192,7 +247,7 @@ class Trie:
             node = node.children[part]
 
         # Attach the full regexp and handler at the leaf node
-        node.descriptors.append((re.compile(regexp), handler))
+        node.descriptors.append((regexp, handler))
 
     def search(self, path):
         """
@@ -231,6 +286,7 @@ class APIResourceWrapper(Resource):
         Resource.__init__(self)
         self.registry = Trie()
         self.handler = None
+        self.static_routes = {}
 
         for prefix, handler, regexp in api_spec:
             if not hasattr(handler, '_decorated'):
@@ -241,14 +297,23 @@ class APIResourceWrapper(Resource):
                         decorators.decorate_method(handler, m)
 
             if not regexp.startswith("^"):
-                regexp = "^" + regexp
+                regexp = "^" + regexp  # noqa: PLW2901
 
             if not regexp.endswith("$"):
-                regexp += "$"
+                regexp += "$"  # noqa: PLW2901
 
-            self.registry.insert(prefix, re.compile(regexp), handler)
+            compiled = re.compile(regexp)
+            self.registry.insert(prefix, compiled, handler)
+
+            if compiled.groups == 0:
+                m = compiled.match(prefix)
+                if m is not None:
+                    self.static_routes[prefix] = (m, handler)
 
     def resolve_handler(self, path):
+        hit = self.static_routes.get(path)
+        if hit is not None:
+            return hit
         return self.registry.search(path)
 
     def should_redirect_https(self, request):
@@ -304,9 +369,7 @@ class APIResourceWrapper(Resource):
 
         if isinstance(e, NoResultFound):
             e = errors.ResourceNotFound
-        elif isinstance(e, errors.GLException):
-            pass
-        else:
+        elif not isinstance(e, errors.GLException):
             e = errors.InternalServerError('Unexpected')
             e.tid = request.tid
             e.url = request.hostname + request.path
@@ -341,8 +404,13 @@ class APIResourceWrapper(Resource):
         request.language = 'en'
         request.multilang = False
         request.finished = False
+        request.nonce = base64.b64encode(secrets.token_bytes(16))
 
-        request.client_ip = request.getClientIP()
+        client_address = request.getClientAddress()
+        if isinstance(client_address, (address.IPv4Address, address.IPv6Address)):
+            request.client_ip = client_address.host
+        else:
+            request.client_ip = None
         if isinstance(request.client_ip, bytes):
             request.client_ip = request.client_ip.decode()
 
@@ -355,30 +423,35 @@ class APIResourceWrapper(Resource):
 
         request.client_ua = request.headers.get(b'user-agent', b'')
 
-        request.client_using_mobile = re.search(b'Mobi|Android', request.client_ua, re.IGNORECASE) is not None
+        request.client_using_mobile = COMPILED_RE_MOBILE_UA.search(request.client_ua) is not None
 
         if not State.tenants[1].cache.wizard_done or \
-          request.hostname == b'127.0.0.1' or \
+          request.hostname.lower() in (b'127.0.0.1', b'localhost') or \
           (State.tenants[1].cache.hostname == '' and isIPAddress(request.hostname)):
             request.tid = 1
         else:
             request.tid = State.tenant_hostname_id_map.get(request.hostname)
 
         if request.tid == 1:
-            try:
-                match1 = re.match(b'^/t/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})(/.*)', request.path)
-                match2 = re.match(b'^/t/([0-9a-z-]+)(/.*)$', request.path)
+            with contextlib.suppress(Exception):
+                m = COMPILED_RE_TID_UUID.match(request.path)
+                if m:
+                    tid_bytes, rest = m.groups()
+                    tid = State.tenant_uuid_id_map.get(tid_bytes.decode())
+                    if tid is not None:
+                        request.tid = tid
+                        request.path = rest
+                else:
+                    m = COMPILED_RE_TID_SUB.match(request.path)
+                    if m:
+                        sub_bytes, rest = m.groups()
+                        tid = State.tenant_subdomain_id_map.get(sub_bytes.decode())
+                        if tid is not None:
+                            request.tid = tid
+                            request.path = rest
 
-                if match1 is not None:
-                    groups = match1.groups()
-                    tid = State.tenant_uuid_id_map[groups[0].decode()]
-                    request.tid, request.path = tid, groups[1]
-                elif match2 is not None:
-                    groups = match2.groups()
-                    tid = State.tenant_subdomain_id_map[groups[0].decode()]
-                    request.tid, request.path = tid, groups[1]
-            except:
-                pass
+        if request.path == b'/index.html':
+            request.path = b'/'
 
         if request.tid is None:
             # Tentative domain correction in relation to presence / absence of 'www.' prefix
@@ -447,35 +520,50 @@ class APIResourceWrapper(Resource):
         f = getattr(handler, method)
         groups = match.groups()
 
-        self.handler = handler(State, request)
+        # The instance is bound to a local: APIResourceWrapper is a single
+        # shared (isLeaf) Resource, so storing it on self would be overwritten
+        # by any concurrent in-flight request before this request's deferred
+        # callbacks run. The conclude callbacks below close over this local.
+        h = handler(State, request)
 
         request.setResponseCode(self.method_map[method])
 
-        if self.handler.root_tenant_only and \
+        if h.root_tenant_only and \
                 request.tid != 1:
             self.handle_exception(errors.ForbiddenOperation, request)
             return b''
 
-        if self.handler.root_tenant_or_management_only and \
+        if h.root_tenant_or_management_only and \
                 request.tid != 1 and \
-                  (not self.handler.session or
-                   not self.handler.session.properties.get('management_session', False)):
+                  (not h.session or
+                   not h.session.properties.get('management_session', False)):
             self.handle_exception(errors.ForbiddenOperation, request)
             return b''
 
-        if self.handler.upload_handler and method == 'post':
+        if h.upload_handler and method == 'post':
             try:
-                self.handler.process_file_upload()
+                # Enforce the same session/token and role checks that gate the
+                # decorated handler method before processing any upload body, so
+                # that unauthenticated or unauthorized requests cannot allocate
+                # and fill temporary files.
+                decorators.check_session_or_token(h)
+                decorators.check_authentication(h, h.check_roles)
+                # Enforce the DPoP proof binding (including single-use jti replay
+                # protection) before processing the upload body. Chunk retries are
+                # disabled client-side, so each chunk carries a distinct proof.
+                decorators.check_dpop(h)
+
+                h.process_file_upload()
             except Exception as e:
                 self.handle_exception(e, request)
                 return b''
 
-            if self.handler.uploaded_file is None:
+            if h.uploaded_file is None:
                 return b''
 
         @defer.inlineCallbacks
         def concludeHandlerFailure(err):
-            yield self.handler.check_execution_time()
+            yield h.check_execution_time()
             self.handle_exception(err, request)
 
             if request.finished:
@@ -490,7 +578,7 @@ class APIResourceWrapper(Resource):
 
             :param ret: A `dict`, `list`, `str`, `None` or something unexpected
             """
-            yield self.handler.check_execution_time()
+            yield h.check_execution_time()
 
             if request.finished:
                 return
@@ -507,7 +595,7 @@ class APIResourceWrapper(Resource):
 
             request.finish()
 
-        d = defer.maybeDeferred(f, self.handler, *groups).addCallbacks(concludeHandlerSuccess, concludeHandlerFailure)
+        d = defer.maybeDeferred(f, h, *groups).addCallbacks(concludeHandlerSuccess, concludeHandlerFailure)
 
         def _finish(_ret):
             request.finished = True
@@ -530,6 +618,7 @@ class APIResourceWrapper(Resource):
         request.setHeader(b"Cross-Origin-Embedder-Policy", "require-corp")
         request.setHeader(b"Cross-Origin-Opener-Policy", "same-origin")
         request.setHeader(b"Cross-Origin-Resource-Policy", "same-origin")
+        request.setHeader(b"Origin-Agent-Cluster", "?1")
 
         # Default CSP Policy with reporting of any violation
         request.setHeader(b'Content-Security-Policy',
@@ -540,10 +629,10 @@ class APIResourceWrapper(Resource):
                           b"sandbox;"
                           b"trusted-types;"
                           b"require-trusted-types-for 'script';"
-                          b"report-uri /api/report;")
+                          b"report-to csp-endpoint")
 
         # CSP Policy on the entry point
-        if request.path == b'/' or request.path == b'/index.html':
+        if request.path == b'/':
             request.setHeader(b'Content-Security-Policy',
                               b"base-uri 'none';"
                               b"connect-src 'self';"
@@ -555,26 +644,10 @@ class APIResourceWrapper(Resource):
                               b"img-src 'self';"
                               b"media-src 'self';"
                               b"script-src 'self';"
-                              b"style-src 'self';"
-                              b"trusted-types angular angular#bundler dompurify default;"
-                              b"require-trusted-types-for 'script';")
-
-            # Duplicate the above rule to get reports about any violations except for inline styles
-            request.setHeader(b'Content-Security-Policy-Report-Only',
-                              b"base-uri 'none';"
-                              b"connect-src 'self';"
-                              b"default-src 'none';"
-                              b"font-src 'self';"
-                              b"form-action 'none';"
-                              b"frame-ancestors 'none';"
-                              b"frame-src 'self';"
-                              b"img-src 'self';"
-                              b"media-src 'self';"
-                              b"script-src 'self';"
-                              b"style-src 'self' 'unsafe-inline';"
+                              b"style-src 'self' 'nonce-" + request.nonce + b"';"
                               b"trusted-types angular angular#bundler dompurify default;"
                               b"require-trusted-types-for 'script';"
-                              b"report-uri /api/report;")
+                              b"report-to csp-endpoint")
 
         # CSP Policy for the crypto worker with reporting of any violation
         elif request.path == b'/workers/crypto.worker.js':
@@ -587,7 +660,7 @@ class APIResourceWrapper(Resource):
                               b"sandbox;"
                               b"trusted-types;"
                               b"require-trusted-types-for 'script';"
-                              b"report-uri /api/report;")
+                              b"report-to csp-endpoint")
 
         # CSP Policy for the file viewer
         elif request.path.startswith(b'/viewer'):
@@ -604,32 +677,18 @@ class APIResourceWrapper(Resource):
                                   b"style-src 'self';"
                                   b"sandbox allow-scripts;"
                                   b"trusted-types;"
-                                  b"require-trusted-types-for 'script';")
-
-                # Duplicate the above rule to get reporting of violations except for inline styles
-                request.setHeader(b'Content-Security-Policy-Report-Only',
-                                  b"base-uri 'none';"
-                                  b"default-src 'none';"
-                                  b"connect-src blob:;"
-                                  b"form-action 'none';"
-                                  b"frame-ancestors 'self';"
-                                  b"img-src blob:;"
-                                  b"media-src blob:;"
-                                  b"script-src 'self';"
-                                  b"style-src 'self' 'unsafe-inline';"
-                                  b"sandbox allow-scripts;"
-                                  b"trusted-types;"
                                   b"require-trusted-types-for 'script';"
-                                  b"report-uri /api/report;")
+                                  b"report-to csp-endpoint")
 
                 request.setHeader(b"Cross-Origin-Resource-Policy", "cross-origin")
             else:
                 request.setHeader(b'Access-Control-Allow-Origin', "null")
 
+        request.setHeader(b'Reporting-Endpoints', "csp-endpoint=\"/api/report\"")
+
         # Disable features that could be used to deanonymize the user
-        microphone = False
-        if request.tid in State.tenants and getattr(State.tenants[request.tid], 'microphone', False):
-            microphone = True
+        microphone = request.tid in State.tenants and \
+                     State.tenants[request.tid].cache.get('microphone', False)
 
         # Prevent usage of the unused permissions listed in: https://developer.mozilla.org/en-US/docs/Web/API/Permissions
         request.setHeader(b'Permissions-Policy', b"accelerometer=(),"
@@ -655,12 +714,12 @@ class APIResourceWrapper(Resource):
                                                  b"screen-wake-lock=(),"
                                                  b"serial=(),"
                                                  b"speaker-selection=(),"
-                                                 b"storage-access=(),"
                                                  b"usb=(),"
                                                  b"web-share=(),"
                                                  b"xr-spatial-tracking=()")
 
-        # Prevent old browsers not supporting CSP frame-ancestors directive to includes the platform within an iframe
+        # Defense in depth against clickjacking; on modern browsers framing is
+        # already prevented by the CSP frame-ancestors 'none' directive above.
         request.setHeader(b'X-Frame-Options', b'deny')
 
         # Prevent the browsers to implement automatic mime type detection and execution.
@@ -690,41 +749,22 @@ class APIResourceWrapper(Resource):
             request.setHeader(b'X-Check-Tor', b'False')
 
     def detect_language(self, request):
-        locales = []
-
-        # Retrieve and decode the 'accept-language' header
-        accept_language = request.headers.get(b'accept-language', b'').decode()
-
-        # Get the tenant data once to avoid redundant lookups
-        tenant_cache = State.tenants.get(request.tid)
-
-        # Check if tenant exists and is cached
-        if tenant_cache:
-            enabled_languages = tenant_cache.cache.languages_enabled
-            default_language = tenant_cache.cache.default_language
-
-            for language in accept_language.split(","):
-                parts = language.strip().split(";")
-                score = 1.0  # Default score
-
-                if len(parts) > 1 and parts[1].startswith("q="):
-                    try:
-                        score = float(parts[1][2:])
-                    except (ValueError, TypeError):
-                        score = 0  # Fallback if q-value is invalid
-
-                # Append language with score if it's enabled for the tenant
-                if parts[0] in enabled_languages:
-                    locales.append((parts[0], score))
-
-            if locales:
-               # Use max() to pick the language with the highest score
-               request.language = max(locales, key=lambda pair: pair[1])[0]
-            else:
-               # Fallback to default language if no matching locale found
-                request.language = default_language
-        else:
-            # Fallback to default 'en' if tenant doesn't exist or no valid languages enabled
+        tenant = State.tenants.get(request.tid)
+        if not tenant:
             request.language = 'en'
+            return request.language
 
+        cache = tenant.cache
+
+        raw_header = request.headers.get(
+            b'accept-language', b''
+        ).decode()
+
+        for lang in parse_accept_language(raw_header):
+            for candidate in expand_language(lang):
+                if candidate in cache.languages_enabled:
+                    request.language = candidate
+                    return request.language
+
+        request.language = cache.default_language
         return request.language

@@ -1,4 +1,4 @@
-import {Component, Input, inject} from "@angular/core";
+import {Component, inject, input} from "@angular/core";
 import {ControlContainer, NgForm, FormsModule} from "@angular/forms";
 import {NodeResolver} from "@app/shared/resolvers/node.resolver";
 import {UtilsService} from "@app/shared/services/utils.service";
@@ -7,9 +7,7 @@ import {AppConfigService} from "@app/services/root/app-config.service";
 import {Constants} from "@app/shared/constants/constants";
 import {AppDataService} from "@app/app-data.service";
 import {ImageUploadDirective} from "@app/shared/directive/image-upload.directive";
-import {NgClass} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-tab1",
@@ -19,9 +17,7 @@ import {TranslatorPipe} from "@app/shared/pipes/translate";
     imports: [
     ImageUploadDirective,
     FormsModule,
-    NgClass,
-    TranslateModule,
-    TranslatorPipe
+    TranslatePipe
 ],
 })
 export class Tab1Component {
@@ -32,11 +28,11 @@ export class Tab1Component {
   private utilsService = inject(UtilsService);
 
   protected readonly Constants = Constants;
-  @Input() contentForm: NgForm;
+  readonly contentForm = input.required<NgForm>();
 
   updateNode() {
-    this.utilsService.update(this.nodeResolver.dataModel).subscribe(_ => {
-      this.appConfigService.reinit(false);
+    this.utilsService.update(this.nodeResolver.dataModel).subscribe(() => {
+      this.appConfigService.reinit();
       this.utilsService.reloadComponent();
     });
   }

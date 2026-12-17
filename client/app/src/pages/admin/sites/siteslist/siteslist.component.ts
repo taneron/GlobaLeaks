@@ -1,22 +1,22 @@
-import {Component, Input, inject} from "@angular/core";
+import {Component, inject, input, output} from "@angular/core";
 import {AppDataService} from "@app/app-data.service";
 import {DeleteConfirmationComponent} from "@app/shared/modals/delete-confirmation/delete-confirmation.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {HttpService} from "@app/shared/services/http.service";
 import {UtilsService} from "@app/shared/services/utils.service";
-import {NgForm, FormsModule} from "@angular/forms";
+import {FormsModule} from "@angular/forms";
+import {ListItemComponent} from "@app/shared/components/list-item/list-item.component";
 import {NodeResolver} from "@app/shared/resolvers/node.resolver";
 import {tenantResolverModel} from "@app/models/resolvers/tenant-resolver-model";
 import {Observable} from "rxjs";
 import {DatePipe} from "@angular/common";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-siteslist",
     templateUrl: "./siteslist.component.html",
     standalone: true,
-    imports: [FormsModule, DatePipe, TranslatorPipe, TranslateModule]
+    imports: [FormsModule, DatePipe, TranslatePipe, ListItemComponent]
 })
 export class SiteslistComponent {
   protected nodeResolver = inject(NodeResolver);
@@ -25,65 +25,56 @@ export class SiteslistComponent {
   private httpService = inject(HttpService);
   private utilsService = inject(UtilsService);
 
-  @Input() editTenant: NgForm;
-  @Input() tenant: tenantResolverModel;
-  @Input() tenants: tenantResolverModel[];
-  @Input() index: number;
+  readonly tenant = input.required<tenantResolverModel>();
+  readonly tenants = input<tenantResolverModel[]>();
+  readonly index = input<number>();
+  readonly deleted = output<number>();
   editing = false;
 
   toggleActivation(event: Event): void {
     event.stopPropagation();
-    this.tenant.active = !this.tenant.active;
+    this.tenant().active = !this.tenant().active;
 
-    const url = "api/admin/tenants/" + this.tenant.id;
-    this.httpService.requestUpdateTenant(url, this.tenant).subscribe(_ => {
-    });
+    const url = "api/admin/tenants/" + this.tenant().id;
+    this.httpService.requestUpdateTenant(url, this.tenant()).subscribe();
   }
 
   isRemovableTenant(): boolean {
-    return this.tenant.id !== 1;
+    return this.tenant().id !== 1;
   }
 
   saveTenant() {
-    const url = "api/admin/tenants/" + this.tenant.id;
-    this.httpService.requestUpdateTenant(url, this.tenant).subscribe(_ => {
-    });
+    const url = "api/admin/tenants/" + this.tenant().id;
+    this.httpService.requestUpdateTenant(url, this.tenant()).subscribe();
   }
 
-  deleteTenant(event: Event, tenant: tenantResolverModel) {
-    event.stopPropagation();
-    this.openConfirmableModalDialog(tenant, "").subscribe(_ => {
-    });
+  deleteTenant(tenant: tenantResolverModel) {
+    this.openConfirmableModalDialog(tenant, "").subscribe();
   }
 
   configureTenant($event: Event, tid: number): void {
     $event.stopPropagation();
 
     this.httpService.requestTenantSwitch("api/auth/tenantauthswitch/" + tid).subscribe(res => {
-      window.open(res.redirect);
+      window.open(res.redirect, "_blank", "noopener");
     });
   }
 
   openConfirmableModalDialog(arg: tenantResolverModel, scope: any): Observable<string> {
     scope = !scope ? this : scope;
-    return new Observable((observer) => {
+    return new Observable(() => {
       const modalRef = this.modalService.open(DeleteConfirmationComponent, {backdrop: 'static', keyboard: false});
       modalRef.componentInstance.arg = arg;
       modalRef.componentInstance.scope = scope;
       modalRef.componentInstance.confirmFunction = () => {
-        observer.complete()
-        const url = "api/admin/tenants/" + arg.id;
-        return this.httpService.requestDeleteTenant(url).subscribe(_ => {
-          this.utilsService.deleteResource(this.tenants, arg);
+        return this.utilsService.deleteWithConfirmation("api/admin/tenants/" + arg.id).subscribe(() => {
+          this.deleted.emit(this.tenant().id);
         });
       };
     });
   }
 
-  toggleEditing(event: Event): void {
-    event.stopPropagation();
-    if (this.tenant.id !== 1) {
-      this.editing = !this.editing;
-    }
+  viewTenant(tenant: tenantResolverModel) {
+    window.open(`/t/${tenant.uuid}/#/`, "_blank", "noopener");
   }
 }

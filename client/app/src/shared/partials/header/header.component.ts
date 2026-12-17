@@ -3,14 +3,13 @@ import {AppConfigService} from "@app/services/root/app-config.service";
 import {AppDataService} from "@app/app-data.service";
 
 import {UserComponent} from "./template/user/user.component";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
-    selector: "views-header",
+    selector: "src-header",
     templateUrl: "./header.component.html",
     standalone: true,
-    imports: [UserComponent, TranslateModule, TranslatorPipe]
+    imports: [UserComponent, TranslatePipe]
 })
 export class HeaderComponent {
   appConfig = inject(AppConfigService);

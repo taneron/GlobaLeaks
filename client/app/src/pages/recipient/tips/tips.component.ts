@@ -1,54 +1,44 @@
 import {Component, HostListener, OnInit, inject} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {AppConfigService} from "@app/services/root/app-config.service";
-import {NgbDate, NgbModal, NgbPagination, NgbPaginationPrevious, NgbPaginationNext, NgbPaginationFirst, NgbPaginationLast, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
+import {NgbDate, NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {AppDataService} from "@app/app-data.service";
-import {GrantAccessComponent} from "@app/shared/modals/grant-access/grant-access.component";
-import {RevokeAccessComponent} from "@app/shared/modals/revoke-access/revoke-access.component";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
 import {RTipsResolver} from "@app/shared/resolvers/r-tips-resolver.service";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {TranslateService} from "@ngx-translate/core";
 import {IDropdownSettings, NgMultiSelectDropDownModule} from "ng-multiselect-dropdown";
-import {filter, orderBy} from "lodash-es";
 import {TokenResource} from "@app/shared/services/token-resource.service";
 import {Router, RouterLink} from "@angular/router";
 import {rtipResolverModel} from "@app/models/resolvers/rtips-resolver-model";
-import {Receiver} from "@app/models/receiver/receiver-tip-data";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
-import {HttpService} from "@app/shared/services/http.service";
-import {Observable, from, switchMap} from "rxjs";
-import {HttpClient, HttpResponse} from "@angular/common/http";
-import {formatDate, NgClass, SlicePipe, DatePipe} from "@angular/common";
+import {concatMap, delay, from, tap} from "rxjs";
+import {formatDate, DatePipe} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {DateRangeSelectorComponent} from "@app/shared/components/date-selector/date-selector.component";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
-import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
+import {PaginatedInterfaceComponent} from "@app/shared/components/paginated-interface/paginated-interface.component";
+import {InsertReportComponent} from "@app/shared/modals/insert-report/insert-report.component";
 
 @Component({
     selector: "src-tips",
     templateUrl: "./tips.component.html",
     standalone: true,
-    imports: [RouterLink, FormsModule, NgClass, NgMultiSelectDropDownModule, DateRangeSelectorComponent, NgbPagination, NgbPaginationPrevious, NgbPaginationNext, NgbPaginationFirst, NgbPaginationLast, NgbTooltipModule, SlicePipe, DatePipe, TranslatorPipe, OrderByPipe]
+    imports: [TranslatePipe, DatePipe, FormsModule, NgMultiSelectDropDownModule, DateRangeSelectorComponent, NgbTooltipModule, PaginatedInterfaceComponent, RouterLink]
 })
 export class TipsComponent implements OnInit {
-  private http = inject(HttpClient);
   protected authenticationService = inject(AuthenticationService);
-  protected httpService = inject(HttpService);
   private appConfigServices = inject(AppConfigService);
   private router = inject(Router);
   protected RTips = inject(RTipsResolver);
-  protected preference = inject(PreferenceResolver);
+  protected preferencesService = inject(PreferenceResolver);
   private modalService = inject(NgbModal);
   protected utils = inject(UtilsService);
   protected appDataService = inject(AppDataService);
   private translateService = inject(TranslateService);
   private tokenResourceService = inject(TokenResource);
 
-  search: string | undefined;
   selectedTips: string[] = [];
   filteredTips: rtipResolverModel[];
-  currentPage: number = 1;
-  itemsPerPage: number = 20;
   reportDateFilter: [number, number] | null = null;
   updateDateFilter: [number, number] | null = null;
   expiryDateFilter: [number, number] | null = null;
@@ -61,16 +51,16 @@ export class TipsComponent implements OnInit {
   dropdownContextData: { id: number; label: string; }[] = [];
   dropdownScoreModel: { id: number; label: string; }[] = [];
   dropdownScoreData: { id: number; label: string; }[] = [];
-  sortKey: string = "creation_date";
-  sortReverse: boolean = true;
-  channelDropdownVisible: boolean = false;
-  statusDropdownVisible: boolean = false;
-  scoreDropdownVisible: boolean = false;
+  sortKey: keyof rtipResolverModel = 'creation_date';
+  sortReverse = true;
+  channelDropdownVisible = false;
+  statusDropdownVisible = false;
+  scoreDropdownVisible = false;
   index: number;
   date: { year: number; month: number };
-  reportDatePicker: boolean = false;
-  lastUpdatePicker: boolean = false;
-  expirationDatePicker: boolean = false;
+  reportDatePicker = false;
+  lastUpdatePicker = false;
+  expirationDatePicker = false;
   dropdownSettings: IDropdownSettings = {
     idField: "id",
     textField: "label",
@@ -86,7 +76,11 @@ export class TipsComponent implements OnInit {
       this.router.navigate(["/recipient/home"]).then();
     } else {
       this.filteredTips = this.RTips.dataModel;
-      this.processTips();
+      // Reports may reference contexts that are hidden from the public listing;
+      // resolve any missing ones so their metadata is available for display.
+      this.appConfigServices.loadContexts(this.RTips.dataModel.map(tip => tip.context_id)).subscribe(() => {
+        this.processTips();
+      });
     }
   }
 
@@ -103,99 +97,31 @@ export class TipsComponent implements OnInit {
     this.selectedTips = [];
   }
 
-  openGrantAccessModal(): void {
-    this.utils.runUserOperation("get_users_names", {}, false).subscribe({
-      next: response => {
-        const names = response as Record<string, string>;
-        const selectableRecipients: Receiver[] = [];
-        this.appDataService.public.receivers.forEach(async (receiver: Receiver) => {
-          if (receiver.id !== this.authenticationService.session.user_id) {
-            receiver.name = names[receiver.id];
-            selectableRecipients.push(receiver);
-          }
-        });
-        const modalRef = this.modalService.open(GrantAccessComponent, {backdrop: 'static', keyboard: false});
-        modalRef.componentInstance.selectableRecipients = selectableRecipients;
-        modalRef.componentInstance.confirmFun = (receiver_id: Receiver) => {
-          const req = {
-            operation: "grant",
-            args: {
-              rtips: this.selectedTips,
-              receiver: receiver_id.id
-            },
-          };
-          this.utils.runOperation("api/recipient/operations", req.operation, req.args, true)
-            .subscribe(() => {
-              this.reload();
-            });
-        };
-        modalRef.componentInstance.cancelFun = null;
-      }
-    });
-  }
-
-  openRevokeAccessModal() {
-    this.utils.runUserOperation("get_users_names", {}, false).subscribe(
-      {
-        next: response => {
-          const names = response as Record<string, string>;
-          const selectableRecipients: Receiver[] = [];
-          this.appDataService.public.receivers.forEach(async (receiver: Receiver) => {
-            if (receiver.id !== this.authenticationService.session.user_id) {
-              receiver.name = names[receiver.id];
-              selectableRecipients.push(receiver);
-            }
-          });
-          const modalRef = this.modalService.open(RevokeAccessComponent, {backdrop: 'static', keyboard: false});
-          modalRef.componentInstance.selectableRecipients = selectableRecipients;
-          modalRef.componentInstance.confirmFun = (receiver_id: Receiver) => {
-            const req = {
-              operation: "revoke",
-              args: {
-                rtips: this.selectedTips,
-                receiver: receiver_id.id
-              },
-            };
-            this.utils.runOperation("api/recipient/operations", req.operation, req.args, true)
-              .subscribe(() => {
-                this.reload();
-              });
-          };
-          modalRef.componentInstance.cancelFun = null;
-        }
-      }
-    );
-  }
-
   exportTips() {
-    const selectedTips = this.selectedTips.slice();
+    const selectedTips = [...this.selectedTips];
+    this.appDataService.updateShowLoadingPanel(true);
 
-    return from(this.tokenResourceService.getWithProofOfWork()).pipe(
-      switchMap((token: any) => {
-        return new Observable<void>((observer) => {
-          let count = 0;
-
-          const exportOneTip = (tipId: string) => {
-            const url = `api/recipient/rtips/${tipId}/export?token=${token.id}:${token.answer}`;
-            const newWindow = window.open(url);
-
-            if (newWindow) {
-              newWindow.onload = () => {
-                count++;
-                if (count === selectedTips.length) {
-                  observer.complete();
-                }
-              };
-            }
-          };
-
-          for (let i = 0; i < selectedTips.length; i++) {
-            exportOneTip(selectedTips[i]);
-          }
+    from(selectedTips)
+      .pipe(
+        concatMap((tipId: string) =>
+          from(this.tokenResourceService.getWithProofOfWork()).pipe(
+            tap((token: any) => {
+              const url = `api/recipient/rtips/${tipId}/export?token=${token.id}:${token.answer}`;
+              window.open(url);
+            }),
+	    delay(500)
+          )
+        )
+      )
+      .subscribe({
+        error: (error) => {
+          console.error("Export failed", error);
           this.appDataService.updateShowLoadingPanel(false);
-        });
-      })
-    ).subscribe();
+        },
+        complete: () => {
+          this.appDataService.updateShowLoadingPanel(false);
+        }
+      });
   }
 
   reload() {
@@ -215,13 +141,42 @@ export class TipsComponent implements OnInit {
     return this.selectedTips.indexOf(id) !== -1;
   }
 
-  actAsWhistleblower() {
-    this.http.get('/api/auth/operatorauthswitch', { observe: 'response' }).subscribe(
-      (response: HttpResponse<any>) => {
-        if (response.status === 200) {
-          window.open(window.location.origin + response.body.redirect);
-        }
-      },
+  // The report opens from the link of its row, and from anywhere else on the
+  // row with a click or with Enter, except on the controls the row holds: the
+  // selection box keeps the click for itself and leaves Enter to the row
+  openTip(event: Event, tip: rtipResolverModel): void {
+    const controls = event instanceof KeyboardEvent ? 'a, button' : 'a, button, input';
+
+    if (tip.accessible && !(event.target as HTMLElement).closest(controls)) {
+      this.utils.go('/reports/' + tip.id);
+    }
+  }
+
+  sortBy(key: keyof rtipResolverModel): void {
+    this.sortKey = key;
+    this.sortReverse = !this.sortReverse;
+  }
+
+  ariaSort(key: keyof rtipResolverModel): string {
+    if (this.sortKey !== key) {
+      return 'none';
+    }
+
+    return this.sortReverse ? 'descending' : 'ascending';
+  }
+
+  // The report is entered on the site itself: the channel it is filed on is
+  // chosen in the modal, which composes the questionnaire of that channel
+  enterReport() {
+    const modalRef = this.modalService.open(InsertReportComponent, {
+      size: 'xl',
+      backdrop: 'static',
+      keyboard: false
+    });
+    modalRef.componentInstance.title = "Enter a report";
+    modalRef.result.then(
+      () => this.reload(),
+      () => {}
     );
   }
 
@@ -230,7 +185,7 @@ export class TipsComponent implements OnInit {
 
     for (const tip of this.RTips.dataModel) {
       tip.context = this.appDataService.contexts_by_id[tip.context_id];
-      tip.context_name = tip.context.name;
+      tip.context_name = tip.context?.name ?? '';
       tip.submissionStatusStr = this.utils.getSubmissionStatusText(tip.status, tip.substatus, this.appDataService.submissionStatuses);
       if (!uniqueKeys.includes(tip.submissionStatusStr)) {
         uniqueKeys.push(tip.submissionStatusStr);
@@ -264,20 +219,18 @@ export class TipsComponent implements OnInit {
 
   onChanged(model: { id: number; label: string; }[], type: string) {
     this.processTips();
-    if (model.length > 0 && type === "Score") {
+    if (model.length > 0) {
       this.dropdownContextModel = [];
       this.dropdownStatusModel = [];
-      this.dropdownScoreModel = model;
-    }
-    if (model.length > 0 && type === "Status") {
-      this.dropdownContextModel = [];
       this.dropdownScoreModel = [];
-      this.dropdownStatusModel = model;
-    }
-    if (model.length > 0 && type === "Context") {
-      this.dropdownStatusModel = [];
-      this.dropdownScoreModel = [];
-      this.dropdownContextModel = model;
+
+      if (type === "Score") {
+        this.dropdownScoreModel = model;
+      } else if (type === "Status") {
+        this.dropdownStatusModel = model;
+      } else if (type === "Context") {
+        this.dropdownContextModel = model;
+      }
     }
     this.applyFilter();
   }
@@ -286,45 +239,28 @@ export class TipsComponent implements OnInit {
     return filter.length > 0;
   };
 
-  toggleChannelDropdown() {
-    this.channelDropdownVisible = !this.channelDropdownVisible;
+  resetFiltersStatus() {
+    this.channelDropdownVisible = false;
     this.statusDropdownVisible = false;
     this.scoreDropdownVisible = false;
     this.reportDatePicker = false;
     this.lastUpdatePicker = false;
     this.expirationDatePicker = false;
+  }
+
+  toggleChannelDropdown() {
+    this.resetFiltersStatus();
+    this.channelDropdownVisible = !this.channelDropdownVisible;
   }
 
   toggleStatusDropdown() {
+    this.resetFiltersStatus();
     this.statusDropdownVisible = !this.statusDropdownVisible;
-    this.channelDropdownVisible = false;
-    this.scoreDropdownVisible = false;
-    this.reportDatePicker = false;
-    this.lastUpdatePicker = false;
-    this.expirationDatePicker = false;
   }
 
   toggleScoreDropdown() {
+    this.resetFiltersStatus();
     this.scoreDropdownVisible = !this.scoreDropdownVisible;
-    this.channelDropdownVisible = false;
-    this.statusDropdownVisible = false;
-    this.reportDatePicker = false;
-    this.lastUpdatePicker = false;
-    this.expirationDatePicker = false;
-  }
-
-  onSearchChange(search: string | number | undefined) {
-    search = String(search);
-
-    if (typeof search !== "undefined") {
-      this.currentPage = 1;
-      this.filteredTips = this.RTips.dataModel;
-      this.processTips();
-
-      this.filteredTips = orderBy(filter(this.filteredTips, (tip) => {
-        return this.utils.searchInObject(tip, search);
-      }), "update_date");
-    }
   }
 
   orderbyCast(data: rtipResolverModel[]): rtipResolverModel[] {
@@ -400,7 +336,7 @@ export class TipsComponent implements OnInit {
   }
 
   exportToCsv(): void {
-    this.utils.generateCSV(JSON.stringify(this.getDataCsv()), 'reports',this.getDataCsvHeaders());
+    this.utils.generateCSV('reports', this.getDataCsv());
   }
 
   getDataCsv(): any[] {
@@ -409,7 +345,6 @@ export class TipsComponent implements OnInit {
       id: tip.id,
       progressive: tip.progressive,
       important: tip.important,
-      reportStatus: this.utils.isDatePassed(tip.reminder_date),
       context_name: tip.context_name,
       label: tip.label,
       status: tip.submissionStatusStr,
@@ -417,9 +352,7 @@ export class TipsComponent implements OnInit {
       update_date: formatDate(tip.update_date, 'dd-MM-yyyy HH:mm', 'en-US'),
       expiration_date: formatDate(tip.expiration_date, 'dd-MM-yyyy HH:mm', 'en-US'),
       last_access: formatDate(tip.last_access, 'dd-MM-yyyy HH:mm', 'en-US'),
-      comment_count: tip.comment_count,
-      file_count: tip.file_count,
-      subscription: tip.subscription === 0 ? 'Non sottoscritta' : tip.subscription === 1 ? 'Sottoscritta' : 'Sottoscritta successivamente',
+      subscription: tip.subscription === 0 ? 'Not subscribed' : tip.subscription === 1 ? 'Subscribed' : 'Sottoscritta successivamente',
       receiver_count: tip.receiver_count
     }));
   }
@@ -437,8 +370,6 @@ export class TipsComponent implements OnInit {
       'Last Update',
       'Expiration date',
       'Last Access',
-      'Number of Comments',
-      'Number of Files',
       'Subscription',
       'Number of Recipients'
     ].map(header => header ? this.translateService.instant(header) : '');

@@ -15,13 +15,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2014-2015,2017-2022\n"
-"Language-Team: Bulgarian (http://app.transifex.com/otf/globaleaks/language/bg/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Bulgarian <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/bg/>\n"
+"Language: bg\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: bg\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -46,14 +49,12 @@ msgid "Access requested"
 msgstr "Поискан е достъп"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "До длъжностното лице по защита на данните е изпратена заявка за достъп до самоличността на подаващия сигнал"
 
 msgid "Account recovery key"
 msgstr "Код за възстановяване на акаунт"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Действия"
@@ -100,16 +101,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Разрешаване на получателите да изтриват сигнали"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Разрешаване на подателя на сигнал да добавя прикачени файлове към сигнала"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Разрешаване на подателя на сигнал да пише коментари"
 
 msgid "Allow users to sign up"
 msgstr "Позволяване на потребителите да се регистрират"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Разрешаване на подателите на сигнали да избират получателите си"
 
 msgid "Allowed IP addresses"
@@ -169,7 +170,7 @@ msgstr "Разрешение"
 msgid "Authorize"
 msgstr "Одобряване"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Разрешаване на достъп до самоличността на подалия сигнал"
 
 msgid "Authorized"
@@ -332,7 +333,7 @@ msgstr "Отхвърлена"
 msgid "Deny"
 msgstr "Отказ"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Отказване на достъп до самоличността на подалия сигнал"
 
 msgid "Description"
@@ -455,6 +456,9 @@ msgstr "Активирано"
 msgid "Enter a name for the copy"
 msgstr "Въведете име за копието"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Въведете кода за двустепенно удостоверяване"
 
@@ -521,7 +525,7 @@ msgstr ""
 msgid "Footer"
 msgstr "Долен колонтитул"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -576,7 +580,7 @@ msgstr "Предоставяне на достъп"
 msgid "Group of questions"
 msgstr "Група от въпроси"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Вече сте подали сигнал? Въведете разписката (кода) си"
 
 msgid "Hidden"
@@ -591,6 +595,7 @@ msgstr "Високо"
 msgid "Hint"
 msgstr "Подсказване"
 
+#, fuzzy
 msgid "Home"
 msgstr "Начало"
 
@@ -702,6 +707,9 @@ msgstr "Разрешаване на достъп до платформата б�
 
 msgid "License"
 msgstr "Лиценз"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Регистриране на достъпа на вътрешни потребители"
@@ -854,6 +862,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Един или повече получатели не са изпълнили първоначалното си влизане. Това означава, че те няма да получават сигнали."
 
+msgid "Open"
+msgstr "Отваряне"
+
 msgid "Opened"
 msgstr "Отворено"
 
@@ -950,7 +961,7 @@ msgstr "Група въпроси"
 msgid "Question templates"
 msgstr "Шаблони за въпроси"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Задаване на въпрос за привличане на възможни податели на сигнали"
 
 msgid "Questionnaire"
@@ -964,6 +975,9 @@ msgstr "Въпросници"
 
 msgid "Questions"
 msgstr "Въпроси"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "Получатели"
@@ -1001,7 +1015,7 @@ msgstr "Регулярен израз"
 msgid "Regular expression validator"
 msgstr "Валидатор на регулярни изрази"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Запомнете разписката (кода) си за този сигнал"
 
 msgid "Reminder date"
@@ -1031,7 +1045,7 @@ msgstr "Статуси на сигналите"
 msgid "Reports"
 msgstr "Сигнали"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Заявка за достъп до самоличността на подалия сигнал"
 
 msgid "Request date"
@@ -1076,7 +1090,7 @@ msgstr "Ресурсът не е открит"
 msgid "Restrict access to specific IP addresses"
 msgstr "Ограничаване на достъпа до определени IP адреси"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1250,7 +1264,13 @@ msgstr "Подаването е дезактивирано"
 msgid "Submit"
 msgstr "Подаване"
 
+msgid "Submit a report"
+msgstr "Картотекиране на сигнал"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1324,10 +1344,13 @@ msgid ""
 "deselected:"
 msgstr "Посочените по-долу получатели ще получат сигнала Ви. Не успяхме да отменим избора им:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Следващата процедура „стъпка по стъпка“ Ви напътства при създаването на платформата Ви за подаване на сигнали."
+msgstr ""
+"Следващата процедура „стъпка по стъпка“ Ви напътства при създаването на "
+"платформата Ви за подаване на сигнали."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1360,7 +1383,7 @@ msgstr "Въведеният код за възстановяване е нев�
 msgid "The provided reset token is invalid or expired."
 msgstr "Предоставеният маркер за възстановяване е невалиден или изтекъл."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Тази разписка (код) е невалидна или подаденият сигнал е изтекъл."
 
 msgid "The specified input is not valid."
@@ -1384,10 +1407,10 @@ msgstr "Потребителят ще бъде принуден да смени 
 msgid "The validation link is either incorrect or has expired."
 msgstr "Линкът за проверка е грешен или изтекъл."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Подалият сигнал вече е прочел последната актуализация"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Подалият сигнал още не е прочел последната актуализация"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1474,8 +1497,8 @@ msgid "Use as default"
 msgstr "Използване по подразбиране"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Използвайте 16-цифрената разписка (код), за да влезете. Тя ще Ви позволи да преглеждате съобщенията, които Ви изпращаме, и да добавяте информация."
 
 msgid "Use the first site for administrative purposes only"
@@ -1526,12 +1549,18 @@ msgstr "Изчаква се качването на файла или файло
 msgid "Warning"
 msgstr "Предупреждение"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Препоръчваме Ви да изберете тази опция, ако желаете да защитите данните от изгубване, в случай че получателите изгубят паролите си. От друга страна, не Ви съветваме да използвате тази функция, ако искате да настроите система, при която само получателите могат да осъществяват достъп до подадените сигнали."
+msgstr ""
+"Препоръчваме Ви да изберете тази опция, ако желаете да защитите данните от "
+"изгубване, в случай че получателите изгубят паролите си. От друга страна, не "
+"Ви съветваме да използвате тази функция, ако искате да настроите система, "
+"при която само получателите могат да осъществяват достъп до подадените "
+"сигнали."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1549,10 +1578,10 @@ msgstr "Слаба"
 msgid "Welcome!"
 msgstr "Добре дошли!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Подател на сигнал"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Последен достъп от подалия сигнал"
 
 msgid "Whistleblowing Policy"
@@ -1572,7 +1601,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Свързвате се със сървъра по неанонимен начин, а този сървър поддържа само подаване на анонимни сигнали"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1598,6 +1627,7 @@ msgstr "Новият Ви имейл адрес е проверен."
 msgid "Your report was successful."
 msgstr "Успешно подадохте сигнала си."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Платформата Ви за подаване на сигнали е почти готова!"
 
@@ -1621,9 +1651,6 @@ msgstr "моля, въведете само цифри."
 
 msgid "seconds"
 msgstr "секунди"
-
-msgid "File a report"
-msgstr "Картотекиране на сигнал"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1740,6 +1767,7 @@ msgstr "С уважение,"
 msgid "Account activation"
 msgstr "Активиране на акаунта"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Платформата Ви за подаване на сигнали вече е достъпна на:"
 
@@ -1754,22 +1782,6 @@ msgstr "Платформата ще се изтрие автоматично н�
 
 msgid "Access instructions"
 msgstr "Инструкции за достъп"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Броят на наскоро засечените дейности изглежда необичайно голям."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Това може да е знак за атака (например някой залива сървъра Ви с фиктивна информация) или просто рязко нарастване на използването поради повишена видимост на проекта."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Проучете въпроса, за да определите дали има основателна причина за притеснение."
-
-msgid "The activities with unusual stats are:"
-msgstr "Дейностите с необичайна статистика са:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1790,14 +1802,6 @@ msgid ""
 msgstr "Технологията на GlobaLeaks включва компонент за проверка на статуса на сървъра. Този компонент Ви уведомява, ако трябва да обърнете внимание на нещо."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "За повече информация влезте в административния интерфейс и разгледайте разделите „Системна статистика“ и „Аномалии“."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Открита е аномалия в {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Този имейл Ви информира, че PGP ключът на следните потребители ще изтече или вече е изтекъл:"
@@ -1810,6 +1814,7 @@ msgstr "Без валиден PGP ключ системата не може да
 msgid "PGP key expiration alert"
 msgstr "Предупреждение за изтичащ PGP ключ"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Регистриран е нов сайт за подаване на сигнали."
 
@@ -1825,6 +1830,7 @@ msgstr "Име: {Name}"
 msgid "Email: {Email}"
 msgstr "Имейл: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Новият сайт за подаване на сигнали е регистриран"
 
@@ -1862,6 +1868,7 @@ msgstr "От: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Дата: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "От: Подател на сигнал"
 
@@ -1903,42 +1910,48 @@ msgstr "Системата ще продължи да опитва."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Неуспешно подновяване на сертификат за HTTPS"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "С този имейл Ви уведомяваме, че длъжностното лице по защита на данните Ви е разрешило достъп до самоличността на подателя на сигнал № {TipNum}."
+msgstr ""
+"С този имейл Ви уведомяваме, че длъжностното лице по защита на данните Ви е "
+"разрешило достъп до самоличността на подателя на сигнал № {TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "Можете да осъществите достъп до сигнала на:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Достъпът до самоличността на подателя на сигнал е разрешен"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "С този имейл Ви уведомяваме, че длъжностното лице по защита на данните Ви е отказало достъп до самоличността на подателя на сигнал № {TipNum}."
+msgstr ""
+"С този имейл Ви уведомяваме, че длъжностното лице по защита на данните Ви е "
+"отказало достъп до самоличността на подателя на сигнал № {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Достъпът до самоличността на подателя на сигнал е отказан"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "С този имейл Ви уведомяваме, че един от получателите изисква достъп до самоличността на подателя на сигнал № {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "Можете да осъществите достъп до заявката на:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Нова заявка за достъп до самоличността на подател на сигнал"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "С този имейл Ви уведомяваме, че подателят на сигнал № {TipNum} е предоставил данни за самоличността си."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Подателят на сигнал е предоставил данни за самоличността си"
 
 msgid ""
@@ -2042,3 +2055,6 @@ msgstr "Роля: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Парола: {Password}"
+
+msgid "Reset password"
+msgstr "Задаване на парола"

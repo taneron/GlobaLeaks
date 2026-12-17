@@ -13,13 +13,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Tajik (http://app.transifex.com/otf/globaleaks/language/tg/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Tajik <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/tg/>\n"
+"Language: tg\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: tg\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -44,14 +47,12 @@ msgid "Access requested"
 msgstr "Дастрасӣ дархост шуд"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Дастрасӣ ба шахсияти хабардиҳанда аз муҳофиз дархост шудааст."
 
 msgid "Account recovery key"
 msgstr "Калид барои барқарорсозии аккаунт"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Фаъолиятҳо"
@@ -98,16 +99,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Ба гиранда иҷозаи пок кардани гузоришро додан"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Ба хабардиҳанда иҷозаи илова кардани замима ба гузориш додан"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Ба хабардиҳанда иҷозаи навиштани шарҳҳоро додан"
 
 msgid "Allow users to sign up"
 msgstr "Ба корбарон иҷозаи сабти ном шуданро додан"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Ба хабардиҳандагон иҷозаи интихоби гирандагони худро додан"
 
 msgid "Allowed IP addresses"
@@ -167,7 +168,7 @@ msgstr "Иҷозатнома"
 msgid "Authorize"
 msgstr "Иҷозат додан"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Иҷозат додани дастрасӣ ба шахсияти хабардиҳанда"
 
 msgid "Authorized"
@@ -330,7 +331,7 @@ msgstr "Рад карда шуд"
 msgid "Deny"
 msgstr "Рад кардан"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Рад кардани дастрасӣ ба шахсияти хабардиҳанда "
 
 msgid "Description"
@@ -453,6 +454,9 @@ msgstr "Фаъол шуда"
 msgid "Enter a name for the copy"
 msgstr "Барои нусха ном ворид кунед"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Рамзи тасдиқи шахсияти ду омиларо ворид кардан"
 
@@ -519,7 +523,7 @@ msgstr ""
 msgid "Footer"
 msgstr "Поварақ"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -574,7 +578,7 @@ msgstr "Дастрасӣ додан"
 msgid "Group of questions"
 msgstr "Гурӯҳи саволҳо"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Оё шумо аллакай гузориш пешниҳод кардаед? Расиди худро ворид кунед."
 
 msgid "Hidden"
@@ -589,6 +593,7 @@ msgstr "Баланд"
 msgid "Hint"
 msgstr "Ишора"
 
+#, fuzzy
 msgid "Home"
 msgstr "Асосӣ"
 
@@ -700,6 +705,9 @@ msgstr "Барномаро бидуни Tor дастрас кардан "
 
 msgid "License"
 msgstr "Иҷозатнома"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Дастрасии корбарони дохилӣ ба номгӯ"
@@ -852,6 +860,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Як ва ё зиёда гирандагон то ҳол бор ҳам амалиёти воридшавиро иҷро накардаанд. Ин маънои онро дорад, ки онҳо гузоришҳоро қабул намекунанд."
 
+msgid "Open"
+msgstr "Кушода"
+
 msgid "Opened"
 msgstr "Кушода шуд"
 
@@ -948,7 +959,7 @@ msgstr "Гурӯҳи савол"
 msgid "Question templates"
 msgstr "Намунаҳои саволҳо"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Савол барои дархост кардани хабардиҳандагони эҳтимолӣ"
 
 msgid "Questionnaire"
@@ -962,6 +973,9 @@ msgstr "Саволномаҳо"
 
 msgid "Questions"
 msgstr "Саволҳо"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -999,7 +1013,7 @@ msgstr "Regular expression"
 msgid "Regular expression validator"
 msgstr "\"Василаи санҷиши ифодаи муқаррарӣ"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Расиди худро барои ин гузориш дар ёд доред."
 
 msgid "Reminder date"
@@ -1029,7 +1043,7 @@ msgstr "Ҳолатҳоро гузориш додан"
 msgid "Reports"
 msgstr "Гузоришҳо"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Дархости дастрасӣ ба шахсияти хабардиҳанда "
 
 msgid "Request date"
@@ -1074,7 +1088,7 @@ msgstr "Манбаъ дарёфт нашуд"
 msgid "Restrict access to specific IP addresses"
 msgstr "Дастрасӣ ба IP суроғаҳои муайянро маҳдуд кардан"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1248,7 +1262,13 @@ msgstr "Ирсолҳо ғайрифаъол карда шуд"
 msgid "Submit"
 msgstr "Ирсол кардан"
 
+msgid "Submit a report"
+msgstr "Таҳияи гузориш"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1322,10 +1342,13 @@ msgid ""
 "deselected:"
 msgstr "Гирандагони зерин гузориши шуморо қабул мекунанд ва интихоб лағв карда намешавад:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Тартиби зина ба зинаи зерин ба шумо дар эҷоди барномаи хабаррасонии худ роҳнамоӣ мекунад."
+msgstr ""
+"Тартиби зина ба зинаи зерин ба шумо дар эҷоди барномаи хабаррасонии худ "
+"роҳнамоӣ мекунад."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1358,7 +1381,7 @@ msgstr "Калиди барқароркунии пешниҳодшуда беэ�
 msgid "The provided reset token is invalid or expired."
 msgstr "Нишони барқароркунии пешниҳодшуда беэътибор аст ё мӯҳлати он гузаштааст."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Расид беэътибор аст ё мӯҳлати эътибори гузориш гузаштааст. "
 
 msgid "The specified input is not valid."
@@ -1382,10 +1405,10 @@ msgstr "Ҳангоми воридшавии навбатӣ корбар маҷб
 msgid "The validation link is either incorrect or has expired."
 msgstr "Пайванди тасдиқкунанда нодуруст аст ё мӯҳлати нигоҳдориаш тамом шудааст."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Ифшогар аллакай хабари охиринро хондааст."
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Ифшогар аллакай хабари охиринро нахондааст."
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1472,8 +1495,8 @@ msgid "Use as default"
 msgstr "Ҳамчун пешфарз истифода бурдан"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Барои ворид шудан расиди 16 рақамаро истифода баред. Ин ба шумо имкон медиҳад, ки ҳамаи паёмҳое мо ба шумо ирсол кардаем бинед ва инчунин маълумоти иловагӣ дохил намоед."
 
 msgid "Use the first site for administrative purposes only"
@@ -1524,12 +1547,18 @@ msgstr "Интизори файл(ҳо) то ба анҷом расидани б
 msgid "Warning"
 msgstr "Огоҳӣ"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Агар шумо мехоҳед маълумотро аз гум шудан дар ҳолате, ки гирандагон гузарвожаҳои худро гум мекунанд, муҳофизат кунед, мо маслиҳат медиҳем, ки ин вариантро интихоб кунед. Аз тарафи дигар, агар шумо хоҳед, ки системаеро насб кунед, ки танҳо гирандагон ба ирсолҳо дастрасӣ дошта бошанд, пас маслиҳат намедиҳем, ки ин функсияро истифода баред."
+msgstr ""
+"Агар шумо мехоҳед маълумотро аз гум шудан дар ҳолате, ки гирандагон "
+"гузарвожаҳои худро гум мекунанд, муҳофизат кунед, мо маслиҳат медиҳем, ки ин "
+"вариантро интихоб кунед. Аз тарафи дигар, агар шумо хоҳед, ки системаеро "
+"насб кунед, ки танҳо гирандагон ба ирсолҳо дастрасӣ дошта бошанд, пас "
+"маслиҳат намедиҳем, ки ин функсияро истифода баред."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1547,10 +1576,10 @@ msgstr "Заиф"
 msgid "Welcome!"
 msgstr "Марҳабо!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Хабардиҳанда"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Дастрасии охирини хабардиҳанда"
 
 msgid "Whistleblowing Policy"
@@ -1570,7 +1599,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Шумо ба сервер бо ному насаб пайваст шуда истодаед ва ин сервер танҳо ирсолҳои беномро дастгирӣ мекунад"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1596,6 +1625,7 @@ msgstr "Суроғаи почтаи электронии шумо тасдиқ �
 msgid "Your report was successful."
 msgstr "Ҳисоботи шумо муваффақ шуд."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Барномаи хабаррасонии шумо қариб омода аст!"
 
@@ -1619,9 +1649,6 @@ msgstr "лутфан танҳо рақамҳоро ворид намоед."
 
 msgid "seconds"
 msgstr "сонияҳо"
-
-msgid "File a report"
-msgstr "Таҳияи гузориш"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1738,6 +1765,7 @@ msgstr "Бо эҳтиром,"
 msgid "Account activation"
 msgstr "Фаъолсозии аккаунт"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Барномаи хабаррасонии шумо акнун дар суроғаи зерин дастрас аст:"
 
@@ -1752,22 +1780,6 @@ msgstr "Барнома ба таври худкор дар ин сана пок 
 
 msgid "Access instructions"
 msgstr "Дастурҳо вобаста ба дастрасӣ"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Шумораи амалҳои ба наздикӣ ошкоршуда нисбат ба ҳолатҳои маъмулӣ зиёдтар ба назар мерасад."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Ин метавонад як аломати ҳамла бошад (масалан, касе сервери шуморо бо маълумоти бардурӯғ пур кунад) ё танҳо афзоиши суръати истифода бинобар зиёд намоён будани лоиҳаи шумо бошад."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Масъаларо омӯзед, то муайян кунед, ки он қонунӣ аст ё не."
-
-msgid "The activities with unusual stats are:"
-msgstr "Фаъолиятҳо бо омори ғайриоддӣ инҳоянд:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1788,14 +1800,6 @@ msgid ""
 msgstr "Технологияи GlobaLeaks ҷузъи санҷиши вазъи серверро дар бар мегирад, ки дар сурати лозим шуморо огоҳ мекунад."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Барои маълумоти иловагӣ, ба интерфейси Маъмурият ворид шавед ва ба бахшҳои \"Омори система\" ва \"Аномалияҳо\" нигаред."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Дар {NodeName} аномалия ошкор шуд"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Ин почтаи электронӣ ба маълумоти шумо мерасонад, ки мӯҳлати калиди PGP-и корбарони зерин ба охир мерасад ё аллакай ба охир расидааст:"
@@ -1808,6 +1812,7 @@ msgstr "Бе калиди PGP-и эътибордор система намет�
 msgid "PGP key expiration alert"
 msgstr "Огоҳии итмоми мӯҳлати калиди PGP "
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Торнамои нави хабаррасонӣ ба қайд гирифта шуд."
 
@@ -1823,6 +1828,7 @@ msgstr "Ном: {Name}"
 msgid "Email: {Email}"
 msgstr "Почтаи электронӣ: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Торнамои нави хабаррасонӣ ба қайд гирифта шуд"
 
@@ -1860,6 +1866,7 @@ msgstr "Аз: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Сана: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Аз: Хабардиҳанда"
 
@@ -1901,42 +1908,48 @@ msgstr "Система кӯшишро идома хоҳад дод."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Навсозии шаҳодатномаи HTTPS ноком шуд"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Ин почтаи электронӣ ба шумо маълум мекунад, ки як муҳофиз ба шумо иҷозат додааст, ки ба шахсияти хабардиҳандаи гузориш {TipNum} дастрасӣ пайдо кунед."
+msgstr ""
+"Ин почтаи электронӣ ба шумо маълум мекунад, ки як муҳофиз ба шумо иҷозат "
+"додааст, ки ба шахсияти хабардиҳандаи гузориш {TipNum} дастрасӣ пайдо кунед."
 
 msgid "The report can be accessed at:"
 msgstr "Шиносоӣ бо гузориш дар ин суроға дастрас аст:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Дастрасӣ ба шахсияти хабардиҳанда иҷоза шуд"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Ин почтаи электронӣ ба шумо маълум мекунад, ки як муҳофиз дастрасии шуморо ба шахсияти хабардиҳандаи гузориш {TipNum} рад кардааст."
+msgstr ""
+"Ин почтаи электронӣ ба шумо маълум мекунад, ки як муҳофиз дастрасии шуморо "
+"ба шахсияти хабардиҳандаи гузориш {TipNum} рад кардааст."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Дастрасӣ ба шахсияти хабардиҳанда рад шуд"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Ин мактуби электронӣ ба шумо хабар медиҳад, ки гиранда дастрасӣ ба шахсияти хабардиҳандаро барои гузориши {TipNum} дархост кардааст"
 
 msgid "The request can be accessed at:"
 msgstr "Дархостро дар суроғаи зерин дастрас кардан мумкин аст:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Дархости нав барои дастрасӣ ба шахсияти хабардиҳанда"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Ин мактуби электронӣ ба шумо хабар медиҳад, ки хабардиҳанда барои гузориши {TipNum} шахсияти худро пешниҳод кардааст."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Хабардиҳанда шахсияти худро пешниҳод кардааст"
 
 msgid ""
@@ -2040,3 +2053,6 @@ msgstr "Нақш: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Гузарвожа: {Password}"
+
+msgid "Reset password"
+msgstr "Таъин кардани гузарвожа"

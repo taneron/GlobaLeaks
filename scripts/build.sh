@@ -2,8 +2,8 @@
 
 set -e
 
-TARGETS="bionic bookworm bullseye buster focal jammy noble"
-DISTRIBUTION="bookworm"
+TARGETS="bookworm bullseye jammy noble resolute trixie"
+DISTRIBUTION="trixie"
 TAG="stable"
 LOCAL_ENV=0
 NOSIGN=0
@@ -14,13 +14,13 @@ usage() {
   echo "Valid options:"
   echo " -h"
   echo -e " -t tagname (build specific release/branch)"
-  echo -e " -l (Use local repository & enviroment)"
-  echo -e " -d distribution (available: bionic, bookworm, bullseye, buster, focal, jammy, noble)"
+  echo -e " -l (Use local repository & environment)"
+  echo -e " -d distribution (available: bookworm, bullseye, jammy, noble, resolute, trixie)"
   echo -e " -n (do not sign)"
   echo -e " -p (push on repository)"
 }
 
-while getopts "d:t:nph:l" opt; do
+while getopts "d:t:nph:lz" opt; do
   case $opt in
     d) DISTRIBUTION="$OPTARG"
     ;;
@@ -42,10 +42,10 @@ while getopts "d:t:nph:l" opt; do
   esac
 done
 
-if ! [[ $TARGETS =~ $DISTRIBUTION ]] && [[ $DISTRIBUTION != 'all' ]]; then
- usage
- exit 1
-fi
+case "$DISTRIBUTION" in
+  bookworm|bullseye|jammy|noble|resolute|trixie|all) ;;
+  *) usage; exit 1 ;;
+esac
 
 if [ "$DISTRIBUTION" != 'all' ]; then
   TARGETS=$DISTRIBUTION
@@ -54,13 +54,13 @@ fi
 # Preliminary Requirements Check
 ERR=0
 echo "Checking preliminary GlobaLeaks Build requirements"
-for REQ in git npm debuild dput brotli
+for REQ in git npm debuild brotli
 do
   if which $REQ >/dev/null; then
-    echo " + $REQ requirement meet"
+    echo " + $REQ requirement met"
   else
     ERR=$((ERR+1))
-    echo " - $REQ requirement not meet"
+    echo " - $REQ requirement not met"
   fi
 done
 
@@ -77,13 +77,20 @@ BUILDSRC="$BUILDDIR/src"
 
 mkdir -p $BUILDSRC && cd $BUILDSRC
 
+# Clone shallowly
 if [ $LOCAL_ENV -eq 1 ]; then
-  git clone --branch="$TAG" --depth=1 file://$(pwd)/../../../globaleaks-whistleblowing-software .
+  git clone --depth=1 file://$(pwd)/../../../globaleaks-whistleblowing-software .
 else
-  git clone --branch="$TAG" --depth=1 https://github.com/globaleaks/globaleaks-whistleblowing-software.git .
+  git clone --depth=1 https://github.com/globaleaks/globaleaks-whistleblowing-software.git .
 fi
 
-cd client && npm install -d && ./node_modules/grunt/bin/grunt build
+# Fetch and checkout the ref (branch or tag)
+git fetch --depth=1 origin "$TAG"
+git checkout FETCH_HEAD
+
+cd client
+npm ci -d
+./node_modules/grunt/bin/grunt build
 
 cd $ROOTDIR
 
@@ -100,14 +107,8 @@ for TARGET in $TARGETS; do
 
   rm debian/control backend/requirements.txt
 
-  if [ "$TARGET" == "bionic" ]; then
-    echo 10 > debian/compat
-  else
-    echo 12 > debian/compat
-  fi
-
   cp debian/controlX/control.$TARGET  debian/control
-  cp backend/requirements/requirements-$TARGET.txt backend/requirements.txt
+  cp backend/requirements/requirements.txt.$TARGET backend/requirements.txt
 
   sed -i "s/stable; urgency=/$TARGET; urgency=/g" debian/changelog
 
@@ -122,13 +123,6 @@ done
 
 if [ $PUSH -eq 1 ]; then
   for TARGET in $TARGETS; do
-
-    BUILDDIR="GLRelease-$TARGET"
-
-    cp -r $BUILDSRC $BUILDDIR
-
-    dput globaleaks globaleaks*changes
-
-    cd ../../
+    dput globaleaks "build/$TARGET/"globaleaks_*_amd64.changes
   done
 fi

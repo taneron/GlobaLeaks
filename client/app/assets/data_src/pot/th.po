@@ -15,13 +15,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Arthit Suriyawongkul, 2021,2023\n"
-"Language-Team: Thai (http://app.transifex.com/otf/globaleaks/language/th/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Thai <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/th/>\n"
+"Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -46,14 +49,12 @@ msgid "Access requested"
 msgstr "การเข้าถึงที่ร้องขอ"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "คำร้องขอเพื่อเข้าถึงตัวตนของผู้แจ้งเบาะแส ได้ถูกส่งไปยังผู้พิทักษ์แล้ว"
 
 msgid "Account recovery key"
 msgstr "กุญแจกู้คืนบัญชี"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "กิจกรรม"
@@ -100,16 +101,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "อนุญาตให้ผู้รับลบรายงานได้"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "อนุญาตให้ผู้แจ้งเบาะแสแนบแฟ้มในรายงาน"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "อนุญาตให้ผู้แจ้งเบาะแสเขียนความคิดเห็น"
 
 msgid "Allow users to sign up"
 msgstr "อนุญาตให้ผู้ใช้ลงชื่อสมัคร"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "อนุญาตให้ผู้แจ้งเบาะแสเลือกผู้รับของตนเอง"
 
 msgid "Allowed IP addresses"
@@ -169,7 +170,7 @@ msgstr "การอนุญาต"
 msgid "Authorize"
 msgstr "มอบอำนาจ"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "อนุญาตให้เข้าถึงตัวตนของผู้แจ้งเบาะแส"
 
 msgid "Authorized"
@@ -332,7 +333,7 @@ msgstr "ถูกปฏิเสธ"
 msgid "Deny"
 msgstr "ปฏิเสธ"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "ปฏิเสธการเข้าถึงตัวตนของผู้แจ้งเบาะแส"
 
 msgid "Description"
@@ -455,6 +456,9 @@ msgstr "เปิดใช้งาน"
 msgid "Enter a name for the copy"
 msgstr "ใส่ชื่อสำหรับสำเนา"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "ใส่รหัสการยืนยันตัวตนแบบสองปัจจัย"
 
@@ -521,7 +525,7 @@ msgstr "รหัสการเงิน"
 msgid "Footer"
 msgstr "ส่วนท้าย"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -576,7 +580,7 @@ msgstr "มอบสิทธิเข้าถึง"
 msgid "Group of questions"
 msgstr "กลุ่มคำถาม"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "คุณได้ยื่นรายงานแล้วใช่ไหม? ใส่ใบรับของคุณ"
 
 msgid "Hidden"
@@ -591,6 +595,7 @@ msgstr "สูง"
 msgid "Hint"
 msgstr "คำแนะนำ"
 
+#, fuzzy
 msgid "Home"
 msgstr "หน้าหลัก"
 
@@ -702,6 +707,9 @@ msgstr "เปิดให้แพลตฟอร์มสามารถถู
 
 msgid "License"
 msgstr "สัญญาอนุญาต"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "บันทึกการเข้าถึงของผู้ใช้ภายใน"
@@ -854,6 +862,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "ผู้รับอย่างน้อยหนึ่งรายยังไม่ได้ลงชื่อเข้าครั้งแรก ซึ่งหมายความว่าพวกเขาจะไม่ได้รับรายงาน"
 
+msgid "Open"
+msgstr "เปิด"
+
 msgid "Opened"
 msgstr "เปิดแล้ว"
 
@@ -950,7 +961,7 @@ msgstr "กลุ่มคำถาม"
 msgid "Question templates"
 msgstr "แม่แบบคำถาม"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "คำถามที่จะจูงใจผู้ที่อาจะเป็นผู้แจ้งเบาะแสได้"
 
 msgid "Questionnaire"
@@ -964,6 +975,9 @@ msgstr "แบบสอบถาม"
 
 msgid "Questions"
 msgstr "คำถาม"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "ผู้รับแจ้งเบาะแส"
@@ -1001,7 +1015,7 @@ msgstr "regular expression"
 msgid "Regular expression validator"
 msgstr "ตัวตรวจรูปแบบ regular expression"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "โปรดจดจำใบรับของคุณสำหรับรายงานนี้"
 
 msgid "Reminder date"
@@ -1031,7 +1045,7 @@ msgstr "สถานะรายงาน"
 msgid "Reports"
 msgstr "รายงาน"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "ร้องขอการเข้าถึงตัวตนของผู้แจ้งเบาะแส"
 
 msgid "Request date"
@@ -1076,7 +1090,7 @@ msgstr "ไม่พบทรัพยากร"
 msgid "Restrict access to specific IP addresses"
 msgstr "อนุญาตให้เข้าถึงได้เฉพาะจากที่อยู่ไอพีที่เจาะจง"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1250,7 +1264,13 @@ msgstr "การส่งถูกปิดใช้งาน"
 msgid "Submit"
 msgstr "ส่ง"
 
+msgid "Submit a report"
+msgstr "ยื่นรายงาน"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1324,10 +1344,12 @@ msgid ""
 "deselected:"
 msgstr "ผู้รับดังต่อไปนี้จะได้รับรายงานของคุณและจะไม่สามารถเลิกเลือกได้:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "กระบวนการทีละขั้นตอนดังต่อไปนี้ จะแนะแนวทางให้คุณสร้างแพลตฟอร์มแจ้งเบาะแสของคุณเอง"
+msgstr ""
+"กระบวนการทีละขั้นตอนดังต่อไปนี้ จะแนะแนวทางให้คุณสร้างแพลตฟอร์มแจ้งเบาะแสของคุณเอง"
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1360,7 +1382,7 @@ msgstr "กุญแจกู้คืนที่ให้มานั้นไ
 msgid "The provided reset token is invalid or expired."
 msgstr "โทเค็นสำหรับรีเซ็ตไม่ถูกต้องหรือหมดอายุแล้ว"
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "ใบรับนั้นไม่ถูกต้อง หรือรายงานหมดอายุแล้ว"
 
 msgid "The specified input is not valid."
@@ -1384,10 +1406,10 @@ msgstr "ผู้ใช้จะถูกบังคับให้เปลี
 msgid "The validation link is either incorrect or has expired."
 msgstr "ลิงก์ยืนยันความถูกต้องไม่ถูกต้องหรือหมดอายุแล้ว"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "ผู้แจ้งเบาะแสได้อ่านข่าวสารล่าสุดแล้ว"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "ผู้แจ้งเบาะแสยังไม่ได้อ่านข่าวสารล่าสุด"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1474,8 +1496,8 @@ msgid "Use as default"
 msgstr "ใช้เป็นค่าปริยาย"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "ใช้รหัสการรับ 16 หลักเพื่อเข้าสู่ระบบ ซึ่งจะอนุญาตให้คุณดูข้อความที่เราส่งให้คุณ และอนุญาตให้เพิ่มข้อมูลเพิ่มเติมได้"
 
 msgid "Use the first site for administrative purposes only"
@@ -1526,12 +1548,16 @@ msgstr "รอให้แฟ้มอัปโหลดเสร็จ"
 msgid "Warning"
 msgstr "คำเตือน"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "เราแนะนำให้เลือกตัวเลือกนี้ ถ้าคุณต้องการปกป้องข้อมูลจากการสูญหาย ในสถานการณ์ที่ผู้รับลืมรหัสผ่านของตนเอง อย่างไรก็ตาม เราไม่แนะนำให้คุณใช้ความสามารถนี้ถ้าคุณต้องการตั้งค่าระบบที่ให้ผู้รับเท่านั้นที่จะสามารถเข้าถึงสิ่งที่ส่งไปได้"
+msgstr ""
+"เราแนะนำให้เลือกตัวเลือกนี้ ถ้าคุณต้องการปกป้องข้อมูลจากการสูญหาย ในสถานการณ์ที่ผู้รับลืมรหัสผ่านขอ"
+"งตนเอง อย่างไรก็ตาม เราไม่แนะนำให้คุณใช้ความสามารถนี้ถ้าคุณต้องการตั้งค่าระบบที่ให้ผู้รับเท่านั้นที่จะ"
+"สามารถเข้าถึงสิ่งที่ส่งไปได้"
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1549,10 +1575,10 @@ msgstr "อ่อนแอ"
 msgid "Welcome!"
 msgstr "ยินดีต้อนรับ!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "ผู้แจ้งเบาะแส"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "การเข้าถึงของผู้แจ้งเบาะแสล่าสุด"
 
 msgid "Whistleblowing Policy"
@@ -1572,7 +1598,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "คุณกำลังเชื่อมต่อไปยังเซิร์ฟเวอร์โดยไม่ได้เป็นนิรนาม และเซิร์ฟเวอร์นี้รองรับการส่งรายงานอย่างเป็นนิรนามเท่านั้น"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1598,6 +1624,7 @@ msgstr "ที่อยู่อีเมลใหม่ของคุณได
 msgid "Your report was successful."
 msgstr "การรายงานของคุณสำเร็จแล้ว"
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "แพลตฟอร์มแจ้งเบาะแสของคุณใกล้พร้อมแล้ว!"
 
@@ -1621,9 +1648,6 @@ msgstr "กรุณาใส่ตัวเลขเท่านั้น"
 
 msgid "seconds"
 msgstr "วินาที"
-
-msgid "File a report"
-msgstr "ยื่นรายงาน"
 
 msgid "Select a reporting channel:"
 msgstr "เลือกช่องทางรายงาน:"
@@ -1740,6 +1764,7 @@ msgstr "ขอแสดงความนับถือ"
 msgid "Account activation"
 msgstr "การยืนยันเปิดใช้บัญชี"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "แพลตฟอร์มแจ้งเบาแสของคุณสามารถเข้าถึงได้แล้วที่:"
 
@@ -1754,22 +1779,6 @@ msgstr "แพลตฟอร์มจะถูกลบโดยอัตโน
 
 msgid "Access instructions"
 msgstr "ขั้นตอนเข้าถึง"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "จำนวนของกิจกรรมที่ตรวจพบเร็ว ๆ นี้ดูเหมือนจะสูงกว่าปกติ"
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "นี่อาจเป็นสัญญาณของการโจมตี (ตัวอย่างเช่น มีใครบางคนกำลังส่งข้อมูลปลอมจำนวนมากมายังเซิร์ฟเวอร์ของคุณ) หรือเป็นเพียงการใช้งานเพิ่มสูงเนื่องจากมีผู้รับรู้โครงการของคุณมากขึ้น"
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "พิจารณาประเด็นเพื่อตัดสินใจว่าเป็นเรื่องจริงหรือไม่"
-
-msgid "The activities with unusual stats are:"
-msgstr "กิจกรรมที่มีสถิติผิดปกติคือ:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr "พื้นที่ดิสก์ที่ใช้ได้: {FreeMemory}/{TotalMemory}"
@@ -1790,14 +1799,6 @@ msgid ""
 msgstr "เทคโนโลยีของ GlobaLeaks มีส่วนประกอบที่ตรวจสอบสถานะของเซิร์ฟเวอร์ ซึ่งจะแจ้งเตือนคุณในกรณีที่มีบางสิ่งที่ต้องการความสนใจจากคุณ"
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "สำหรับข้อมูลเพิ่มเติม ลงชื่อเข้าใช้และไปที่หน้าจอสำหรับผู้ดูแลระบบ ดูที่ส่วน \"สถิติระบบ\" และ \"ความผิดปกติ\""
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "ตรวจพบความผิดปกติใน {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "นี่คืออีเมลแจ้งให้ทราบว่ากุญแจ PGP ของผู้ใช้ต่อไปนี้กำลังจะหมดอายุหรือได้หมดอายุแล้ว:"
@@ -1810,6 +1811,7 @@ msgstr "ถ้าไม่มีกุญแจ PGP ที่ถูกต้อ�
 msgid "PGP key expiration alert"
 msgstr "การแจ้งเตือนการหมดอายุของกุญแจ PGP"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "ลงทะเบียนเว็บไซต์แจ้งเบาะแสแห่งใหม่แล้ว"
 
@@ -1825,6 +1827,7 @@ msgstr "ชื่อ: {Name}"
 msgid "Email: {Email}"
 msgstr "อีเมล: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "ลงทะเบียนเว็บไซต์แจ้งเบาะแสแห่งใหม่แล้ว"
 
@@ -1862,6 +1865,7 @@ msgstr "จาก: {Author}"
 msgid "Date: {EventTime}"
 msgstr "วันที่: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "จาก: ผู้แจ้งเบาะแส"
 
@@ -1903,42 +1907,48 @@ msgstr "ระบบจะพยายามลองต่อไป"
 msgid "Failed HTTPS certificate renewal"
 msgstr "การต่ออายุใบรับรอง HTTPS ล้มเหลว"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "อีเมลฉบับนี้ถูกส่งเพื่อแจ้งคุณว่า ผู้พิทักษ์ได้อนุญาตให้คุณเข้าถึงตัวตนของผู้แจ้งเบาะแสของรายงาน {TipNum}"
+msgstr ""
+"อีเมลฉบับนี้ถูกส่งเพื่อแจ้งคุณว่า ผู้พิทักษ์ได้อนุญาตให้คุณเข้าถึงตัวตนของผู้แจ้งเบาะแสของรายงาน "
+"{TipNum}"
 
 msgid "The report can be accessed at:"
 msgstr "รายงานนี้สามารถเข้าถึงได้ที่:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "การเข้าถึงตัวตนของผู้แจ้งเบาะแสได้รับการอนุญาตแล้ว"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "อีเมลฉบับนี้ส่งมาเพื่อแจ้งคุณว่า ผู้พิทักษ์ได้ปฏิเสธไม่ให้คุณเข้าถึงตัวตนของผู้แจ้งเบาะแสของรายงาน {TipNum}"
+msgstr ""
+"อีเมลฉบับนี้ส่งมาเพื่อแจ้งคุณว่า ผู้พิทักษ์ได้ปฏิเสธไม่ให้คุณเข้าถึงตัวตนของผู้แจ้งเบาะแสของรายงาน "
+"{TipNum}"
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "การเข้าถึงตัวตนของผู้แจ้งเบาะแสถูกปฏิเสธ"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "อีเมลฉบับนี้ส่งมาเพื่อแจ้งคุณว่าผู้รับได้ร้องขอเพื่อเข้าถึงตัวตนของผู้แจ้งเบาะแสของรายงาน {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "สามารถเข้าถึงคำร้องขอได้ที่:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "มีคำร้องขอใหม่เพื่อเข้าถึงตัวตนของผู้แจ้งเบาะแส"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "อีเมลฉบับนี้ถูกส่งเพื่อแจ้งคุณว่า ผู้แจ้งเบาะแสของรายงาน {TipNum} ได้ให้ข้อมูลระบุตัวตนของพวกเขาแล้ว"
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "ผู้แจ้งเบาะแสได้ให้ข้อมูลระบุตัวตนของตนเองไว้"
 
 msgid ""
@@ -2042,3 +2052,6 @@ msgstr "บทบาท: {Role}"
 
 msgid "Password: {Password}"
 msgstr "รหัสผ่าน: {Password}"
+
+msgid "Reset password"
+msgstr "ตั้งรหัสผ่าน"

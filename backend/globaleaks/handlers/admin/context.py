@@ -1,8 +1,10 @@
+from sqlalchemy.sql.expression import not_
+
 from globaleaks import models
 from globaleaks.handlers.base import BaseHandler
 from globaleaks.handlers.operation import OperationHandler
 from globaleaks.models import fill_localized_keys, get_localized_values
-from globaleaks.orm import db_add, db_del, db_get, transact, tw
+from globaleaks.orm import db_add, db_del, db_get, transact
 from globaleaks.rest import requests, errors
 
 
@@ -73,9 +75,15 @@ def db_associate_context_receivers(session, context, receiver_ids):
     if not receiver_ids:
         return
 
-    if not session.query(models.Context).filter(models.Context.id == context.id,
-                                                models.Context.tid == models.User.tid,
-                                                models.User.id.in_(receiver_ids)).count():
+    # While it is expected in the future to possibly allow a user to be
+    # enabled on channels of multiple tenants, for the moment it is safer
+    # to strictly limit associations to users belonging to the same tenant.
+    valid_receivers = session.query(models.User.id).filter(
+        models.User.id.in_(receiver_ids),
+        models.User.tid == context.tid
+    ).count()
+
+    if valid_receivers != len(receiver_ids):
         raise errors.InputValidationError
 
     for i, receiver_id in enumerate(receiver_ids):
@@ -98,6 +106,26 @@ def get_context(session, tid, context_id, language):
     context = session.query(models.Context).filter(models.Context.tid == tid, models.Context.id == context_id).one()
 
     return admin_serialize_context(session, context, language)
+
+
+def check_context_questionnaire_association(session, tid, request):
+    """
+    Ensure the questionnaire ids referenced by a context request belong to the
+    requesting tenant (or to the platform-wide tenant 1).
+
+    :param session: An ORM session
+    :param tid: The tenant ID
+    :param request: The request data to be verified
+    """
+    for key in ('questionnaire_id', 'additional_questionnaire_id'):
+        qid = request.get(key, '')
+        if not qid:
+            continue
+
+        if session.query(models.Questionnaire).filter(
+                models.Questionnaire.id == qid,
+                not_(models.Questionnaire.tid.in_({1, tid}))).count():
+            raise errors.InputValidationError
 
 
 def fill_context_request(tid, request, language):
@@ -136,6 +164,8 @@ def db_create_context(session, tid, user_session, request, language):
     """
     request = fill_context_request(tid, request, language)
 
+    check_context_questionnaire_association(session, tid, request)
+
     context = db_add(session, models.Context, request)
 
     db_associate_context_receivers(session, context, request['receivers'])
@@ -172,6 +202,8 @@ def db_update_context(session, tid, context, request, language):
     :return: The updated context
     """
     request = fill_context_request(tid, request, language)
+
+    check_context_questionnaire_association(session, tid, request)
 
     context.update(request)
 
@@ -216,6 +248,20 @@ def order_elements(session, tid, ids, *args, **kwargs):
 
     for i, ctx_id in enumerate(ids):
         id_dict[ctx_id].order = i
+
+
+@transact
+def delete_context(session, tid, context_id):
+    context = db_get(session,
+                     models.Context,
+                     (models.Context.tid == tid,
+                      models.Context.id == context_id))
+
+    # TODO: After release 5.1.0 it will be possible to delete this code
+    if session.query(models.InternalTip).filter(models.InternalTip.context_id == context_id).count():
+        raise errors.ForbiddenOperation
+
+    session.delete(context)
 
 
 class ContextsCollection(OperationHandler):
@@ -266,7 +312,6 @@ class ContextInstance(BaseHandler):
         """
         Delete the specified context.
         """
-        return tw(db_del,
-                  models.Context,
-                  (models.Context.tid == self.request.tid,
-                   models.Context.id == context_id))
+        self.check_confirmation()
+
+        return delete_context(self.request.tid, context_id)

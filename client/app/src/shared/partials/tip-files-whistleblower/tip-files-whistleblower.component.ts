@@ -1,4 +1,5 @@
-import {Component, Input, inject} from "@angular/core";
+import {CollapsiblePanelComponent} from "@app/shared/components/collapsible-panel/collapsible-panel.component";
+import {Component, inject, input} from "@angular/core";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {WbtipService} from "@app/services/helper/wbtip.service";
 import {HttpService} from "@app/shared/services/http.service";
@@ -8,8 +9,7 @@ import {AuthenticationService} from "@app/services/helper/authentication.service
 import {WbFile} from "@app/models/app/shared-public-model";
 import {DatePipe} from "@angular/common";
 import {RFileUploadButtonComponent} from "../rfile-upload-button/r-file-upload-button.component";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 import {ByteFmtPipe} from "@app/shared/pipes/byte-fmt.pipe";
 import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
 import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
@@ -19,7 +19,7 @@ import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
     selector: "src-tip-files-whistleblower",
     templateUrl: "./tip-files-whistleblower.component.html",
     standalone: true,
-    imports: [RFileUploadButtonComponent, DatePipe, TranslateModule, TranslatorPipe, ByteFmtPipe, OrderByPipe, NgbTooltipModule]
+    imports: [CollapsiblePanelComponent, RFileUploadButtonComponent, DatePipe, TranslatePipe, ByteFmtPipe, OrderByPipe, NgbTooltipModule]
 })
 export class TipFilesWhistleblowerComponent {
   private appDataService = inject(AppDataService);
@@ -29,15 +29,13 @@ export class TipFilesWhistleblowerComponent {
   protected utilsService = inject(UtilsService);
   protected wbTipService = inject(WbtipService);
 
-  @Input() fileUploadUrl: string;
+  readonly fileUploadUrl = input<string>();
   collapsed = false;
 
   downloadWBFile(wbFile: WbFile) {
 
     const param = JSON.stringify({});
-    this.httpService.requestToken(param).subscribe
-    (
-      {
+    this.httpService.requestToken(param).subscribe({
         next: async token => {
           this.cryptoService.proofOfWork(token).subscribe(
               (ans) => {

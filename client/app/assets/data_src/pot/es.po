@@ -25,7 +25,7 @@
 # Ines Branco Lopez <ibranco@fibgar.org>, 2019-2020
 # Iván López Pérez <ioloo00@eresmas.com>, 2013
 # Iván López Pérez <ioloo00@eresmas.com>, 2013
-# José Javier Alamá Izquierdo, 2023-2024
+# José Javier Alamá Izquierdo, 2023-2025
 # Lucrezia <luz.gatti@gmail.com>, 2013
 # Lucrezia <luz.gatti@gmail.com>, 2013
 # Manuel D. Serrat <manuel.serrat@antifraucv.es>, 2018-2019
@@ -45,13 +45,17 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: José Javier Alamá Izquierdo, 2023-2024\n"
-"Language-Team: Spanish (http://app.transifex.com/otf/globaleaks/language/es/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Spanish <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/es/>\n"
+"Language: es\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es\n"
-"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
+"0) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -76,14 +80,12 @@ msgid "Access requested"
 msgstr "Acceso solicitado"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
-msgstr "Se ha solicitado al custodio acceso a la identidad del denunciante"
+"Access to the reporting person's identity has been requested to the "
+"custodian."
+msgstr "Se ha solicitado al custodio acceso a la identidad del denunciante."
 
 msgid "Account recovery key"
 msgstr "Código de recuperación de la cuenta"
-
-msgid "Act on behalf of a whistleblower"
-msgstr "Actuar en nombre de un denunciante"
 
 msgid "Activities"
 msgstr "Actividades"
@@ -128,18 +130,18 @@ msgid "Allow the recipient to edit the reports' expiration date"
 msgstr "Permitir a este usuario editar la fecha de caducidad de las denuncias"
 
 msgid "Allow the recipient to delete reports"
-msgstr "Permitir a este usuario borrar denuncias."
+msgstr "Permitir a este usuario borrar denuncias"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Permitir al denunciante añadir nuevos adjuntos a su denuncia"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Permitir a los denunciantes escribir comentarios"
 
 msgid "Allow users to sign up"
 msgstr "Permitir registrarse a los usuarios"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Permitir a los denunciantes seleccionar a sus destinatarios"
 
 msgid "Allowed IP addresses"
@@ -199,8 +201,8 @@ msgstr "Autorización"
 msgid "Authorize"
 msgstr "Autorizar"
 
-msgid "Authorize access to the whistleblower's identity"
-msgstr "Autorizar acceso a la identidad del denunciante "
+msgid "Authorize access to the reporting person's identity"
+msgstr "Autorizar acceso a la identidad del denunciante"
 
 msgid "Authorized"
 msgstr "Autorizada"
@@ -224,7 +226,7 @@ msgid "Before proceeding, please set a new password."
 msgstr "Antes de continuar, por favor establezca una nueva contraseña."
 
 msgid "Block the submission"
-msgstr "Bloquear el envío "
+msgstr "Bloquear el envío"
 
 msgid "By confirming, you will edit the expiration date to:"
 msgstr "Al confirmar, cambiará la fecha de caducidad a:"
@@ -240,6 +242,7 @@ msgstr "Al habilitar esta característica, contribuirá al desarrollo y segurida
 msgid "Cancel"
 msgstr "Cancelar"
 
+#, fuzzy
 msgid "Case management"
 msgstr "Estados de una denuncia"
 
@@ -362,8 +365,8 @@ msgstr "Denegada"
 msgid "Deny"
 msgstr "Denegar"
 
-msgid "Deny access to the whistleblower's identity"
-msgstr "Denegar acceso a la identidad del denunciante "
+msgid "Deny access to the reporting person's identity"
+msgstr "Denegar acceso a la identidad del denunciante"
 
 msgid "Description"
 msgstr "Descripción"
@@ -485,12 +488,17 @@ msgstr "Habilitado"
 msgid "Enter a name for the copy"
 msgstr "Introduzca un nombre para la copia"
 
+msgid "Enter a report"
+msgstr "Actuar en nombre de un denunciante"
+
 msgid "Enter the two factor authentication code"
 msgstr "Introduzca el código de autenticación en dos pasos"
 
 msgid ""
 "Enter your account recovery key to complete the password reset procedure"
-msgstr "Ingrese su clave de recuperación de cuenta para completar el procedimiento de restablecimiento de su contraseña. "
+msgstr ""
+"Ingrese su clave de recuperación de cuenta para completar el procedimiento "
+"de restablecimiento de su contraseña"
 
 msgid ""
 "Enter your account's username or your email address to request a password "
@@ -551,12 +559,14 @@ msgstr "Código fiscal"
 msgid "Footer"
 msgstr "Pie de página"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr "Por razones de seguridad es necesario cambiar el código."
 
 msgid ""
 "For security reasons, password changes are required at regular intervals."
-msgstr "Por razones de seguridad, se requiere intervalos regulares para los cambios de contraseña. "
+msgstr ""
+"Por razones de seguridad, se requieren cambios de contraseña a intervalos "
+"regulares."
 
 msgid "For the user documentation, visit:"
 msgstr "Para la documentación de usuario, ir a:"
@@ -577,7 +587,7 @@ msgid "From"
 msgstr "De"
 
 msgid "From:"
-msgstr "Desde"
+msgstr "Desde:"
 
 msgid "Generate"
 msgstr "Generar"
@@ -592,10 +602,12 @@ msgid "Give this user ability to grant user access to reports"
 msgstr "Dar a este usuario la capacidad de otorgar acceso a las denuncias"
 
 msgid "Give this user ability to mask information"
-msgstr "Dar a este usuario la capacidad de ocultar parte del texto de la denuncia."
+msgstr "Dar a este usuario la capacidad de ocultar parte de la información"
 
 msgid "Give this user ability to permanently redact masked information"
-msgstr "Dar a este usuario la capacidad de eliminar permanentemente parte del texto de una denuncia."
+msgstr ""
+"Dar a este usuario la capacidad de eliminar permanentemente parte del texto "
+"de una denuncia"
 
 msgid "Give this user ability to transfer reports to other users"
 msgstr "Dar a este usuario la capacidad de transferir denuncias a otros usuarios"
@@ -606,7 +618,7 @@ msgstr "Conceder acceso"
 msgid "Group of questions"
 msgstr "Grupo de preguntas"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "¿Ya ha presentado una denuncia? Introduzca su código de seguimiento."
 
 msgid "Hidden"
@@ -621,6 +633,7 @@ msgstr "Alto"
 msgid "Hint"
 msgstr "Sugerencia"
 
+#, fuzzy
 msgid "Home"
 msgstr "Principal"
 
@@ -628,7 +641,7 @@ msgid "Homepage title"
 msgstr "Título de la página principal"
 
 msgid "Hostname"
-msgstr "Nombre del servidor "
+msgstr "Nombre del servidor"
 
 msgid "I have read and agree to the terms of the license."
 msgstr "He leído y estoy de acuerdo con los términos de la licencia."
@@ -689,7 +702,7 @@ msgid "Invalid email address"
 msgstr "Dirección de correo electrónico no válida"
 
 msgid "Invalid phone number"
-msgstr "Número de teléfono no válido."
+msgstr "Número de teléfono no válido"
 
 msgid "Issuer:"
 msgstr "Emisor:"
@@ -733,6 +746,9 @@ msgstr "Dejar que la plataforma sea alcanzable sin Tor"
 msgid "License"
 msgstr "Licencia"
 
+msgid "Listen"
+msgstr "Escuchar"
+
 msgid "Log accesses of internal users"
 msgstr "Registrar los accesos de los usuarios internos"
 
@@ -740,7 +756,7 @@ msgid "Log in"
 msgstr "Iniciar sesión"
 
 msgid "Logging level"
-msgstr "Nivel de registro "
+msgstr "Nivel de registro"
 
 msgid "Logo"
 msgstr "Logo"
@@ -868,13 +884,13 @@ msgid "Number"
 msgstr "Número"
 
 msgid "Number of days till notifying unread reports to users"
-msgstr "Días de plazo para notificar a usuarios acerca de denuncias no leídas."
+msgstr "Días de plazo para notificar a usuarios acerca de denuncias no leídas"
 
 msgid "Number of downloads"
 msgstr "Número de descargas"
 
 msgid "Number of hours before sending a report expiration alert"
-msgstr "Número de horas antes de enviar una alerta de caducidad de una denuncia."
+msgstr "Número de horas antes de enviar una alerta de caducidad de una denuncia"
 
 msgid "Object"
 msgstr "Objeto"
@@ -883,6 +899,9 @@ msgid ""
 "One or more recipients have not performed the first login yet. This means "
 "they won't be receiving reports."
 msgstr "Uno o más destinatarios aún no han realizado el primer inicio de sesión. Esto significa que no podrán gestionar denuncias."
+
+msgid "Open"
+msgstr "Abrir"
 
 msgid "Opened"
 msgstr "Abierto"
@@ -980,7 +999,7 @@ msgstr "Grupo de preguntas"
 msgid "Question templates"
 msgstr "Plantillas de pregunta"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Pregunta a realizar a potenciales denunciantes"
 
 msgid "Questionnaire"
@@ -994,6 +1013,9 @@ msgstr "Cuestionarios"
 
 msgid "Questions"
 msgstr "Preguntas"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr "Receptores"
@@ -1031,7 +1053,7 @@ msgstr "Expresión regular"
 msgid "Regular expression validator"
 msgstr "Validador de expresiones regulares"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Por favor, guarde este código, le permitirá acceder al estado de su denuncia más adelante."
 
 msgid "Reminder date"
@@ -1056,13 +1078,13 @@ msgid "Report date"
 msgstr "Fecha de presentación"
 
 msgid "Report statuses"
-msgstr "Estados de una denuncia."
+msgstr "Estados de una denuncia"
 
 msgid "Reports"
 msgstr "Denuncias"
 
-msgid "Request access to the whistleblower's identity"
-msgstr "Solicitar acceso a la identidad del denunciante "
+msgid "Request access to the reporting person's identity"
+msgstr "Solicitar acceso a la identidad del denunciante"
 
 msgid "Request date"
 msgstr "Solicitar fecha"
@@ -1089,7 +1111,7 @@ msgid "Reset"
 msgstr "Restablecer"
 
 msgid "Reset SMTP configuration"
-msgstr "Restablecer la configuración SMTP "
+msgstr "Restablecer la configuración SMTP"
 
 msgid "Reset notification templates to default"
 msgstr "Restablecer plantillas de notificación predeterminadas"
@@ -1106,7 +1128,7 @@ msgstr "Recurso no encontrado"
 msgid "Restrict access to specific IP addresses"
 msgstr "Restringir el acceso a direcciones IP específicas"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr "Denunciantes que hacen seguimiento"
 
 msgid "Revoke access"
@@ -1140,7 +1162,7 @@ msgid "Save all"
 msgstr "Guardar todo"
 
 msgid "Scan the QR code with the app"
-msgstr "Escanee el código QR con su aplicación "
+msgstr "Escanee el código QR con su aplicación"
 
 msgid "Scheduled jobs"
 msgstr "Tareas programadas"
@@ -1215,7 +1237,7 @@ msgid "Show"
 msgstr "Mostrar"
 
 msgid "Show channels in alphabetical order"
-msgstr "Mostrar canales en orden alfabético."
+msgstr "Mostrar canales en orden alfabético"
 
 msgid "Show recipients in alphabetical order"
 msgstr "Mostrar destinatarios por orden alfabético"
@@ -1278,10 +1300,16 @@ msgid "Submissions disabled"
 msgstr "Recepción de denuncias deshabilitada"
 
 msgid "Submit"
-msgstr "Entregar"
+msgstr "Enviar información"
+
+msgid "Submit a report"
+msgstr "Presentar una denuncia"
 
 msgid "Subscribed"
 msgstr "Suscrito"
+
+msgid "Subscribed later"
+msgstr ""
 
 msgid "Subscription date"
 msgstr "Fecha de suscripción"
@@ -1354,13 +1382,16 @@ msgid ""
 "deselected:"
 msgstr "Los siguientes destinatarios recibirán su reporte y no podrán ser deseleccionados:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "El siguiente procedimiento le guiará paso por paso a través de la creación de su plataforma para la recepción de denuncias."
+msgstr ""
+"El siguiente procedimiento le guiará paso por paso a través de la creación "
+"de su plataforma para la recepción de denuncias."
 
 msgid "The link will expire in 7 days."
-msgstr "El enlace expirará en 7 días"
+msgstr "El enlace expirará en 7 días."
 
 msgid ""
 "The manual configuration wizard will guide you through the setup of HTTPS "
@@ -1390,8 +1421,8 @@ msgstr "El código de recuperación introducido no es válido."
 msgid "The provided reset token is invalid or expired."
 msgstr "El token provisto es inválido o ha expirado."
 
-msgid "The receipt is either invalid or the report has expired."
-msgstr "El código es inválido o bien la denuncia ha expirado"
+msgid "The access code is either invalid or the report has expired."
+msgstr "El código es inválido o bien la denuncia ha expirado."
 
 msgid "The specified input is not valid."
 msgstr "La entrada especificada no es válida."
@@ -1406,7 +1437,7 @@ msgid "The two passwords do not match"
 msgstr "Las dos contraseñas introducidas no coinciden"
 
 msgid "The upload request exceeds the size limit"
-msgstr "El fichero que quiere subir excede el tamaño máximo permitido."
+msgstr "El fichero que quiere subir excede el tamaño máximo permitido"
 
 msgid "The user will be forced to change its password on next login."
 msgstr "El usuario será forzado a cambiar su contraseña en el próximo inicio de sesión."
@@ -1414,11 +1445,11 @@ msgstr "El usuario será forzado a cambiar su contraseña en el próximo inicio 
 msgid "The validation link is either incorrect or has expired."
 msgstr "El enlace de validación es incorrecto o ha expirado."
 
-msgid "The whistleblower has already read the last update"
-msgstr "El denunciante ya ha leído la ultima actualización. "
+msgid "The reporting person has already read the last update"
+msgstr "El denunciante ya ha leído la ultima actualización"
 
-msgid "The whistleblower has not read the last update yet"
-msgstr "El denunciante no ha leído la ultima actualización. "
+msgid "The reporting person has not read the last update yet"
+msgstr "El denunciante no ha leído la ultima actualización"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
 msgstr "Luego, copie y pegue la siguiente dirección en el Navegador Tor:"
@@ -1435,7 +1466,9 @@ msgid "This field is mandatory"
 msgstr "Este campo es obligatorio"
 
 msgid "This is a demo platform, please do not use it for real submissions."
-msgstr "Este es un buzón de demostración, por favor no lo utilice para denuncias reales. "
+msgstr ""
+"Este es un buzón de demostración, por favor no lo utilice para denuncias "
+"reales."
 
 msgid "This user has not performed the first login yet."
 msgstr "Este usuario aún no ha realizado el primer inicio de sesión."
@@ -1504,8 +1537,8 @@ msgid "Use as default"
 msgstr "Usar como predeterminado"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Use el código de 16 dígitos para iniciar sesión. Le permitirá ver cualquier mensaje que le enviemos y también añadir información extra."
 
 msgid "Use the first site for administrative purposes only"
@@ -1556,19 +1589,28 @@ msgstr "Esperando a que la subida de archivo(s) se complete."
 msgid "Warning"
 msgstr "Advertencia"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Aconsejamos seleccionar esta opción si quiere evitar que los datos se pierdan en el caso de que los destinatarios pierdan sus contraseñas. Por otro lado, desaconsejamos usarla si quiere establecer un sistema donde solo a los destinatarios se les permita acceder a las denuncias."
+msgstr ""
+"Aconsejamos seleccionar esta opción si quiere evitar que los datos se "
+"pierdan en el caso de que los destinatarios pierdan sus contraseñas. Por "
+"otro lado, desaconsejamos usarla si quiere establecer un sistema donde solo "
+"a los destinatarios se les permita acceder a las denuncias."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
 "your “Account Recovery Key” and store it safely. This key will be necessary "
 "to recover your access to the platform and to your data in case you forget "
 "your password."
-msgstr "Recomendamos que acceda a la sección “Preferencias” para descargar su “Clave de Recuperación de Cuenta” y almacenarla de forma segura. \nEsta clave será necesaria para recuperar su acceso a la plataforma y sus datos, en caso que olvide su contraseña."
+msgstr ""
+"Recomendamos que acceda a la sección “Preferencias” para descargar su “Clave "
+"de Recuperación de Cuenta” y almacenarla de forma segura. Esta clave será "
+"necesaria para recuperar su acceso a la plataforma y sus datos, en caso que "
+"olvide su contraseña."
 
 msgid "We will try to get back to you as soon as possible."
 msgstr "Intentaremos responderle tan pronto como sea posible."
@@ -1579,17 +1621,17 @@ msgstr "Débil"
 msgid "Welcome!"
 msgstr "¡Bienvenido!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Denunciante"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Último acceso del denunciante"
 
 msgid "Whistleblowing Policy"
 msgstr "Política de denuncias"
 
 msgid "Whistleblowing button"
-msgstr "Botón para presentar la denuncia."
+msgstr "Botón para presentar la denuncia"
 
 msgid "Width"
 msgstr "Ancho"
@@ -1602,8 +1644,8 @@ msgid ""
 "only anonymous submissions"
 msgstr "Se está conectando al servidor de forma no anónima y este servidor sólo soporta entregas anónimas"
 
-msgid "You are operating on behalf of a whistleblower."
-msgstr "Usted está actuando en nombre de un denunciante."
+msgid "You are entering a report received through other channels."
+msgstr ""
 
 msgid ""
 "You are strongly advised to visit this site using the app called Tor "
@@ -1617,7 +1659,7 @@ msgid "You have completed the platform wizard."
 msgstr "Ha completado con éxito el asistente de la plataforma."
 
 msgid "You have reached the maximum number of selectable recipients."
-msgstr "Ha alcanzado el numero máximo de destinatarios seleccionables"
+msgstr "Ha alcanzado el numero máximo de destinatarios seleccionables."
 
 msgid "You must select at least one recipient."
 msgstr "Debe seleccionar al menos un destinatario."
@@ -1628,6 +1670,7 @@ msgstr "Su nueva dirección de correo electrónico ha sido validada."
 msgid "Your report was successful."
 msgstr "Su denuncia se presentó correctamente."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "¡Su plataforma para recibir denuncias ya está casi lista!"
 
@@ -1651,9 +1694,6 @@ msgstr "por favor, introduzca únicamente números."
 
 msgid "seconds"
 msgstr "segundos"
-
-msgid "File a report"
-msgstr "Presentar una denuncia"
 
 msgid "Select a reporting channel:"
 msgstr "Seleccione un canal de denuncias:"
@@ -1770,6 +1810,7 @@ msgstr "Saludos cordiales,"
 msgid "Account activation"
 msgstr "Activación de la cuenta"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Su plataforma para denunciantes está accesible ahora en:"
 
@@ -1784,22 +1825,6 @@ msgstr "La plataforma sera automáticamente eliminada en:"
 
 msgid "Access instructions"
 msgstr "Instrucciones de acceso"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "El número de actividades detectadas recientemente parece ser más alto del habitual."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Esto podría ser un signo de un ataque ( por ejemplo, debido a un ataque de flood en tu servidor) o simplemente debido a una sobrecarga de de uso de tu proyecto."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Examine el asunto para determinar si es legítimo o no."
-
-msgid "The activities with unusual stats are:"
-msgstr "Las actividades con estadísticas inusuales son:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr "Espacio disponible en disco: {FreeMemory}/{TotalMemory}"
@@ -1820,14 +1845,6 @@ msgid ""
 msgstr "La tecnología de GlobaLeaks incluye un componente de comprobación del estado del servidor que le alertará en caso de que algo requiera tu atención."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Para más información, inicie sesión en la interfaz de Administración y mire en las secciones de \"Estadísticas del sistema\" y \"Anomalías\"."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Anomalía detectada en {NodeName}"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Este es un correo para informarle de que la clave PGP de los siguientes usuarios va a caducar o ya lo ha hecho:"
@@ -1840,6 +1857,7 @@ msgstr "Sin una clave PGP válida, el sistema no podrá enviarle notificaciones 
 msgid "PGP key expiration alert"
 msgstr "Alerta de caducidad de clave PGP"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Se ha registrado un nuevo sitio para denunciantes."
 
@@ -1855,8 +1873,9 @@ msgstr "Nombre: {Name}"
 msgid "Email: {Email}"
 msgstr "Correo electrónico: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
-msgstr "Se ha registrado el nuevo sitio para denunciantes."
+msgstr "Se ha registrado el nuevo sitio para denunciantes"
 
 msgid ""
 "This is a test email sent out from the platform's administrative interface."
@@ -1892,6 +1911,7 @@ msgstr "De: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Fecha: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "De: Denunciante"
 
@@ -1931,50 +1951,56 @@ msgid "The system will keep trying."
 msgstr "El sistema continuará intentándolo."
 
 msgid "Failed HTTPS certificate renewal"
-msgstr "Fallo en la renovación del certificado HTTPS."
+msgstr "Fallo en la renovación del certificado HTTPS"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Este correo electrónico es para notificarle que un custodio le ha autorizado a acceder a la identidad del informante para la denuncia {TipNum}."
+msgstr ""
+"Este correo electrónico es para notificarle que un custodio le ha autorizado "
+"a acceder a la identidad del informante para la denuncia {TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "Se puede acceder a la denuncia desde:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Acceso a la identidad del denunciante autorizada"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Este correo electrónico es para notificarle que un custodio le ha negado el acceso a la identidad del informante para la denuncia {TipNum}."
+msgstr ""
+"Este correo electrónico es para notificarle que un custodio le ha negado el "
+"acceso a la identidad del informante para la denuncia {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Acceso a la identidad del denunciante denegado"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Este correo electrónico es para notificarle que un destinatario ha solicitado acceder a la identidad del denunciante para la denuncia {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "La petición puede ser accedida desde:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Nueva petición de acceso a la identidad de un denunciante"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Este correo electrónico es para notificarle que el denunciante para la denuncia {TipNum} ha proporcionado su identidad."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "El denunciante ha proporcionado su identidad"
 
 msgid ""
 "You're receiving this email because a password reset has been requested for "
 "the account: {Username}"
-msgstr "Recibe este correo porque se ha solicitado un restablecimiento de la contraseña para la cuenta {Username}"
+msgstr "Recibe este correo porque se ha solicitado un restablecimiento de la contraseña para la cuenta: {Username}"
 
 msgid ""
 "If you didn't make this request, you may safely ignore and delete this "
@@ -2065,10 +2091,13 @@ msgid "This email is to remind you the presence of unread or updated reports."
 msgstr "Este correo electrónico es para recordarle que existen denuncias no leídas o actualizadas."
 
 msgid "Reminder about unread or updated reports"
-msgstr "Recordar la existencia de denuncias no leídas o actualizadas."
+msgstr "Recordar la existencia de denuncias no leídas o actualizadas"
 
 msgid "Role: {Role}"
 msgstr "Rol: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Contraseña: {Password}"
+
+msgid "Reset password"
+msgstr "Establecer contraseña"

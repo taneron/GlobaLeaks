@@ -1,4 +1,4 @@
-import {ApplicationRef, Component, inject} from "@angular/core";
+import {Component, inject} from "@angular/core";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
 import {AppConfigService} from "@app/services/root/app-config.service";
@@ -7,21 +7,19 @@ import {AppDataService} from "@app/app-data.service";
 import {TranslationService} from "@app/services/helper/translation.service";
 import {HttpService} from "@app/shared/services/http.service";
 import {ActivatedRoute, Router} from "@angular/router";
-import {NgClass} from "@angular/common";
 import {NgSelectComponent, NgOptionComponent} from "@ng-select/ng-select";
 import {FormsModule} from "@angular/forms";
 import {ReceiptComponent} from "../../../receipt/receipt.component";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 import {OrderByPipe} from "@app/shared/pipes/order-by.pipe";
 import {NgbTooltipModule} from '@ng-bootstrap/ng-bootstrap';
 
 
 @Component({
-    selector: "views-user",
+    selector: "src-user",
     templateUrl: "./user.component.html",
     standalone: true,
-    imports: [NgbTooltipModule, NgClass, NgSelectComponent, FormsModule, NgOptionComponent, ReceiptComponent, TranslateModule, TranslatorPipe, OrderByPipe]
+    imports: [NgbTooltipModule, NgSelectComponent, FormsModule, NgOptionComponent, ReceiptComponent, TranslatePipe, OrderByPipe]
 })
 export class UserComponent {
   protected activatedRoute = inject(ActivatedRoute);
@@ -34,51 +32,59 @@ export class UserComponent {
   protected translationService = inject(TranslationService);
   private router = inject(Router);
 
-  private lastLang: string | null = null;
-
-  constructor(private appRef: ApplicationRef) {
+  constructor() {
     this.onQueryParameterChangeListener();
+  }
+
+  onChangeLanguage(language: string) {
+    this.translationService.setLanguage(language);
+    this.appConfigService.reload();
   }
 
   onQueryParameterChangeListener() {
     this.activatedRoute.queryParams.subscribe(params => {
-      const currentLang = params['lang'];
-      const isSubmissionRoute = this.router.url.includes('/submission');
-      const storageLanguage = sessionStorage.getItem("language");
+      const storedLang = sessionStorage.getItem("language");
+      const langParam = params['lang'];
       const languagesEnabled = this.appDataService.public.node.languages_enabled;
 
-      if (currentLang && languagesEnabled.includes(currentLang)) {
-        if (isSubmissionRoute && this.lastLang && this.lastLang !== currentLang) {
-          location.reload();
-        }
-        else if (storageLanguage !== currentLang) {
-          this.translationService.onChange(currentLang);
-          sessionStorage.setItem("language", currentLang);
-          if (!isSubmissionRoute) {
-            this.appConfigService.reinit(true);
-            this.utilsService.reloadCurrentRouteFresh();
-          }
+      if (langParam && languagesEnabled.includes(langParam)) {
+        // The language of the URL may be already the one in use, as it is
+        // preferred also on the first load: then it is enough to drop it
+        const reload = langParam !== storedLang;
+
+        sessionStorage.setItem("language", langParam);
+
+        // Get current hash
+        const hash = window.location.hash; // e.g., "#!/some/path?lang=en&foo=bar"
+
+        // Split path and query
+        const [path, query] = hash.split('?');
+
+        // Remove the 'lang' param from the query if present
+        const newQuery = query
+          ? query
+              .split('&')
+              .filter(param => !param.startsWith('lang='))
+              .join('&')
+          : '';
+
+        // Rebuild hash
+        window.location.hash = newQuery ? `${path}?${newQuery}` : path;
+
+        if (reload) {
+          window.location.reload();
         }
       }
-      this.lastLang = currentLang;
     });
   }
 
   onLogout(event: Event) {
     event.preventDefault();
     const promise = () => {
-      this.translationService.onChange(this.appDataService.public.node.default_language);
-      this.appConfigService.reinit(false);
+      this.appConfigService.reinit();
       this.appConfigService.onValidateInitialConfiguration();
     };
 
     this.authentication.logout(promise);
-  }
-
-  onChangeLanguage() {
-    this.translationService.onChange(this.translationService.language);
-    this.appConfigService.reinit(true);
-    this.utilsService.reloadCurrentRouteFresh(true);
-    this.appRef.tick();
   }
 }

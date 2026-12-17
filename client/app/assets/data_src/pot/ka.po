@@ -5,13 +5,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2016-2018,2020-2022\n"
-"Language-Team: Georgian (http://app.transifex.com/otf/globaleaks/language/ka/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Georgian <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/ka/>\n"
+"Language: ka\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ka\n"
-"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -36,14 +39,12 @@ msgid "Access requested"
 msgstr "წვდომის მოთხოვნა"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "ინსტრუქტორის ინტენტობაზე წვდომა მოთხოვნილია მეურვესთან."
 
 msgid "Account recovery key"
 msgstr "ანგარიშის აღდგენის კოდი"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "საქმიანობა"
@@ -90,16 +91,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "დართეთ ნება მიმღებს წაშალოს ანგარიშები"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "დართეთ ნება ინსტრუქტორს დაამატოს ანგარიშზე დანართები"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "დართეთ ნება ინტრუქტორმა დააკომენტაროს"
 
 msgid "Allow users to sign up"
 msgstr "მომხმარებლებისთვის რეგისტრაციის ნების დართვა"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "ინსტრუქტორზე წვდომის დაშვება აირჩიოს მიმღებები"
 
 msgid "Allowed IP addresses"
@@ -159,7 +160,7 @@ msgstr "ავტორიზაცია"
 msgid "Authorize"
 msgstr "ავტორიზაცია"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "ინსტრუქტორის ვინაობაზე წვდომის მოთხოვნის ავტორიზება"
 
 msgid "Authorized"
@@ -322,7 +323,7 @@ msgstr "უარყოფილი"
 msgid "Deny"
 msgstr "უარყოფა"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "ინსტრუქტორის ვინაობაზე წვდომის მოთხოვნის უარყოფა"
 
 msgid "Description"
@@ -445,6 +446,9 @@ msgstr "ჩართული"
 msgid "Enter a name for the copy"
 msgstr "შეიყვანეთ სახელი ასლისთვის"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "შეიყვანეთ ორფაქტორიანი ავტორიზაციის კოდი"
 
@@ -511,7 +515,7 @@ msgstr ""
 msgid "Footer"
 msgstr "კოლონტიტული"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -566,7 +570,7 @@ msgstr "წვდომის დაშვება"
 msgid "Group of questions"
 msgstr "შეკითხვების ჯგუფი"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "თქვენ უკვე შეავსეთ ანგარიში? შეიყვანეთ თქვენი მიმღები."
 
 msgid "Hidden"
@@ -581,6 +585,7 @@ msgstr "მაღალი"
 msgid "Hint"
 msgstr "მინიშნება"
 
+#, fuzzy
 msgid "Home"
 msgstr "მთავარი"
 
@@ -692,6 +697,9 @@ msgstr "პლატფორმა ხელმისაწვდომი ი�
 
 msgid "License"
 msgstr "ლიცენზია"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "შიდა მომხმარებლების წვდომის ჟურნალი"
@@ -844,6 +852,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "ერთ ან მეტ მიმღებს ჯერ არ შეუსრულებია პირველი შესვლა. ეს ნიშნავს, რომ ისინი არ მიიღებენ ანგარიშებს."
 
+msgid "Open"
+msgstr "გახსნა"
+
 msgid "Opened"
 msgstr "გახსნილი"
 
@@ -940,7 +951,7 @@ msgstr "შეკითხვის ჯგუფი"
 msgid "Question templates"
 msgstr "შეკითხვის შაბლონები"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "შესაძლო ინსტრუქტორებთან შუამდგომლობის შეკითხვა"
 
 msgid "Questionnaire"
@@ -954,6 +965,9 @@ msgstr "კითხვარები"
 
 msgid "Questions"
 msgstr "შეკითხვები"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -991,7 +1005,7 @@ msgstr "რეგულარული ექსპრესია"
 msgid "Regular expression validator"
 msgstr "რეგულარული ექსპრესიის ვალიდაცია"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "გახსოვდეს ამ ანგარიშის მიმღები."
 
 msgid "Reminder date"
@@ -1021,7 +1035,7 @@ msgstr "სტატუსების ანგარიში"
 msgid "Reports"
 msgstr "ანგარიშები"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "მინსტრუქტორის იდენტობაზე წვდომის მოთხოვნა"
 
 msgid "Request date"
@@ -1066,7 +1080,7 @@ msgstr "რესურსი ვერ მოიძებნა"
 msgid "Restrict access to specific IP addresses"
 msgstr "კონკრეტულ IP მისამართებზე წვდომის შეზღუდვა"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1240,7 +1254,13 @@ msgstr "წარდგენები გამორთულია"
 msgid "Submit"
 msgstr "წარდგენა"
 
+msgid "Submit a report"
+msgstr "ანგარიშის დაფაილება"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1314,10 +1334,13 @@ msgid ""
 "deselected:"
 msgstr "შემდეგი მიმღებები მიიღბენ თქვენს ანგარიშს და არჩევას ვერ გააუქმებთ:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "თქვენი დარღვევების შეტყობინების პლატფორმის შექმნაში დაგეხმარებათ შემდეგი ეტაპობრივი პროცედურა."
+msgstr ""
+"თქვენი დარღვევების შეტყობინების პლატფორმის შექმნაში დაგეხმარებათ შემდეგი "
+"ეტაპობრივი პროცედურა."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1350,7 +1373,7 @@ msgstr "წარდგენილი აღდგენის კოდი ა
 msgid "The provided reset token is invalid or expired."
 msgstr "წარდგენილი გადატვირთვის ტოკენი არასწორია ან ვადაგასულია."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "მიმღები არასწორია ან მოხსენება ვადაგასულია."
 
 msgid "The specified input is not valid."
@@ -1374,10 +1397,10 @@ msgstr "მომხმარებელი იძულებული იქ�
 msgid "The validation link is either incorrect or has expired."
 msgstr "შემოწმების ბმული არასწორია ან ვადაგასულია."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "ინსტრუქტორმა უკვე წაიკითხა უკანასკნელი განახლება"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "ინსტრუქტორს ჯერ არ წაუკითხა უკანასკნელი განახლება"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1464,8 +1487,8 @@ msgid "Use as default"
 msgstr "ნაგულისხმევად გამოყენება"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "შესასვლელად გამოიყენეთ 16-ციფრიანი მიღების დასტური. ეს მოგცემთ ჩვენ მიერ გამოგზავნილი ნებისმიერი შეტყობინების დათვალიერების და ასევე დამატებითი ინფორმაციის დამატების საშუალებას."
 
 msgid "Use the first site for administrative purposes only"
@@ -1516,12 +1539,17 @@ msgstr "ფაილ(ებ)ის ატვირთვის დასრუ�
 msgid "Warning"
 msgstr "გაფრთხილება"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "თუ გსურთ დაიცვათ მონაცემები დაკარგვისგან სიტუაციაში, როდესაც მიმღებები კარგავენ პაროლებს, გირჩევთ აირჩიოთ ეს ვარიანტი. მეორეს მხრივ, არ გირჩევთ ამ ფუნქციის გამოყენებას, თუ გსურთ სისტემის დაყენება, სადაც მხოლოდ მიმღებებს შეუძლიათ წარდგენებზე წვდომა."
+msgstr ""
+"თუ გსურთ დაიცვათ მონაცემები დაკარგვისგან სიტუაციაში, როდესაც მიმღებები "
+"კარგავენ პაროლებს, გირჩევთ აირჩიოთ ეს ვარიანტი. მეორეს მხრივ, არ გირჩევთ ამ "
+"ფუნქციის გამოყენებას, თუ გსურთ სისტემის დაყენება, სადაც მხოლოდ მიმღებებს "
+"შეუძლიათ წარდგენებზე წვდომა."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1539,10 +1567,10 @@ msgstr "სუსტი"
 msgid "Welcome!"
 msgstr "მოგესალმებით!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "დარღვევების შეტყობინების პორტალი"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "ინსტრუქტორის ბოლო წვდომა"
 
 msgid "Whistleblowing Policy"
@@ -1562,7 +1590,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "თქვენ უკავშირდებით სერვერს ანონიმურობის გარეშე და ეს სერვერი მხარხაჭერილია მხოლოდ ანონიმური წარდგენებისთვის"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1588,6 +1616,7 @@ msgstr "თქვენი ახალი ელფოსტის მისა
 msgid "Your report was successful."
 msgstr "შენი ანგარიში წარმატებულია."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "თქვენი ინსტრუქტორის პლათფორმა თითქმის მზადაა!"
 
@@ -1611,9 +1640,6 @@ msgstr "შეიყვანეთ მხოლოდ ციფრები"
 
 msgid "seconds"
 msgstr "წამში"
-
-msgid "File a report"
-msgstr "ანგარიშის დაფაილება"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1730,6 +1756,7 @@ msgstr "კეთილი სურვილებით,"
 msgid "Account activation"
 msgstr "ანგარიშის აქტივაცია"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "თქვენი ინსტრუქტორის პლატფორმა ახლა ხელმისაწვდომია:"
 
@@ -1744,22 +1771,6 @@ msgstr "პლატფორმა ავტომატურად წაი�
 
 msgid "Access instructions"
 msgstr "წვდომის ინსტრუქციები"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "აღმოჩენილი ბოლო აქტივობების რიცხვი, ჩანს ჩვეულზე მეტია."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "ეს შეიძლება იყოს თავდასხმის ნიშანი (მაგალითად, ვინმე თქვენი სერვერზე ყალბი ინფორმაციით წვდომას ცდილობს), ან უბრალოდ თქვენს პროექტზე მომატებულია ხილვადობა."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "შეისწავლეთ საკითხი მისი კანონიერების დასადგენად."
-
-msgid "The activities with unusual stats are:"
-msgstr "უჩვეულო აქტივობები სტატისტიკურად შემდეგია:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1780,14 +1791,6 @@ msgid ""
 msgstr "GlobaLeaks ტექნოლოგია მოიცავს სერვერის სტატუსის შემოწმების კომპონენტს, რომელიც იქნება გაფრთხილება იმ შემთხვევაში თუ რამე მოითხოვს თქვენს ყურადღებას."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "დამატებითი ინფორმაციის მისაღებად შედით ადმინისტრირების ინტერფეისში და გადახედეთ განყოფილებებს \"სისტემის სტატისტიკა\" და \"ანომალიები\"."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "ანომალია გამოვლინდა {NodeName}-ში"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "ეს არის ელექტრონული წერილი, რომელიც გაცნობებთ, რომ შემდეგი მომხმარებლების PGP გასაღებს ვადა ეწურება ან უკვე ამოეწურა:"
@@ -1800,6 +1803,7 @@ msgstr "უმოქმედო PGP გასაღებით, სისტ�
 msgid "PGP key expiration alert"
 msgstr "PGP გასაღები ვადის გასვლის შეხსენება"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "დარეგისტრირდა ინსტრუქტორის ახალი საიტი."
 
@@ -1815,6 +1819,7 @@ msgstr "სახელი: {Name}"
 msgid "Email: {Email}"
 msgstr "ელფოსტა: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "დარეგისტრირდა ახალი ინსტრუქტორის საიტი"
 
@@ -1852,6 +1857,7 @@ msgstr "ვისგან: {Author}"
 msgid "Date: {EventTime}"
 msgstr "თარიღი: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "ავტორი: Whistleblower"
 
@@ -1893,42 +1899,48 @@ msgstr "სისტემა გააგრძელებს ცდას."
 msgid "Failed HTTPS certificate renewal"
 msgstr "HTTPS სერტიფიკატის განახლება წარუმატებელია"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "ეს არის ელწერილი, რომელიც გაცნობებთ, რომ მეუვემ დაადასტურა თქვენი წვდომა ინსტრუქტორის იდენდობაზე ანგარიშისათვის {TipNum}."
+msgstr ""
+"ეს არის ელწერილი, რომელიც გაცნობებთ, რომ მეუვემ დაადასტურა თქვენი წვდომა "
+"ინსტრუქტორის იდენდობაზე ანგარიშისათვის {TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "ანგარიშზე წვდომა შესაძლებელია:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "ინსტრუქტორის ინდენტობაზე წვდომა ავტორიზებულია"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "ეს არის ელწერილი შეტყობინებით, რომ მეუვემ უარჰყო თქვენი წვდომა ინტრუქტორის იდენტობაზე ანგარიშისთვის {TipNum}."
+msgstr ""
+"ეს არის ელწერილი შეტყობინებით, რომ მეუვემ უარჰყო თქვენი წვდომა ინტრუქტორის "
+"იდენტობაზე ანგარიშისთვის {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "წვდომა ინსტუქტორის იდენტობაზე უარყოფილია"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "ეს არის ელწერილი, რომელიც გაცნობებთ, რომ მიმღებმა მოითხოვა წვდომა ინსტრუქტორის იდენტობისათვის ანგარიშისთვის {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "მოთხოვნა შეიძლება იყოს ხელმისაწვდომი აქ:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "ახალი მოთხოვნა ინსტრუქტორის იდენტობაზე წვდომისთვის"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "ეს არის ელწერილი, რომელიც გაცნობებთ, რომ ინსტუქტორმა, ანგარიშისათვის {TipNum} მოგაწოდათ იდენტობა."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "ინსტრუქტორმა წარმოადგინა იდენტობა"
 
 msgid ""
@@ -2032,3 +2044,6 @@ msgstr "როლი: {Role}"
 
 msgid "Password: {Password}"
 msgstr "პაროლი: {Password}"
+
+msgid "Reset password"
+msgstr "პაროლის დაყენება"

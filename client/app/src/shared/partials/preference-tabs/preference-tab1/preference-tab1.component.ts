@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild, inject} from "@angular/core";
+import {ChangeDetectorRef, Component, ElementRef, OnInit, inject, viewChild} from "@angular/core";
 import {AppConfigService} from "@app/services/root/app-config.service";
 import {Constants} from "@app/shared/constants/constants";
 import {PreferenceResolver} from "@app/shared/resolvers/preference.resolver";
@@ -12,26 +12,23 @@ import {HttpService} from "@app/shared/services/http.service";
 import {
   EncryptionRecoveryKeyComponent
 } from "@app/shared/modals/encryption-recovery-key/encryption-recovery-key.component";
-import {TranslationService} from "@app/services/helper/translation.service";
-import {TranslateService, TranslateModule} from "@ngx-translate/core";
+import {TranslateService, TranslatePipe} from "@ngx-translate/core";
 import {ConfirmationWith2faComponent} from "@app/shared/modals/confirmation-with2fa/confirmation-with2fa.component";
 import {
   ConfirmationWithPasswordComponent
 } from "@app/shared/modals/confirmation-with-password/confirmation-with-password.component";
-import {NgClass, DatePipe} from "@angular/common";
+import {DatePipe} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
 
 @Component({
     selector: "src-preference-tab1",
     templateUrl: "./preference-tab1.component.html",
     standalone: true,
-    imports: [FormsModule, NgClass, DatePipe, TranslateModule, TranslatorPipe]
+    imports: [FormsModule, DatePipe, TranslatePipe]
 })
 export class PreferenceTab1Component implements OnInit {
-  private translationService = inject(TranslationService);
-  protected appConfigService = inject(AppConfigService);
   private cdr = inject(ChangeDetectorRef);
+  protected appConfigService = inject(AppConfigService);
   private translateService = inject(TranslateService);
   private httpService = inject(HttpService);
   private twoFactorAuthData = inject(TwoFactorAuthData);
@@ -49,17 +46,18 @@ export class PreferenceTab1Component implements OnInit {
   editingEmailAddress: boolean;
   languageModel = "";
   role = "";
-  @ViewChild('uploader') uploaderInput: ElementRef<HTMLInputElement>;
+  readonly uploaderInput = viewChild<ElementRef<HTMLInputElement>>('uploader');
 
   constructor() {
     this.languageModel = this.preferenceResolver.dataModel.language;
   }
 
   ngOnInit(): void {
-    this.role = this.utilsService.rolel10n(this.authenticationService.session.role);
+    this.role = this.utilsService.rolel10n(this.authenticationService.session?.role);
     this.role = this.role ? this.translateService.instant(this.role) : '';
     setTimeout(() => {
       this.languageModel = this.preferenceResolver.dataModel.language;
+      this.cdr.markForCheck();
     }, 150);
   }
 
@@ -83,12 +81,11 @@ export class PreferenceTab1Component implements OnInit {
 
       this.twoFactorAuthData.totp.secret = "";
       this.twoFactorAuthData.totp.qrcode_string = "";
-      this.twoFactorAuthData.totp.edit = false;
 
-      this.modalService.open(Enable2faComponent, {backdrop: 'static', keyboard: false});
+      this.modalService.open(Enable2faComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
 
     } else {
-      const modalRef = this.modalService.open(ConfirmationWith2faComponent, {backdrop: 'static', keyboard: false});
+      const modalRef = this.modalService.open(ConfirmationWith2faComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
       modalRef.componentInstance.confirmFunction = (secret: string) => {
         if (secret) {
           const data = {
@@ -98,11 +95,11 @@ export class PreferenceTab1Component implements OnInit {
 
           this.httpService.requestOperationsRecovery(data, this.utilsService.encodeString(secret)).subscribe(
             {
-              next: _ => {
+              next: () => {
                 this.preferenceResolver.dataModel.two_factor = !this.preferenceResolver.dataModel.two_factor;
                 this.utilsService.reloadCurrentRoute();
               },
-              error: (_: any) => {
+              error: () => {
                this.toggle2FA(event);
               }
             }
@@ -128,7 +125,8 @@ export class PreferenceTab1Component implements OnInit {
           const erk = response.data["text"].match(/.{1,4}/g).join("-");
           const modalRef = this.modalService.open(EncryptionRecoveryKeyComponent, {
             backdrop: 'static',
-            keyboard: false
+            keyboard: false,
+            ariaLabelledBy: 'modal-title'
           });
           modalRef.componentInstance.erk = erk;
         },
@@ -140,7 +138,8 @@ export class PreferenceTab1Component implements OnInit {
             const erk = error.error["text"].match(/.{1,4}/g).join("-");
             const modalRef = this.modalService.open(EncryptionRecoveryKeyComponent, {
               backdrop: 'static',
-              keyboard: false
+              keyboard: false,
+              ariaLabelledBy: 'modal-title'
             });
             modalRef.componentInstance.erk = erk;
           }
@@ -151,10 +150,10 @@ export class PreferenceTab1Component implements OnInit {
 
   getEncryptionRecoveryKey(event: Event) {
     let modalRef: NgbModalRef;
-    if (this.preferenceResolver.dataModel.two_factor) {
-      modalRef = this.modalService.open(ConfirmationWith2faComponent, {backdrop: 'static', keyboard: false});
+      if (this.preferenceResolver.dataModel.two_factor) {
+      modalRef = this.modalService.open(ConfirmationWith2faComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
     } else {
-      modalRef = this.modalService.open(ConfirmationWithPasswordComponent, {backdrop: 'static', keyboard: false});
+      modalRef = this.modalService.open(ConfirmationWithPasswordComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
     }
 
     modalRef.componentInstance.confirmFunction = (secret: string) => {
@@ -169,16 +168,10 @@ export class PreferenceTab1Component implements OnInit {
     const requestObservable = this.httpService.updatePreferenceResource(JSON.stringify(this.preferenceResolver.dataModel));
     requestObservable.subscribe(
       {
-        next: _ => {
-          this.translationService.onChange(this.preferenceResolver.dataModel.language);
-          this.cdr.detectChanges();
-          this.translationService.onChange(this.languageModel);
-          this.appConfigService.reinit(false);
-          this.utilsService.reloadCurrentRouteFresh(true);
-        },
-        error: _ =>{
-          if (this.uploaderInput) {
-            this.uploaderInput.nativeElement.value = "";
+        error: () =>{
+          const uploaderInput = this.uploaderInput();
+          if (uploaderInput) {
+            uploaderInput.nativeElement.value = "";
           }
         }
       }

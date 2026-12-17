@@ -2,6 +2,7 @@ import os
 
 from twisted.internet import abstract
 from twisted.internet.defer import inlineCallbacks
+from twisted.internet.threads import deferToThread
 
 from globaleaks import models
 from globaleaks.jobs.job import LoopingJob
@@ -9,7 +10,6 @@ from globaleaks.orm import transact
 from globaleaks.settings import Settings
 from globaleaks.utils.crypto import GCE
 from globaleaks.utils.log import log
-from globaleaks.utils.pgp import PGPContext
 
 
 __all__ = ['Delivery']
@@ -29,11 +29,8 @@ def file_delivery(session):
                              .filter(models.InternalFile.new.is_(True),
                                      models.InternalTip.id == models.InternalFile.internaltip_id) \
                              .order_by(models.InternalFile.creation_date) \
-                             .limit(20) \
                              .all()
 
-    # Extract InternalFile IDs for batch query
-    ifile_ids = [ifile.id for ifile, _ in ifile_tip_pairs]
     itip_ids = {ifile.id: ifile.internaltip_id for ifile, _ in ifile_tip_pairs}
 
     # Fetch all ReceiverTips and Users in one query
@@ -69,19 +66,6 @@ def file_delivery(session):
             whistleblowerfile.new = not ifile.creation_date == itip.creation_date
 
             session.add(whistleblowerfile)
-
-    for rfile, itip in session.query(models.ReceiverFile, models.InternalTip)\
-                               .filter(models.ReceiverFile.new.is_(True),
-                                       models.ReceiverFile.internaltip_id == models.InternalTip.id) \
-                               .order_by(models.ReceiverFile.creation_date) \
-                               .limit(20):
-        rfile.new = False
-
-        files_map[rfile.id] = {
-            'key': itip.crypto_tip_pub_key,
-            'src': rfile.id,
-            'dst': os.path.abspath(os.path.join(Settings.attachments_path, rfile.id)),
-        }
 
     return files_map
 
@@ -128,8 +112,8 @@ class Delivery(LoopingJob):
                 sf = self.state.get_tmp_file_by_name(file['src'])
 
                 if file['key']:
-                    write_encrypted_file(file['key'], sf, file['dst'])
+                    yield deferToThread(write_encrypted_file, file['key'], sf, file['dst'])
                 else:
-                    write_plaintext_file(sf, file['dst'])
-            except:
-                pass
+                    yield deferToThread(write_plaintext_file, sf, file['dst'])
+            except Exception as e:
+                log.err("Unable to deliver a receiver file: %s", e)

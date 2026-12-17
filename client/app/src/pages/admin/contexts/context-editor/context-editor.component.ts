@@ -1,5 +1,5 @@
-import {HttpClient} from "@angular/common/http";
-import {Component, EventEmitter, Input, OnInit, Output, inject} from "@angular/core";
+import {Component, OnInit, computed, inject, input, output} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {NgForm, FormsModule} from "@angular/forms";
 import {NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {DeleteConfirmationComponent} from "@app/shared/modals/delete-confirmation/delete-confirmation.component";
@@ -9,91 +9,69 @@ import {UsersResolver} from "@app/shared/resolvers/users.resolver";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {Observable} from "rxjs";
 import {contextResolverModel} from "@app/models/resolvers/context-resolver-model";
-import {questionnaireResolverModel} from "@app/models/resolvers/questionnaire-model";
 import {userResolverModel} from "@app/models/resolvers/user-resolver-model";
 import {nodeResolverModel} from "@app/models/resolvers/node-resolver-model";
-import {NgClass} from "@angular/common";
 import {ImageUploadDirective} from "@app/shared/directive/image-upload.directive";
 import {NgSelectComponent, NgOptionTemplateDirective} from "@ng-select/ng-select";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
 import {FilterPipe} from "@app/shared/pipes/filter.pipe";
+import {ListItemComponent} from "@app/shared/components/list-item/list-item.component";
 
 @Component({
     selector: "src-context-editor",
     templateUrl: "./context-editor.component.html",
     standalone: true,
-    imports: [ImageUploadDirective, FormsModule, NgbTooltipModule, NgSelectComponent, NgOptionTemplateDirective, NgClass, TranslatorPipe, FilterPipe]
+    imports: [TranslatePipe, ImageUploadDirective, FormsModule, NgbTooltipModule, NgSelectComponent, NgOptionTemplateDirective, FilterPipe, ListItemComponent]
 })
 export class ContextEditorComponent implements OnInit {
-  private http = inject(HttpClient);
   private modalService = inject(NgbModal);
   protected nodeResolver = inject(NodeResolver);
   private usersResolver = inject(UsersResolver);
   private questionnairesResolver = inject(QuestionnairesResolver);
   private utilsService = inject(UtilsService);
 
-  @Input() contextsData: contextResolverModel[];
-  @Input() contextResolver: contextResolverModel;
-  @Input() index: number;
-  @Input() editContext: NgForm;
-  @Output() dataToParent = new EventEmitter<string>();
-  editing: boolean = false;
-  showAdvancedSettings: boolean = false;
-  showSelect: boolean = false;
-  questionnairesData: questionnaireResolverModel[] = [];
-  usersData: userResolverModel[] = [];
+  readonly contextsData = input.required<contextResolverModel[]>();
+  readonly contextResolver = input.required<contextResolverModel>();
+  readonly index = input.required<number>();
+  readonly editContext = input.required<NgForm>();
+  readonly deleted = output<string>();
+  readonly reorder = output<{
+    index: number;
+    direction: number;
+}>();
+  editing = false;
+  showAdvancedSettings = false;
+  showSelect = false;
+  readonly questionnairesData = computed(() => this.questionnairesResolver.resource.value());
+  readonly usersData = computed(() => this.usersResolver.resource.value());
   nodeData: nodeResolverModel;
   selected = {value: []};
-  adminReceiversById: { [userId: string]: userResolverModel } = {};
+  readonly adminReceiversById = computed<Record<string, userResolverModel>>(() => this.utilsService.array_to_map(this.usersData()));
 
   ngOnInit(): void {
-    this.questionnairesData = this.questionnairesResolver.dataModel;
-
-    this.usersData = this.usersResolver.dataModel;
     this.nodeData = this.nodeResolver.dataModel;
-    this.adminReceiversById = this.utilsService.array_to_map(this.usersResolver.dataModel);
-  }
-
-  toggleEditing(): void {
-    this.editing = !this.editing;
-  }
-
-  swap($event: Event, index: number, n: number): void {
-    $event.stopPropagation();
-
-    const target = index + n;
-    if (target < 0 || target >= this.contextsData.length) {
-      return;
-    }
-
-    [this.contextsData[index], this.contextsData[target]] =
-      [this.contextsData[target], this.contextsData[index]];
-
-    this.http.put("api/admin/contexts", {
-      operation: "order_elements",
-      args: {ids: this.contextsData.map(c => c.id)},
-    }).subscribe();
   }
 
   moveUp(e: Event, idx: number): void {
-    this.swap(e, idx, -1);
+    e.stopPropagation();
+    this.reorder.emit({ index: idx, direction: -1 });
   }
 
   moveDown(e: Event, idx: number): void {
-    this.swap(e, idx, 1);
+    e.stopPropagation();
+    this.reorder.emit({ index: idx, direction: 1 });
   }
 
   swapReceiver(index: number, n: number): void {
     const target = index + n;
-    if (target > -1 && target < this.contextResolver.receivers.length) {
-      const tmp = this.contextResolver.receivers[target];
-      this.contextResolver.receivers[target] = this.contextResolver.receivers[index];
-      this.contextResolver.receivers[index] = tmp;
+    if (target > -1 && target < this.contextResolver().receivers.length) {
+      const tmp = this.contextResolver().receivers[target];
+      this.contextResolver().receivers[target] = this.contextResolver().receivers[index];
+      this.contextResolver().receivers[index] = tmp;
     }
   }
 
   receiverNotSelectedFilter(item: userResolverModel): boolean {
-    return this.contextResolver.receivers.indexOf(item.id) === -1;
+    return this.contextResolver().receivers.indexOf(item.id) === -1;
   }
 
   moveUpReceiver(index: number): void {
@@ -109,8 +87,8 @@ export class ContextEditorComponent implements OnInit {
   }
 
   moveReceiver(rec: userResolverModel): void {
-    if (rec && this.contextResolver.receivers.indexOf(rec.id) === -1) {
-      this.contextResolver.receivers.push(rec.id);
+    if (rec && this.contextResolver().receivers.indexOf(rec.id) === -1) {
+      this.contextResolver().receivers.push(rec.id);
       this.showSelect = false;
     }
   }
@@ -127,8 +105,8 @@ export class ContextEditorComponent implements OnInit {
       modalRef.componentInstance.scope = scope;
       modalRef.componentInstance.confirmFunction = () => {
         observer.complete()
-        return this.utilsService.deleteAdminContext(arg.id).subscribe(_ => {
-          this.utilsService.deleteResource(this.contextsData,arg);
+        return this.utilsService.deleteAdminContext(arg.id).subscribe(() => {
+	  this.deleted.emit(arg.id);
         });
       };
     });
@@ -138,8 +116,7 @@ export class ContextEditorComponent implements OnInit {
     if (context.additional_questionnaire_id === null) {
       context.additional_questionnaire_id = "";
     }
-    this.utilsService.updateAdminContext(context, context.id).subscribe(_ => {
-    });
+    this.utilsService.updateAdminContext(context, context.id).subscribe();
   }
 
 }

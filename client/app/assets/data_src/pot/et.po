@@ -6,13 +6,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Merle Mändmets, 2023\n"
-"Language-Team: Estonian (http://app.transifex.com/otf/globaleaks/language/et/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Estonian <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/et/>\n"
+"Language: et\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: et\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -37,14 +40,12 @@ msgid "Access requested"
 msgstr "Taotleti juurdepääsu"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Hoidja jaoks on taotletud juurdepääsu vihjeandja isikuandmetele."
 
 msgid "Account recovery key"
 msgstr "Konto taastamise võti"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Tegevused"
@@ -91,16 +92,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Luba saajal teavitusi kustutada"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Luba vihjeandjal teatele manuseid lisada"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Luba vihjeandjal kommentaare kirjutada"
 
 msgid "Allow users to sign up"
 msgstr "Luba kasutajate registreerumine"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Luba vihjeandjatel saajaid valida"
 
 msgid "Allowed IP addresses"
@@ -160,7 +161,7 @@ msgstr "Autoriseerimine"
 msgid "Authorize"
 msgstr "Luba"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Luba juurdepääs vihjeandja isikuandmetele"
 
 msgid "Authorized"
@@ -323,7 +324,7 @@ msgstr "Keelatud"
 msgid "Deny"
 msgstr "Keela"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Keela juurdepääs vihjeandja isikuandmetele"
 
 msgid "Description"
@@ -446,6 +447,9 @@ msgstr "Lubatud"
 msgid "Enter a name for the copy"
 msgstr "Sisestage koopia nimi"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Sisestage kaheastmelise autentimise kood"
 
@@ -512,7 +516,7 @@ msgstr "Itaalia maksukood"
 msgid "Footer"
 msgstr "Jalus"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -567,7 +571,7 @@ msgstr "Luba juurdepääs"
 msgid "Group of questions"
 msgstr "Küsimuste rühm"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Kas olete teavituse juba esitanud? Sisestage kättesaamiskood."
 
 msgid "Hidden"
@@ -582,6 +586,7 @@ msgstr "Kõrge"
 msgid "Hint"
 msgstr "Vihje"
 
+#, fuzzy
 msgid "Home"
 msgstr "Avaleht"
 
@@ -693,6 +698,9 @@ msgstr "Luba juurdepääsu platvormile ilma Tor-ita"
 
 msgid "License"
 msgstr "Litsents"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Registreeri sisemiste kasutajate kasutuskorrad"
@@ -845,6 +853,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Üks või mitu saajat ei ole veel esimest sisselogimist teinud. See tähendab, et nad ei saa teavitusi."
 
+msgid "Open"
+msgstr "Avatud"
+
 msgid "Opened"
 msgstr "Avatud"
 
@@ -941,7 +952,7 @@ msgstr "Küsimuste rühm"
 msgid "Question templates"
 msgstr "Küsimuste mallid"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Küsimus võimalike vihjeandjate leidmiseks"
 
 msgid "Questionnaire"
@@ -955,6 +966,9 @@ msgstr "Ankeedid"
 
 msgid "Questions"
 msgstr "Küsimused"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -992,7 +1006,7 @@ msgstr "Regulaaravaldis"
 msgid "Regular expression validator"
 msgstr "Regulaaravaldise validaator"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Pidage meeles selle teavituse kättesaamiskood."
 
 msgid "Reminder date"
@@ -1022,7 +1036,7 @@ msgstr "Teavituste staatused"
 msgid "Reports"
 msgstr "Teavitused"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Taotle juurdepääsu vihjeandja isikuandmetele"
 
 msgid "Request date"
@@ -1067,7 +1081,7 @@ msgstr "Ressurssi ei leitud"
 msgid "Restrict access to specific IP addresses"
 msgstr "Anna juurdepääsuõigus ainult kindlatele IP-aadressidele"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1241,7 +1255,13 @@ msgstr "Teabeesitused keelatud"
 msgid "Submit"
 msgstr "Esita"
 
+msgid "Submit a report"
+msgstr "Esita teavitus"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1315,10 +1335,12 @@ msgid ""
 "deselected:"
 msgstr "Järgmised saajad saavad teie teavituse ning nende valikut ei saanud tühistada:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Järgnev sammsammuline juhend aitab teil luua oma vihjeandmise platvormi."
+msgstr ""
+"Järgnev sammsammuline juhend aitab teil luua oma vihjeandmise platvormi."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1351,7 +1373,7 @@ msgstr "Sisestatud taastevõti ei kehti."
 msgid "The provided reset token is invalid or expired."
 msgstr "Sisestatud lähtestamistõend on kehtetu või aegunud."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Kättesaamiskood on kehtetu või teavitus on aegunud."
 
 msgid "The specified input is not valid."
@@ -1375,10 +1397,10 @@ msgstr "Kasutaja peab järgmisel sisselogimisel parooli vahetama."
 msgid "The validation link is either incorrect or has expired."
 msgstr "Valideerimislink on vale või aegunud."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Vihjeandja on viimast teavitust juba lugenud"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Vihjeandja ei ole veel viimast teavitust lugenud"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1465,8 +1487,8 @@ msgid "Use as default"
 msgstr "Kasuta vaikimisi"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Kasutage 16-kohalist kättesaamiskoodi sisselogimiseks. See võimaldab vaadata teateid, mille oleme teile saatnud, ja lisada täiendavat teavet."
 
 msgid "Use the first site for administrative purposes only"
@@ -1517,12 +1539,17 @@ msgstr "Oodake, kuni fail(id) on üles laaditud."
 msgid "Warning"
 msgstr "Hoiatus"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Soovitame valida selle suvandi, kui soovite kaitsta andmeid kaotsimineku eest olukorras, kus saajad kaotavad oma paroolid. Teisest küljest ei soovita me seda funktsiooni kasutada, kui soovite seadistada süsteemi, kus ainult saajad pääsevad teabeesitustele ligi."
+msgstr ""
+"Soovitame valida selle suvandi, kui soovite kaitsta andmeid kaotsimineku "
+"eest olukorras, kus saajad kaotavad oma paroolid. Teisest küljest ei soovita "
+"me seda funktsiooni kasutada, kui soovite seadistada süsteemi, kus ainult "
+"saajad pääsevad teabeesitustele ligi."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1540,10 +1567,10 @@ msgstr "Nõrk"
 msgid "Welcome!"
 msgstr "Tere tulemast!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Vihjeandja"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Vihjeandja viimane sisselogimine"
 
 msgid "Whistleblowing Policy"
@@ -1563,7 +1590,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Teie ühendus serveriga ei ole anonüümne ja see server toetab ainult anonüümseid teabeesitusi."
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1589,6 +1616,7 @@ msgstr "Teie uus meiliaadress on valideeritud."
 msgid "Your report was successful."
 msgstr "Teie teavitus on esitatud."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Teie vihjeandmise platvorm on peaaegu valmis."
 
@@ -1612,9 +1640,6 @@ msgstr "sisestage ainult numbreid."
 
 msgid "seconds"
 msgstr "sekundit"
-
-msgid "File a report"
-msgstr "Esita teavitus"
 
 msgid "Select a reporting channel:"
 msgstr "Vali teavituskanal"
@@ -1731,6 +1756,7 @@ msgstr "Lugupidamisega"
 msgid "Account activation"
 msgstr "Konto aktiveerimine"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Teie vihjeandmise platvorm on nüüd ligipääsetav aadressil:"
 
@@ -1745,22 +1771,6 @@ msgstr "Platvorm kustutatakse automaatselt järgmisel kuupäeval:"
 
 msgid "Access instructions"
 msgstr "Ligipääsujuhised"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Hiljuti tuvastatud tegevuste arv näib olevat tavapärasest suurem."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "See võib osutada ründele (näiteks keegi tulvab süsteemi üle võltsteabega) või lihtsalt intensiivsemale kasutusele, mis on tingitud teie projekti suuremast nähtavusest."
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Uurige asja, et teha kindlaks, kas see on seletatav või mitte."
-
-msgid "The activities with unusual stats are:"
-msgstr "Ebatavaliste statistiliste näitajatega tegevused on järgmised:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1781,14 +1791,6 @@ msgid ""
 msgstr "GlobaLeaksi tehnoloogia sisaldab serveri staatuse kontrollimise komponenti, mis annab teada, kui miski vajab teie tähelepanu."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Lisateabe saamiseks logige sisse administraatori liidesesse ja vaadake jaotisi \"System Stats\" ja \"Anomalies\"."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "Sõlmes {NodeName} tuvastati anomaalia"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Käesoleva meiliga teatame, et järgmiste kasutajate PGP võti on aegumas või juba aegunud:"
@@ -1801,6 +1803,7 @@ msgstr "Ilma kehtiva PGP võtmeta ei saa süsteem neile krüptitud teavitusi saa
 msgid "PGP key expiration alert"
 msgstr "PGP võtme aegumise hoiatus"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Uus vihjeandmise sait on registreeritud."
 
@@ -1816,6 +1819,7 @@ msgstr "Nimi: {Name}"
 msgid "Email: {Email}"
 msgstr "Meiliaadress: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Uus vihjeandmise sait registreeritud"
 
@@ -1853,6 +1857,7 @@ msgstr "Saatja: {Author}"
 msgid "Date: {EventTime}"
 msgstr "Kuupäev: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Saatja: vihjeandja"
 
@@ -1894,42 +1899,48 @@ msgstr "Süsteem jätkab üritamist."
 msgid "Failed HTTPS certificate renewal"
 msgstr "Nurjunud HTTPS-i sertifikaadi uuendamine"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Käesoleva meiliga teatame, et hoidja on andnud teile õiguse vaadata teavituse {TipNum} vihjeandja isikuandmeid."
+msgstr ""
+"Käesoleva meiliga teatame, et hoidja on andnud teile õiguse vaadata "
+"teavituse {TipNum} vihjeandja isikuandmeid."
 
 msgid "The report can be accessed at:"
 msgstr "Teavitust saab vaadata järgmisel aadressil:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Vihjeandja isikuandmete vaatamise õigus antud"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Käesoleva meiliga teatame, et hoidja ei andnud teile õigust vaadata teavituse {TipNum} vihjeandja isikuandmeid."
+msgstr ""
+"Käesoleva meiliga teatame, et hoidja ei andnud teile õigust vaadata "
+"teavituse {TipNum} vihjeandja isikuandmeid."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Vihjeandja isikuandmete vaatamise õigust ei antud"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Käesoleva meiliga teatame, et saaja on taotlenud juurdepääsu teavituse {TipNum} vihjeandja isikuandmetele."
 
 msgid "The request can be accessed at:"
 msgstr "Taotlust saab vaadata järgmisel aadressil:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Uus taotlus vihjeandja isikuandmete nägemiseks"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Käesoleva meiliga teatame, et teavituse {TipNum} esitanud vihjeandja on esitanud oma isikuandmed."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Vihjeandja on esitanud oma isikuandmed"
 
 msgid ""
@@ -2033,3 +2044,6 @@ msgstr "Roll: {Role}"
 
 msgid "Password: {Password}"
 msgstr "Parool: {Password}"
+
+msgid "Reset password"
+msgstr "Määra parool"

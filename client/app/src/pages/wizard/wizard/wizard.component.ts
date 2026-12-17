@@ -10,12 +10,10 @@ import {AppConfigService} from "@app/services/root/app-config.service";
 import {TitleService} from "@app/shared/services/title.service";
 import {UtilsService} from "@app/shared/services/utils.service";
 import {FormsModule} from "@angular/forms";
-import {NgClass} from "@angular/common";
 import {ProfileComponent} from "./template/profile/profile.component";
 import {PasswordStrengthValidatorDirective} from "@app/shared/directive/password-strength-validator.directive";
 import {PasswordMeterComponent} from "@app/shared/components/password-meter/password-meter.component";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 import {NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {CryptoService} from "@app/shared/services/crypto.service";
 
@@ -23,7 +21,7 @@ import {CryptoService} from "@app/shared/services/crypto.service";
     selector: "src-wizard",
     templateUrl: "./wizard.component.html",
     standalone: true,
-    imports: [FormsModule, NgbTooltipModule, NgClass, ProfileComponent, PasswordStrengthValidatorDirective, PasswordMeterComponent, TranslateModule, TranslatorPipe]
+    imports: [FormsModule, NgbTooltipModule, ProfileComponent, PasswordStrengthValidatorDirective, PasswordMeterComponent, TranslatePipe]
 })
 export class WizardComponent implements OnInit {
   private titleService = inject(TitleService);
@@ -37,7 +35,7 @@ export class WizardComponent implements OnInit {
   private utilsService = inject(UtilsService);
   private cryptoService = inject(CryptoService);
 
-  step: number = 1;
+  step = 1;
   emailRegexp = Constants.emailRegexp;
   password_score = 0;
   admin_password = "";
@@ -75,8 +73,7 @@ export class WizardComponent implements OnInit {
 
   ngOnInit() {
     if (this.appDataService.public.node.wizard_done) {
-      this.router.navigate(["/"]).then(_ => {
-      });
+      this.router.navigate(["/"]).then();
       return;
     }
     this.loadLicense();
@@ -101,10 +98,8 @@ export class WizardComponent implements OnInit {
     this.appDataService.updateShowLoadingPanel(false);
 
     const param = JSON.stringify(this.wizard);
-    this.httpService.requestWizard(param).subscribe
-    (
-      {
-        next: _ => {
+    this.httpService.requestWizard(param).subscribe({
+        next: () => {
           this.step += 1;
         }
       }
@@ -113,8 +108,8 @@ export class WizardComponent implements OnInit {
 
   goToAdminInterface() {
     const promise = () => {
-      this.translationService.onChange(this.translationService.language);
-      this.appConfigService.reinit(false);
+      this.translationService.setLanguage(this.translationService.language);
+      this.appConfigService.reinit();
       this.appConfigService.loadAdminRoute("/admin/home");
     };
     this.authenticationService.login(0, this.wizard.admin_username, this.admin_password, "", "", promise);

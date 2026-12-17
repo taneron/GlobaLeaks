@@ -1,4 +1,5 @@
-import {Component, Input, inject} from "@angular/core";
+import {Component, inject, input, output} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {AppDataService} from "@app/app-data.service";
 import {HttpService} from "@app/shared/services/http.service";
 import {NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
@@ -9,13 +10,13 @@ import {Status} from "@app/models/app/public-model";
 import {FormsModule} from "@angular/forms";
 
 import {SubStatusComponent} from "../substatuses/sub-status.component";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {ListItemComponent} from "@app/shared/components/list-item/list-item.component";
 
 @Component({
     selector: "src-substatusmanager",
     templateUrl: "./sub-status-manager.component.html",
     standalone: true,
-    imports: [FormsModule, NgbTooltipModule, SubStatusComponent, TranslatorPipe]
+    imports: [TranslatePipe, FormsModule, NgbTooltipModule, SubStatusComponent, ListItemComponent]
 })
 export class SubStatusManagerComponent {
   private appDataServices = inject(AppDataService);
@@ -24,20 +25,20 @@ export class SubStatusManagerComponent {
   private utilsService = inject(UtilsService);
 
   editing = false;
-  @Input() submissionsStatus: Status;
-  @Input() submissionStatuses: Status[];
-  @Input() index: number;
-  @Input() first: boolean;
-  @Input() last: boolean;
+  readonly submissionsStatus = input.required<Status>();
+  readonly submissionStatuses = input<Status[]>();
+  readonly index = input.required<number>();
+  readonly deleted = output<string>();
 
   isSystemDefined(state: Status): boolean {
     return ["new", "opened", "closed"].indexOf(state.id) !== -1;
   }
 
-  toggleEditing(submissionsStatus: Status): void {
-    if (this.isEditable(submissionsStatus)) {
-      this.editing = !this.editing;
-    }
+  // The statuses defined by the system keep their place, as the backend lists
+  // them: a status is moved only when the one it swaps with is movable too
+  isMovable(index: number): boolean {
+    const status = this.submissionStatuses()?.[index];
+    return !!status && !this.isSystemDefined(status);
   }
 
   isEditable(submissionsStatus: Status): boolean {
@@ -94,8 +95,7 @@ export class SubStatusManagerComponent {
 
   saveSubmissionsStatus(submissionsStatus: Status): void {
     const url = "api/admin/statuses/" + submissionsStatus.id;
-    this.httpService.requestUpdateStatus(url, submissionsStatus).subscribe(_ => {
-    });
+    this.httpService.requestUpdateStatus(url, submissionsStatus).subscribe();
   }
 
   openConfirmableModalDialog(arg: Status, scope: any): Observable<string> {
@@ -107,10 +107,17 @@ export class SubStatusManagerComponent {
       modalRef.componentInstance.confirmFunction = () => {
         observer.complete()
         const url = "api/admin/statuses/" + arg.id;
-        return this.utilsService.deleteStatus(url).subscribe(_ => {
-          this.utilsService.deleteResource(this.submissionStatuses, arg);
+        return this.utilsService.deleteStatus(url).subscribe(() => {
+          this.deleted.emit(arg.id);
         });
       };
     });
+  }
+
+  //onDelete(id: string) {
+  //  this.appDataServices.submissionStatuses = [...this.appDataServices.submissionStatuses.filter(i => i.id !== id)];
+  //}
+  onDelete(id: string) {
+    this.submissionsStatus().substatuses = [...this.submissionsStatus().substatuses.filter(i => i.id !== id)];
   }
 }

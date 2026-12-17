@@ -14,7 +14,7 @@ from zope.interface import implementer
 from globaleaks.utils.tls import ChainValidator, TLSServerContextFactory, new_tls_server_context
 
 
-class _NegotiationData(object):
+class _NegotiationData:
     """
     A container for the negotiation data.
     """
@@ -33,7 +33,7 @@ class _NegotiationData(object):
             context.set_alpn_protos(self.alpnProtocols)
 
 
-class _ContextProxy(object):
+class _ContextProxy:
     """
     A basic proxy object for the OpenSSL Context object that records the
     values of the ALPN callback, to ensure that they get set appropriately
@@ -58,14 +58,16 @@ class _ContextProxy(object):
     def __setattr__(self, attr, val):
         if attr in ('_obj', '_factory'):
             self.__dict__[attr] = val
-
-        return setattr(self._obj, attr, val)
+        else:
+            setattr(self._obj, attr, val)
 
     def __delattr__(self, attr):
-        return delattr(self._obj, attr)
+        if attr in ('_obj', '_factory'):
+            del self.__dict__[attr]
+        else:
+            delattr(self._obj, attr)
 
-
-class _ConnectionProxy(object):
+class _ConnectionProxy:
     """
     A basic proxy for an OpenSSL Connection object that returns a ContextProxy
     wrapping the actual OpenSSL Context whenever it's asked for.
@@ -96,7 +98,7 @@ class _ConnectionProxy(object):
 
 
 @implementer(IOpenSSLServerConnectionCreator)
-class SNIMap(object):
+class SNIMap:
     def __init__(self):
         self.default_context = None
         self.configs_by_tid = {}
@@ -137,8 +139,10 @@ class SNIMap(object):
 
     def selectContext(self, connection):
         try:
-            common_name = connection.get_servername().decode()
-        except:
+            common_name = connection.get_servername().decode().lower()
+        except (AttributeError, UnicodeDecodeError):
+            # AttributeError: get_servername() returned None (no SNI).
+            # UnicodeDecodeError: server_name not valid UTF-8.
             common_name = '127.0.0.1'
 
         context_factory = self.contexts_by_hostname.get(common_name)

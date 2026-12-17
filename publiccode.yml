@@ -1,11 +1,11 @@
 name: GlobaLeaks
-releaseDate: '2025-03-18'
-publiccodeYmlVersion: '0.4.0'
+releaseDate: '2026-10-28'
+publiccodeYmlVersion: '0.5.0'
 url: 'https://github.com/globaleaks/globaleaks-whistleblowing-software'
-landingURL: 'https://www.globaleaks.org/'
-roadmap: "https://docs.globaleaks.org/en/stable/roadmap/"
-logo: brand/assets/globaleaks-icon-color.svg
-softwareVersion: 5.0.63
+landingURL: 'https://globaleaks.org/'
+roadmap: "https://docs.globaleaks.org/en/stable/technical/roadmap.html"
+logo: brand/assets/svg/globaleaks-icon-color.svg
+softwareVersion: 5.0.101
 softwareType: standalone/web
 developmentStatus: stable
 platforms:
@@ -28,7 +28,9 @@ legal:
   license: AGPL-3.0
   mainCopyrightOwner: >-
     GlobaLeaks
-  repoOwner: GlobaLeaks
+organisation:
+  name: GlobaLeaks
+  uri: https://globaleaks.org
 intendedAudience:
   scope:
     - agriculture
@@ -80,13 +82,13 @@ localisation:
     - et
     - eu
     - fa
-    - fa_AF
+    - fa-AF
     - fi
     - fr
     - gl
     - he
-    - hr_HR
-    - hu_HU
+    - hr-HR
+    - hu-HU
     - id
     - it
     - ja
@@ -98,18 +100,19 @@ localisation:
     - lt
     - mg
     - mk
+    - mn
     - ms
     - my
-    - nb_NO
+    - nb-NO
     - nl
     - pl
     - ps
-    - pt_BR
-    - pt_PT
+    - pt-BR
+    - pt-PT
     - ro
     - ru
     - sk
-    - sl_SI
+    - sl-SI
     - sq
     - sr-ME
     - sr-RS
@@ -127,28 +130,25 @@ localisation:
     - uk
     - ur
     - vi
-    - zh_CN
-    - zh_HK
-    - zh_TW
-it:
-  conforme:
-    gdpr: true
-    lineeGuidaDesign: true
-    misureMinimeSicurezza: true
-    modelloInteroperabilita: true
+    - zh-CN
+    - zh-HK
+    - zh-TW
+IT:
+  piattaforme:
+    spid: true
 description:
   en:
     shortDescription: >-
       GlobaLeaks is a free and open-source whistleblowing software enabling anyone to
       easily set up and maintain a secure reporting platform
     longDescription: >-
-      [GlobaLeaks](https://www.globaleaks.org/) is a free and open-source whistleblowing
+      [GlobaLeaks](https://globaleaks.org/) is a free and open-source whistleblowing
       software enabling anyone to easily set up and maintain a secure reporting platform.
       Thanks to GlobaLeaks even non-technical people are be able to setup their
       own anonymous whistleblowing project. Designed to be user-friendly the
       software is customizable up to own needs and protects the whistleblower's
       privacy and submissions. GlobaLeaks targets
-      [many use cases](https://www.globaleaks.org/usecases/) and therefore
+      [many use cases](https://globaleaks.org/usecases/) and therefore
       it has been designed as a framework. Designed with flexibility in mind and
       translated in [more than 70 languages](https://www.transifex.com/otf/globaleaks)
       GlobaLeaks is nowadays adopted worldwide by more than 30000 projects.
@@ -240,18 +240,17 @@ description:
       - documentation/images/recipient/reports.en.png
       - documentation/images/recipient/report.en.png
   it:
-    genericName: Whistleblowing Software
     shortDescription: >-
       GlobaLeaks è software di whistleblowing libero e open-source che permette a tutti di creare
       e mantenere una piattaforma di segnalazione sicura
     longDescription: >-
-      [GlobaLeaks](https://www.globaleaks.org/) è software di whistleblowing libero e open-source
+      [GlobaLeaks](https://globaleaks.org/) è software di whistleblowing libero e open-source
       che permette a tutti di creare e mantenere una piattaforma di segnalazione sicura.
       Grazie a GlobaLeaks anche le persone non tecniche sono in grado di avviare il proprio
       progetto di whistleblowing anonimo. Progettato per essere intuitivo, il software è
       personalizzabile in base alle proprie esigenze e protegge la privacy e le comunicazioni
       dei segnalanti. GlobaLeaks si rivolge a
-      [molti casi d'uso](https://www.globaleaks.org/usecases/) e quindi è stato progettato
+      [molti casi d'uso](https://globaleaks.org/usecases/) e quindi è stato progettato
       come un framework. Progettato per essere altamente configurabile e tradotto in
       [oltre 70 lingue](https://www.transifex.com/otf/globaleaks), GlobaLeaks è oggi adottato
       in tutto il mondo da oltre 30000 progetti. La variegata gamma di utenti comprende media

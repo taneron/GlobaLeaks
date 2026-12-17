@@ -1,15 +1,14 @@
-import {Component, Input, inject} from "@angular/core";
+import {Component, inject} from "@angular/core";
 import {NgbModal, NgbTooltipModule} from "@ng-bootstrap/ng-bootstrap";
 import {HttpService} from "@app/shared/services/http.service";
 import {FormsModule} from "@angular/forms";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-tip-operation-file-identity-access-reply",
     templateUrl: "./tip-operation-file-identity-access-reply.component.html",
     standalone: true,
-    imports: [FormsModule, NgbTooltipModule, TranslateModule, TranslatorPipe]
+    imports: [FormsModule, NgbTooltipModule, TranslatePipe]
 })
 export class TipOperationFileIdentityAccessReplyComponent {
   private httpService = inject(HttpService);
@@ -17,7 +16,7 @@ export class TipOperationFileIdentityAccessReplyComponent {
 
 
   reply_motivation = "";
-  @Input() iar_id = "";
+  iar_id = "";
 
   cancel() {
     this.modalService.dismissAll();

@@ -1,15 +1,4 @@
-<div id="TipPageFilesInfoBox" class="card card-default" [attr.aria-expanded]="collapsed">
-  <div class="card-header clearfix" (click)="toggleColLapse()">
-    <span>{{'Attachments'|translate}}</span>
-    <span class="float-end">
-      @if (!collapsed) {
-        <i class="fa-solid fa-chevron-up" ngbTooltip="{{'Collapse' | translate}}"></i>
-      }
-      @if (collapsed) {
-        <i class="fa-solid fa-chevron-down" ngbTooltip="{{'Expand' | translate}}"></i>
-      }
-    </span>
-  </div>
+<div srcCollapsiblePanel id="TipPageFilesInfoBox" class="card" [collapsed]="collapsed" [label]="'Attachments' | translate" (toggle)="toggleColLapse()">
   @if (!collapsed) {
     <div class="card-body">
       <div class="table-responsive">
@@ -31,12 +20,19 @@
                 <td>{{file.name}}</td>
                 @if (wbTipService.tip.enable_whistleblower_download) {
                   <td>
-                    <button class="btn btn-sm btn-primary tip-action-download-file"
-                      [disabled]="file.error"
-                      ngbTooltip="{{'Download' | translate}}"
-                      (click)="downloadWBFile(file)">
-                      <i class="fa-solid fa-download"></i>
-                    </button>
+                    <!-- The content of a file masked by the recipients is refused to the whistleblower -->
+                    @if (file.masked) {
+                      <span class="btn btn-sm btn-primary"><i class="fas fa-ban"></i></span>
+                    } @else {
+                      <button class="btn btn-sm btn-primary tip-action-download-file"
+                        [disabled]="file.error"
+                        ngbTooltip="{{'Download' | translate}}"
+                        [attr.aria-label]="'Download' | translate"
+                        (click)="downloadWBFile(file)"
+                        type="button">
+                        <i class="fas fa-download"></i>
+                      </button>
+                    }
                   </td>
                 }
                 <td>{{file.creation_date | date:'dd-MM-yyyy HH:mm'}}</td>
@@ -50,7 +46,7 @@
       <br />
       @if (wbTipService.tip.status !== 'closed') {
         <div>
-          <src-rfile-upload-button [formUploader]=false [fileUploadUrl]="fileUploadUrl"></src-rfile-upload-button>
+          <src-rfile-upload-button [formUploader]=false [fileUploadUrl]="fileUploadUrl()"></src-rfile-upload-button>
         </div>
       }
     </div>

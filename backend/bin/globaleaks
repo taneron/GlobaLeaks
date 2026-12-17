@@ -11,14 +11,19 @@ import sys
 # Avoid writing bytecode files at runtime
 sys.dont_write_bytecode = True
 
-this_directory = os.path.dirname(__file__)
-root = os.path.abspath(os.path.join(this_directory, '..'))
-sys.path.insert(0, root)
+this_directory = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(this_directory)
+
+# Only prepend the source tree when running from a checkout (the package
+# sits next to this launcher). In the installed package globaleaks lives in
+# dist-packages, already on sys.path, so no insertion is needed.
+if os.path.isdir(os.path.join(root, 'globaleaks')):
+    sys.path.insert(0, root)
 
 from globaleaks.utils.utility import get_distribution_codename
 
-if get_distribution_codename() not in ['bookworm', 'noble'] :
-    print("WARNING: The recommended up-to-date platforms are Debian 12 (Bookworm) and Ubuntu 24.04 (Noble)")
+if get_distribution_codename() not in ['trixie', 'noble'] :
+    print("WARNING: The recommended up-to-date platforms are Debian 13 (Trixie) and Ubuntu 24.04 (Noble)")
     print("WARNING: Use one of these platforms to ensure best stability and security")
     print("WARNING: To upgrade your system consult: https://docs.globaleaks.org/en/stable/user/admin/UpgradeGuide.html")
 
@@ -62,6 +67,10 @@ parser.add_option("-z", "--devel-mode", action='store_true',
     help="set development mode [default: False]",
     dest="devel_mode", default=False)
 
+parser.add_option("-k", "--test-kdf", action='store_true',
+    help="derive passwords and receipts at a minimal cost, for tests only [default: False]",
+    dest="test_kdf", default=False)
+
 parser.add_option("-m", "--migrate-only", action='store_true',
     help="run only db and data migration scripts [default: False]",
     dest="migrate_only", default=False)
@@ -80,6 +89,11 @@ if options.version:
     print("GlobaLeaks version:", __version__)
     print("Database version:", DATABASE_VERSION)
     sys.exit(0)
+
+
+if os.geteuid() == 0:
+    print("This program must not be run as root")
+    sys.exit(1)
 
 
 Settings.load_cmdline_options(options)

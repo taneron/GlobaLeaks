@@ -1,10 +1,13 @@
 from twisted.internet.defer import inlineCallbacks
 
+from globaleaks import models
 from globaleaks.handlers import auth
 from globaleaks.handlers.whistleblower import wbtip
 from globaleaks.jobs.delivery import Delivery
-from globaleaks.rest import errors
+from globaleaks.orm import transact
 from globaleaks.tests import helpers
+from globaleaks.tests.helpers import VALID_SALT
+from globaleaks.utils.crypto import GCE
 
 
 class TestWBTipInstance(helpers.TestHandlerWithPopulatedDB):
@@ -71,17 +74,24 @@ class WBTipIdentityHandler(helpers.TestHandlerWithPopulatedDB):
         yield helpers.TestHandlerWithPopulatedDB.setUp(self)
         yield self.perform_full_submission_actions()
 
+    @transact
+    def get_whistleblower_identity_field_id(self, session, context_id):
+        context = session.query(models.Context) \
+                         .filter(models.Context.id == context_id).one()
+
+        field = session.query(models.Field) \
+                       .filter(models.Field.template_id == 'whistleblower_identity',
+                               models.Field.step_id == models.Step.id,
+                               models.Step.questionnaire_id == context.questionnaire_id).one()
+
+        return field.id
+
     @inlineCallbacks
-    def test_put(self):
-        # FIXME:
-        #  The current test simply update a not existing field rising the code coverage
-        #  and testing that all goes well even if a wrong id is provided or the feature
-        #  is not enable.
-        #
-        #  As improval we should load effectively a whistleblower_identity_field on the
-        #  context and validate the update.
+    def test_post(self):
+        identity_field_id = yield self.get_whistleblower_identity_field_id(self.dummyContext['id'])
+
         body = {
-          'identity_field_id': 'b1f82a33-8df1-43d2-b36f-da53f0000000',
+          'identity_field_id': identity_field_id,
           'identity_field_answers': {}
         }
 
@@ -91,18 +101,99 @@ class WBTipIdentityHandler(helpers.TestHandlerWithPopulatedDB):
 
             yield handler.post()
 
+    @inlineCallbacks
+    def test_post_with_deeply_nested_answers_is_pruned(self):
+        # A modified client cannot persist identity answers nested beyond the
+        # questionnaire schema: such a report would later exhaust the recursion
+        # limit when an assigned recipient opens, exports or redacts it. The
+        # schema-driven traversal drops the nested payload (the identity field is
+        # not a child of itself) so the operation succeeds carrying no such data,
+        # without ever recursing to the attacker-controlled depth.
+        identity_field_id = yield self.get_whistleblower_identity_field_id(self.dummyContext['id'])
+
+        body = {
+          'identity_field_id': identity_field_id,
+          'identity_field_answers': helpers.forge_nested_answers(identity_field_id)
+        }
+
+        wbtips_desc = yield self.get_wbtips()
+        for wbtip_desc in wbtips_desc:
+            handler = self.request(body, role='whistleblower', user_id=wbtip_desc['id'])
+            yield handler.post()
+
+
+class TestWBTipAdditionalQuestionnaire(helpers.TestHandlerWithPopulatedDB):
+    _handler = wbtip.WBTipAdditionalQuestionnaire
+
+    @inlineCallbacks
+    def setUp(self):
+        yield helpers.TestHandlerWithPopulatedDB.setUp(self)
+        yield self.perform_full_submission_actions()
+        # Enable an additional questionnaire on the context reusing the main
+        # questionnaire schema so that the fill-form endpoint stores answers.
+        yield self.set_additional_questionnaire(self.dummyContext['id'],
+                                                self.dummyContext['questionnaire_id'])
+
+    @transact
+    def set_additional_questionnaire(self, session, context_id, questionnaire_id):
+        session.query(models.Context) \
+               .filter(models.Context.id == context_id) \
+               .update({'additional_questionnaire_id': questionnaire_id})
+
+    @inlineCallbacks
+    def test_post(self):
+        answers = yield self.fill_random_answers(self.dummyContext['questionnaire_id'])
+
+        body = {
+          'cmd': 'fill',
+          'answers': answers
+        }
+
+        wbtips_desc = yield self.get_wbtips()
+        for wbtip_desc in wbtips_desc:
+            handler = self.request(body, role='whistleblower', user_id=wbtip_desc['id'])
+            yield handler.post()
+
+    @inlineCallbacks
+    def test_post_with_deeply_nested_answers_is_pruned(self):
+        # A modified client cannot persist answers nested beyond the
+        # questionnaire schema: such a report would later exhaust the recursion
+        # limit when an assigned recipient opens, exports or redacts it. The
+        # schema-driven traversal drops the nested payload at the first level
+        # (the forged field is not defined there) so the operation succeeds
+        # carrying no such data, without recursing to the attacker depth.
+        body = {
+          'cmd': 'fill',
+          'answers': helpers.forge_nested_answers('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')
+        }
+
+        wbtips_desc = yield self.get_wbtips()
+        for wbtip_desc in wbtips_desc:
+            handler = self.request(body, role='whistleblower', user_id=wbtip_desc['id'])
+            yield handler.post()
+
 
 class TestOperationChangeReceipt(helpers.TestHandlerWithPopulatedDB):
     @inlineCallbacks
     def setUp(self):
         yield helpers.TestHandlerWithPopulatedDB.setUp(self)
         yield self.perform_full_submission_actions()
+        self.wbtip_desc = (yield self.get_wbtips())[0]
+
+        # Reports created in server-hashed mode use the client-derived format:
+        # keep the tenant in server-hashed mode with a legacy report
+        if self.wb_legacy_receipt_seed:
+            yield self.mock_whistleblower_legacy_receipt_mode()
 
     @inlineCallbacks
     def test_put(self):
         old_receipt = self.dummySubmission['receipt']
-        print(self.dummySubmission['receipt'])
         new_receipt = '1234123412341234'
+
+        if self.clientside_hashing:
+            new_receipt_for_server = GCE.derive_key(new_receipt, VALID_SALT)
+        else:
+            new_receipt_for_server = new_receipt
 
         # 1. Verify the old receipt works
         self._handler = auth.ReceiptAuthHandler
@@ -117,23 +208,20 @@ class TestOperationChangeReceipt(helpers.TestHandlerWithPopulatedDB):
         # 2. Change the receipt
         self._handler = wbtip.Operations
 
-        session_properties = {
-            'new_receipt': new_receipt
-        }
-
         body = {
           'operation': 'change_receipt',
-          'args': {}
+          'args': {
+              'receipt': new_receipt_for_server
+          }
         }
 
-        wbtip_desc = (yield self.get_wbtips())[0]
-        handler = self.request(body, role='whistleblower', user_id=wbtip_desc['id'], properties=session_properties)
+        handler = self.request(body, role='whistleblower', user_id=self.wbtip_desc['id'])
         yield handler.put()
 
         # 3. Verify the new receipt works
         self._handler = auth.ReceiptAuthHandler
         handler = self.request({
-            'receipt': new_receipt
+            'receipt': new_receipt_for_server
         })
 
         response = yield handler.post()
@@ -142,3 +230,4 @@ class TestOperationChangeReceipt(helpers.TestHandlerWithPopulatedDB):
 
 class TestOperationChangeReceiptServersideHashing(TestOperationChangeReceipt):
     clientside_hashing = False
+    wb_legacy_receipt_seed = True

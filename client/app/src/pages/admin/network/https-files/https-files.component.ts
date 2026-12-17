@@ -1,4 +1,5 @@
-import {Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject} from "@angular/core";
+import {Component, ElementRef, OnInit, inject, input, viewChild, output} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {AuthenticationService} from "@app/services/helper/authentication.service";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ConfirmationComponent} from "@app/shared/modals/confirmation/confirmation.component";
@@ -10,13 +11,12 @@ import {TlsConfig} from "@app/models/component-model/tls-confiq";
 import {FileResource, FileResources} from "@app/models/component-model/file-resources";
 import {DatePipe} from "@angular/common";
 import {HttpsCsrGenComponent} from "../https-csr-gen/https-csr-gen.component";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
 
 @Component({
     selector: "src-https-files",
     templateUrl: "./https-files.component.html",
     standalone: true,
-    imports: [HttpsCsrGenComponent, DatePipe, TranslatorPipe]
+    imports: [TranslatePipe, HttpsCsrGenComponent, DatePipe]
 })
 export class HttpsFilesComponent implements OnInit {
   private authenticationService = inject(AuthenticationService);
@@ -25,12 +25,12 @@ export class HttpsFilesComponent implements OnInit {
   private modalService = inject(NgbModal);
   private utilsService = inject(UtilsService);
 
-  @Output() dataToParent = new EventEmitter<string>();
-  @Input() tlsConfig: TlsConfig;
-  @Input() state: number = 0;
-  @ViewChild('pkInput') pkInput: ElementRef<HTMLInputElement>;
-  @ViewChild('certificateInput') certificateInput: ElementRef<HTMLInputElement>;
-  @ViewChild('iCertificateInput') iCertificateInput: ElementRef<HTMLInputElement>;
+  readonly updated = output<void>();
+  readonly tlsConfig = input.required<TlsConfig>();
+  readonly state = input(0);
+  readonly pkInput = viewChild<ElementRef<HTMLInputElement>>('pkInput');
+  readonly certificateInput = viewChild<ElementRef<HTMLInputElement>>('certificateInput');
+  readonly iCertificateInput = viewChild<ElementRef<HTMLInputElement>>('iCertificateInput');
 
   nodeData: nodeResolverModel;
   fileResources: FileResources = {
@@ -55,7 +55,7 @@ export class HttpsFilesComponent implements OnInit {
           resource.content = str;
           this.httpService.requestCSRContentResource(resource.name, resource).subscribe({
            next:() => {
-              this.dataToParent.emit();
+              this.updated.emit();
             },
            error:()=> {
               this.clearInputFields();
@@ -69,34 +69,37 @@ export class HttpsFilesComponent implements OnInit {
   genKey() {
     const authHeader = this.authenticationService.getHeader();
     this.httpService.requestUpdateTlsConfigFilesResource("key", authHeader, this.fileResources.key).subscribe(() => {
-      this.dataToParent.emit();
+      this.updated.emit();
     });
   }
 
   deleteFile(fileResource: FileResource) {
-    const modalRef = this.modalService.open(ConfirmationComponent, {backdrop: 'static', keyboard: false});
+    const modalRef = this.modalService.open(ConfirmationComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
     modalRef.componentInstance.arg = fileResource.name;
     modalRef.componentInstance.confirmFunction = (arg: string) => {
       return this.httpService.requestDeleteTlsConfigFilesResource(arg).subscribe(() => {
         this.clearInputFields();
-        this.dataToParent.emit();
+        this.updated.emit();
       });
     };
     return modalRef.result;
   }
 
   clearInputFields(){
-    if (this.pkInput) {
-      this.pkInput.nativeElement.value = "";
+    const pkInput = this.pkInput();
+    if (pkInput) {
+      pkInput.nativeElement.value = "";
     }
-    if (this.certificateInput) {
-      this.certificateInput.nativeElement.value = "";
+    const certificateInput = this.certificateInput();
+    if (certificateInput) {
+      certificateInput.nativeElement.value = "";
     }
-    if (this.iCertificateInput) {
-      this.iCertificateInput.nativeElement.value = "";
+    const iCertificateInput = this.iCertificateInput();
+    if (iCertificateInput) {
+      iCertificateInput.nativeElement.value = "";
     }
   }
-  
+
   downloadCSR() {
     this.httpService.downloadCSRFile().subscribe(
       (response: Blob) => {
@@ -112,21 +115,21 @@ export class HttpsFilesComponent implements OnInit {
   }
 
   toggleCfg() {
-    this.utilsService.toggleCfg(this.authenticationService, this.tlsConfig, this.dataToParent);
+    this.utilsService.toggleCfg(this.authenticationService, this.tlsConfig(), this.updated);
   }
 
   resetCfg() {
-    const modalRef = this.modalService.open(ConfirmationComponent, {backdrop: 'static', keyboard: false});
+    const modalRef = this.modalService.open(ConfirmationComponent, {backdrop: 'static', keyboard: false, ariaLabelledBy: 'modal-title'});
     modalRef.componentInstance.arg = null;
     modalRef.componentInstance.confirmFunction = () => {
       return this.httpService.requestDeleteTlsConfigResource().subscribe(() => {
-        this.dataToParent.emit();
+        this.updated.emit();
       });
     };
     return modalRef.result;
   }
 
   isCsrSet(): boolean {
-    return !!this.tlsConfig.files.csr?.set;
+    return !!this.tlsConfig().files.csr?.set;
   }
 }

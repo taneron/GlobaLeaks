@@ -20,10 +20,16 @@ def db_create_step(session, tid, request, language):
     """
     fill_localized_keys(request, models.Step.localized_keys, language)
 
+    # Authorize: the questionnaire must belong to the requesting tenant
+    db_get(session,
+           models.Questionnaire,
+           (models.Questionnaire.id == request['questionnaire_id'],
+            models.Questionnaire.tid == tid))
+
     step = db_add(session, models.Step, request)
 
     for trigger in request.get('triggered_by_options', []):
-        db_create_option_trigger(session, trigger['option'], 'step', step.id, trigger.get('sufficient', True))
+        db_create_option_trigger(session, tid, trigger['option'], 'step', step.id, trigger.get('sufficient', True))
 
     for c in request['children']:
         c['tid'] = tid
@@ -44,6 +50,12 @@ def db_update_step(session, tid, step_id, request, language):
     :param language: the language of the step definition dict
     :return: a serialization of the object
     """
+    # Authorize: the target questionnaire must belong to the requesting tenant
+    db_get(session,
+           models.Questionnaire,
+           (models.Questionnaire.id == request['questionnaire_id'],
+            models.Questionnaire.tid == tid))
+
     step = db_get(session,
                          models.Step,
                          (models.Step.id == step_id,
@@ -60,18 +72,20 @@ def db_update_step(session, tid, step_id, request, language):
     db_reset_option_triggers(session, 'step', step.id)
 
     for trigger in request.get('triggered_by_options', []):
-        db_create_option_trigger(session, trigger['option'], 'step', step.id, trigger.get('sufficient', True))
+        db_create_option_trigger(session, tid, trigger['option'], 'step', step.id, trigger.get('sufficient', True))
 
     return serialize_step(session, tid, step, language)
 
 
 def db_delete_step(session, tid, step_id):
-    subquery = session.query(models.Questionnaire.id).filter(models.Questionnaire.tid == tid).subquery()
+    questionnaire_ids = [qid for (qid,) in session.query(models.Questionnaire.id).filter(
+        models.Questionnaire.tid == tid
+    ).all()]
 
     db_del(session,
            models.Step,
            (models.Step.id == step_id,
-            models.Step.questionnaire_id.in_(subquery)))
+            models.Step.questionnaire_id.in_(questionnaire_ids)))
 
 
 @transact

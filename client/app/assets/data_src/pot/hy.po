@@ -7,13 +7,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Armenian (http://app.transifex.com/otf/globaleaks/language/hy/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Armenian <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/hy/>\n"
+"Language: hy\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: hy\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -38,14 +41,12 @@ msgid "Access requested"
 msgstr "Մուտքի հայցն ուղարկվել է"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "Ազդարարի ինքնությունը հասանելի դարձնելու հայտը ներկայացվել է պահառուին։"
 
 msgid "Account recovery key"
 msgstr "Հաշվի վերականգնման բանալի"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "Գործունեություն"
@@ -92,16 +93,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "Թույլ տալ տվյալ հասցեատիրոջը ջնջել հաշվետվությունները"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "Թույլ տալ ազդարարին ֆայլեր կցել զեկույցին"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "Թույլ տալ իրազեկչին մեկնաբանություններ գրել"
 
 msgid "Allow users to sign up"
 msgstr "Թույլատրել օգտատերերին գրանցվել"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "Թույլ տալ ազդարարներին ընտրել իրենց հասցեատերերին"
 
 msgid "Allowed IP addresses"
@@ -161,7 +162,7 @@ msgstr "Լիազորում"
 msgid "Authorize"
 msgstr "Հաստատել"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "Հաստատել ազդարարի ինքնության մատչելիության հայտը"
 
 msgid "Authorized"
@@ -324,7 +325,7 @@ msgstr "Մերժված"
 msgid "Deny"
 msgstr "Մերժել"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "Մերժել ազդարարի ինքնության մատչելիության հայտը"
 
 msgid "Description"
@@ -447,6 +448,9 @@ msgstr "Ակտիվացված"
 msgid "Enter a name for the copy"
 msgstr "Մուտքագրեք պատճենի անունը"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "Մուտքագրեք երկու գործոնով նույնականացման կոդը"
 
@@ -513,7 +517,7 @@ msgstr ""
 msgid "Footer"
 msgstr "Էջի ստորին հատված"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -568,7 +572,7 @@ msgstr "Մուտքի իրավունք տրամադրել"
 msgid "Group of questions"
 msgstr "Հարցերի խումբ"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "Դուք արդեն զեկույց ներկայացրե՞լ եք: Մուտքագրեք ձեր անդորրագիրը:"
 
 msgid "Hidden"
@@ -583,6 +587,7 @@ msgstr "Բարձր"
 msgid "Hint"
 msgstr "Հուշում"
 
+#, fuzzy
 msgid "Home"
 msgstr "Գլխավոր էջ"
 
@@ -694,6 +699,9 @@ msgstr "Թույլ տալ, որ հարթակը հասանելի լինի առա�
 
 msgid "License"
 msgstr "Լիցենզիա"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "Ներքին օգտվողների մուտքի գրանցում"
@@ -846,6 +854,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "Մեկ կամ ավելի հասցեատերեր դեռ իրենց առաջին մուտքը չեն կատարել: Սա նշանակում է, որ նրանք չեն ստանա զեկույցներ:"
 
+msgid "Open"
+msgstr "Բացել"
+
 msgid "Opened"
 msgstr "Բացված"
 
@@ -942,7 +953,7 @@ msgstr "Հարցերի խումբ"
 msgid "Question templates"
 msgstr "Հարցերի ձևանմուշներ"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "Հարց պոտենցիալ ազդարարների համար"
 
 msgid "Questionnaire"
@@ -956,6 +967,9 @@ msgstr "Հարցաշարեր"
 
 msgid "Questions"
 msgstr "Հարցեր"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -993,7 +1007,7 @@ msgstr "Կանոնավոր արտահայտություն"
 msgid "Regular expression validator"
 msgstr "Կանոնավոր արտահայտության վավերացուցիչ"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "Հիշեք ձեր անդորրագրի կոդը այս զեկույցի համար:"
 
 msgid "Reminder date"
@@ -1023,7 +1037,7 @@ msgstr "Հաղորդել կարգավիճակների մասին"
 msgid "Reports"
 msgstr "Զզեկույցը"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "Հայցել իրազեկչի ինքնությանը մատչելիությունը"
 
 msgid "Request date"
@@ -1068,7 +1082,7 @@ msgstr "Ռեսուրսը հնարավոր չէ գտնել"
 msgid "Restrict access to specific IP addresses"
 msgstr "Սահմանափակել որոշակի IP հասցեների մուտքը"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1242,7 +1256,13 @@ msgstr "Հրապարակումներն արգելափակված են"
 msgid "Submit"
 msgstr "Ուղարկել"
 
+msgid "Submit a report"
+msgstr "Հաշվետվություն ներկայացնել"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1316,10 +1336,13 @@ msgid ""
 "deselected:"
 msgstr "Հետևյալ հասցեատերերը կստանան ձեր զեկույցը և չեն կարող ապընտրվել."
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "Հետևյալ քայլ առ քայլ ընթացակարգը կառաջնորդի ձեզ ձեր իրազեկչի հարթակը ստեղծելիս:"
+msgstr ""
+"Հետևյալ քայլ առ քայլ ընթացակարգը կառաջնորդի ձեզ ձեր իրազեկչի հարթակը "
+"ստեղծելիս:"
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1352,7 +1375,7 @@ msgstr "Ձեր մուտքագրած վերականգնման բանալին ան
 msgid "The provided reset token is invalid or expired."
 msgstr "Վերակայման կոդն անվավեր է, կամ ժամկետանց:"
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "Անդորրագիրն անվավեր է, կամ ժամկետանց:"
 
 msgid "The specified input is not valid."
@@ -1376,10 +1399,10 @@ msgstr "Օգտվողը պետք է փոխի իր գաղտնաբառը հաջոր
 msgid "The validation link is either incorrect or has expired."
 msgstr "Հաստատման հղումը անվավեր է կամ ժամկետանց:"
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "Իրազեկիչն արդեն ծանոթ է վերջին թարմացմանը"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "Իրազեկիչը դեռ չի տեսել վերջին թարմացումը"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1466,8 +1489,8 @@ msgid "Use as default"
 msgstr "Օգտագործել որպես լռելյայն"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "Մուտք գործելու համար օգտագործեք անդորրագրի 16 նիշանոց կոդը: Այն ձեզ թույլ կտա տեսնել մեր ուղարկած հաղորդագրությունները, ինչպես նաև ավելացնել լրացուցիչ տեղեկություններ:"
 
 msgid "Use the first site for administrative purposes only"
@@ -1518,12 +1541,18 @@ msgstr "Սպասեք ֆայլ(ներ)ի վերբեռնման ավարտին։"
 msgid "Warning"
 msgstr "Նախազգուշացում"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "Առաջարկում ենք ընտրել այս տարբերակը, եթե ցանկանում եք պաշտպանել տվյալները կորստից անգամ այն իրավիճակում, երբ ստացողները կորցնում են իրենց գաղտնաբառերը: Սակայն եթե ցանկանում եք ստեղծել այնպիսի համակարգ, որտեղ հրապարակումները հասանելի կլինեն միայն ստացողներին, խորհուրդ  չենք տա օգտագործել տվյալ գործառույթը։"
+msgstr ""
+"Առաջարկում ենք ընտրել այս տարբերակը, եթե ցանկանում եք պաշտպանել տվյալները "
+"կորստից անգամ այն իրավիճակում, երբ ստացողները կորցնում են իրենց "
+"գաղտնաբառերը: Սակայն եթե ցանկանում եք ստեղծել այնպիսի համակարգ, որտեղ "
+"հրապարակումները հասանելի կլինեն միայն ստացողներին, խորհուրդ  չենք տա "
+"օգտագործել տվյալ գործառույթը։"
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1541,10 +1570,10 @@ msgstr "Թույլ"
 msgid "Welcome!"
 msgstr "Բարի գալուստ"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "Ազդարար"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "Ազդարարի վերջին մուտքը"
 
 msgid "Whistleblowing Policy"
@@ -1564,7 +1593,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "Դուք անանունություն չեք պահում սերվերին միանալիս, մինչդեռ այս սերվերը հասանելի է միայն անանունության պայմանով։"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1590,6 +1619,7 @@ msgstr "Ձեր նոր էլեկտրոնային հասցեն հաստատված �
 msgid "Your report was successful."
 msgstr "Ձեր զեկույցը հաջողությամբ հաստատվեց։"
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "Ձեր ազդարարի հարթակը գրեթե պատրաստ է:"
 
@@ -1613,9 +1643,6 @@ msgstr "խնդրում ենք մուտքագրել միայն թվեր։"
 
 msgid "seconds"
 msgstr "վայրկյան"
-
-msgid "File a report"
-msgstr "Հաշվետվություն ներկայացնել"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1732,6 +1759,7 @@ msgstr "Հարգանքներով,"
 msgid "Account activation"
 msgstr "Հաշվի ակտիվացում"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "Ձեր ազդարարման հարթակն այժմ հասանելի է ՝"
 
@@ -1746,22 +1774,6 @@ msgstr "Հարթակն ինքնաբերաբար կջնջվի՝"
 
 msgid "Access instructions"
 msgstr "Մուտքի հրահանգներ"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "Վերջին ժամանակներում գրանցվել է սովորականից ակտիվ գործունեություն։"
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "Սա կարող է լինել հարձակման նշան (օրինակ՝ ինչ -որ մեկը ձեր սերվերը ողողել է կեղծ տեղեկություններով) կամ պարզապես գրանցված աճ՝ ձեր նախագծի ավելի մեծ տեսանելիության հետևանքով:"
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "Ուսումնասիրել իրավիճակը՝ որոշելու, թե արդյոք այն խնդրահարույց է:"
-
-msgid "The activities with unusual stats are:"
-msgstr "Անսովոր վիճակագրությամբ գործողություններն են."
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1782,14 +1794,6 @@ msgid ""
 msgstr "GlobaLeaks տեխնոլոգիան ներառում է սերվերի կարգավիճակի ստուգման բաղադրիչ, որը կզգուշացնի, եթե որևէ բան ձեր ուշադրության կարիքն ունենա։"
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "Լրացուցիչ տեղեկությունների համար մուտք գործեք Ադմինիստրատիվ միջերես և տեսե՛ք «Համակարգի Վիճակագրություն» և «Անոմալիաներ» բաժինները:"
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "{NodeName}-ում հայտնաբերվել է անոմալիա"
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "Այս հաղորդագրությունով ձեզ տեղեկացնում ենք, որ հետևյալ օգտատերերի PGP բանալիների վավերությունը շուտով սպառվելու է կամ արդեն սպառվել է."
@@ -1802,6 +1806,7 @@ msgstr "Առանց վավեր PGP բանալու, նրանք չեն կարողա
 msgid "PGP key expiration alert"
 msgstr "PGP բանալու վավերության ավարտի մասին ահազանգ"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "Գրանցվել է ազդարարման նոր կայք:"
 
@@ -1817,6 +1822,7 @@ msgstr "Անուն՝ {Name}"
 msgid "Email: {Email}"
 msgstr "Էլ.փոստ՝ {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "Գրանցվել է իրազեկման նոր կայք"
 
@@ -1854,6 +1860,7 @@ msgstr "Ումից՝ {Author}"
 msgid "Date: {EventTime}"
 msgstr "Ամսաթիվ՝ {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "Ումից՝ Ազդարար"
 
@@ -1895,42 +1902,48 @@ msgstr "Համակարգը կշարունակի փորձել:"
 msgid "Failed HTTPS certificate renewal"
 msgstr "Չհաջողվեց թարմացնել HTTPS վկայագիրը"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "Այս հաղորդագրությամբ տեղեկացնում ենք, որ պահառուն հաստատել է {TipNum} հաշվետվության ազդարարի ինքնությունը ճանաչելու ձեր հայտը:"
+msgstr ""
+"Այս հաղորդագրությամբ տեղեկացնում ենք, որ պահառուն հաստատել է {TipNum} "
+"հաշվետվության ազդարարի ինքնությունը ճանաչելու ձեր հայտը:"
 
 msgid "The report can be accessed at:"
 msgstr "Զեկույցը հասանելի է."
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "Ազդարարի ինքնության մատչելիության հայտը հաստատվել է"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "Այս հաղորդագրությամբ տեղեկացնում ենք, որ պահառուն մերժել է {TipNum} հաշվետվության ազդարարի ինքնությունը հասանելի դարձնելու ձեր հայտը:"
+msgstr ""
+"Այս հաղորդագրությամբ տեղեկացնում ենք, որ պահառուն մերժել է {TipNum} "
+"հաշվետվության ազդարարի ինքնությունը հասանելի դարձնելու ձեր հայտը:"
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "Ազդարարի ինքնության մատչելիության հայտը մերժվել է"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "Այս հաղորդագրությամբ տեղեկացնում ենք, որ հասցեատերը հայցել է ճանաչել {TipNum} հաշվետվության ազդարարի ինքնությունը։"
 
 msgid "The request can be accessed at:"
 msgstr "Հայտին կարող եք ծանոթանալ՝"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "Ազդարարի ինքնությունը մատչելիության նոր հայտ"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "Այս հաղորդագրությամբ տեղեկացնում ենք, որ {TipNum} հաշվետվության ազդարարը ձեզ համար մատչելի է դարձրել իր ինքնությունը:"
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "Ազդարարը ձեզ համար մատչելի է դարձրել իր ինքնությունը:"
 
 msgid ""
@@ -2034,3 +2047,6 @@ msgstr "Դեր՝ {Role}"
 
 msgid "Password: {Password}"
 msgstr "Գաղտնաբառ՝ {Password}"
+
+msgid "Reset password"
+msgstr "Սահմանել գաղտնաբառ"

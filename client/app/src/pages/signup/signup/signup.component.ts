@@ -6,14 +6,13 @@ import {Signup} from "@app/models/component-model/signup";
 
 import {SignupdefaultComponent} from "../templates/signupdefault/signupdefault.component";
 import {WbpaComponent} from "../templates/wbpa/wbpa.component";
-import {TranslateModule} from "@ngx-translate/core";
-import {TranslatorPipe} from "@app/shared/pipes/translate";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
     selector: "src-signup",
     templateUrl: "./signup.component.html",
     standalone: true,
-    imports: [SignupdefaultComponent, WbpaComponent, TranslateModule, TranslatorPipe]
+    imports: [SignupdefaultComponent, WbpaComponent, TranslatePipe]
 })
 export class SignupComponent implements OnInit {
   protected appDataService = inject(AppDataService);
@@ -46,16 +45,14 @@ export class SignupComponent implements OnInit {
   updateSubdomain() {
     this.signup.subdomain = "";
     if (this.signup.organization_name) {
-      this.signup.subdomain = this.signup.organization_name.replace(/[^\w]/gi, "").toLowerCase();
+      this.signup.subdomain = this.signup.organization_name.replace(/[^\w]/gi, "").toLowerCase().slice(0, 40);
     }
   }
 
   complete() {
     const param = JSON.stringify(this.signup);
-    this.httpService.requestSignup(param).subscribe
-    (
-      {
-        next: _ => {
+    this.httpService.requestSignup(param).subscribe({
+        next: () => {
           this.step += 1;
         }
       }

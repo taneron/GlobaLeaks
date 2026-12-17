@@ -69,9 +69,6 @@ user_pgp_alert_keywords = [
 
 admin_anomaly_keywords = [
     '{AnomalyDetailDisk}',
-    '{AnomalyDetailActivities}',
-    '{ActivityAlarmLevel}',
-    '{ActivityDump}',
     '{FreeMemory}',
     '{TotalMemory}'
 ]
@@ -136,7 +133,7 @@ def indent_text(text, n=1):
     return '\n'.join([('  ' * n if not line.isspace() else '') + line for line in text.splitlines()])
 
 
-class Keyword(object):
+class Keyword:
     keyword_list = []
     data_keys = []
 
@@ -238,7 +235,6 @@ class TipKeyword(UserNodeKeyword):
             elif field_type == 'daterange':
                 daterange = entry.get('value')
                 if daterange is not None:
-                    daterange = "antani:antani"
                     daterange = daterange.split(':')
                     output += indent(indent_n) + datetime_to_day_str(datetime.fromtimestamp(int(daterange[0])/1000)) + '\n'
                     output += indent(indent_n) + datetime_to_day_str(datetime.fromtimestamp(int(daterange[1])/1000)) + '\n'
@@ -249,7 +245,14 @@ class TipKeyword(UserNodeKeyword):
                 output = self.dump_fields(output, field['children'], entry, indent_n)
             else:
                 output += indent_text(entry.get('value', ''), indent_n) + '\n'
-        except:
+        except (KeyError, TypeError, AttributeError, ValueError, OverflowError, OSError):
+            # KeyError/TypeError/AttributeError: malformed field or answer dict.
+            # ValueError/OverflowError/OSError: the 'daterange' branch can fail in
+            # int()/datetime.fromtimestamp() on a malformed or out-of-range value
+            # (e.g. an oversized timestamp). Submission validation already rejects
+            # such values; this stays a defense-in-depth guard so a value that
+            # nonetheless reaches the export (e.g. legacy data) degrades gracefully
+            # instead of crashing the report export.
             pass
 
         return output + '\n'
@@ -365,7 +368,7 @@ class ExportMessageKeyword(TipKeyword):
     data_keys = TipKeyword.data_keys + ['comment']
 
     def Author(self):
-        return 'Recipient' if self.data['comment']['author_id'] else 'Whistleblower'
+        return 'Recipient' if self.data['comment']['author_id'] else 'Reporting person'
 
     def Content(self):
         return self.data['comment']['content']
@@ -420,33 +423,13 @@ class AnomalyKeyword(UserNodeKeyword):
 
     def AnomalyDetailDisk(self):
         # This happens all the time anomalies are present but disk is ok
-        if self.data['alert']['alarm_levels']['disk_space'] == 0:
+        if self.data['alert']['alarm_level_disk'] == 0:
             return ''
 
-        if self.data['alert']['alarm_levels']['disk_space'] == 1:
+        if self.data['alert']['alarm_level_disk'] == 1:
             return self.data['notification']['admin_anomaly_disk_low']
         else:
             return self.data['notification']['admin_anomaly_disk_high']
-
-    def AnomalyDetailActivities(self):
-        # This happens all the time there is not anomalous traffic
-        if self.data['alert']['alarm_levels']['activity'] == 0:
-            return ''
-
-        return self.data['notification']['admin_anomaly_activities']
-
-    def ActivityAlarmLevel(self):
-        return '%s' % self.data['alert']['alarm_levels']['activity']
-
-    def ActivityDump(self):
-        retstr = ''
-
-        for event, count in self.data['alert']['event_matrix'].items():
-            if not count:
-                continue
-            retstr = '%s%s%d\n%s' % (event, (25 - len(event)) * ' ', count, retstr)
-
-        return retstr
 
     def FreeMemory(self):
         return '%s' % bytes_to_pretty_str(self.data['alert']['measured_freespace'])
@@ -480,7 +463,7 @@ class SoftwareUpdateKeyword(UserNodeKeyword):
         return 'https://github.com/globaleaks/globaleaks-whistleblowing-software/blob/stable/CHANGELOG'
 
     def UpdateGuideUrl(self):
-        return 'https://docs.globaleaks.org/en/stable/user/admin/UpgradeGuide.html'
+        return 'https://docs.globaleaks.org/en/stable/setup/update.html'
 
 
 class UserCredentials(Keyword):
@@ -642,7 +625,7 @@ supported_template_types = {
 }
 
 
-class Templating(object):
+class Templating:
     def format_template(self, raw_template, data):
         keyword_converter = supported_template_types[data['type']](data)
 
@@ -654,9 +637,8 @@ class Templating(object):
                 variable_content = re.sub("}", ")", variable_content)
                 raw_template = raw_template.replace(kw, variable_content)
 
-        raw_template = raw_template.rstrip()
+        return raw_template.rstrip()
 
-        return raw_template
 
     def get_mail_subject_and_body(self, data):
         subject_template = ''
@@ -680,7 +662,9 @@ class Templating(object):
         if 'user' in data and data['user']['pgp_key_public']:
             try:
                 body = PGPContext(data['user']['pgp_key_public']).encrypt_message(body)
-            except:
+            except Exception:
+                # Security: if PGP encryption fails for ANY reason, drop the body.
+                # Falling back to plaintext would defeat the recipient's PGP key.
                 body = ""
 
         return subject, body

@@ -1,14 +1,19 @@
-from twisted.internet.address import IPv4Address
 from twisted.internet.defer import inlineCallbacks
 
+from globaleaks import models
 from globaleaks.handlers import auth
 from globaleaks.handlers.user import UserInstance
 from globaleaks.handlers.whistleblower.wbtip import WBTipInstance
+from globaleaks.orm import transact
 from globaleaks.rest import errors
 from globaleaks.sessions import Sessions
-from globaleaks.settings import Settings
 from globaleaks.state import State
 from globaleaks.tests import helpers
+
+
+@transact
+def count_audit_entries(session, type):
+    return session.query(models.AuditLog).filter(models.AuditLog.type == type).count()
 
 
 class TestAuthTypeHandler(helpers.TestHandlerWithPopulatedDB):
@@ -128,7 +133,7 @@ class TestAuthentication(helpers.TestHandlerWithPopulatedDB):
             'authcode': ''
         })
         State.tenants[1].cache['https_admin'] = False
-        yield self.assertFailure(handler.post(), errors.TorNetworkRequired)
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
 
     @inlineCallbacks
     def test_invalid_login_wrong_password(self):
@@ -142,19 +147,32 @@ class TestAuthentication(helpers.TestHandlerWithPopulatedDB):
         yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
 
     @inlineCallbacks
-    def test_failed_login_counter(self):
-        failed_login = 5
-        for _ in range(0, failed_login):
-            handler = self.request({
-                'tid': 1,
-                'username': 'admin',
-                'password': 'INVALIDPASSWORD',
-                'authcode': '',
-            })
+    def test_invalid_login_is_recorded_in_the_audit_log(self):
+        # db_login_failure logs and then raises; the raise reaches the @transact
+        # wrapper, so the entry must survive the resulting rollback.
+        handler = self.request({
+            'tid': 1,
+            'username': 'admin',
+            'password': 'INVALIDPASSWORD',
+            'authcode': '',
+        })
 
-            yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
 
-        self.assertEqual(Settings.failed_login_attempts[1], failed_login)
+        self.assertEqual((yield count_audit_entries('login_failure')), 1)
+
+    @inlineCallbacks
+    def test_invalid_login_of_unexistent_user_is_recorded_in_the_audit_log(self):
+        handler = self.request({
+            'tid': 1,
+            'username': 'unexistent',
+            'password': 'INVALIDPASSWORD',
+            'authcode': '',
+        })
+
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
+
+        self.assertEqual((yield count_audit_entries('login_failure')), 1)
 
     @inlineCallbacks
     def test_single_session_per_user(self):
@@ -229,7 +247,7 @@ class TestAuthentication(helpers.TestHandlerWithPopulatedDB):
             'password': helpers.VALID_KEY,
             'authcode': ''
         }, client_addr=b'192.168.1.1')
-        yield self.assertFailure(handler.post(), errors.AccessLocationInvalid)
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
 
     @inlineCallbacks
     def test_login_success_on_ip_filtering(self):
@@ -295,7 +313,7 @@ class TestReceiptAuth(helpers.TestHandlerWithPopulatedDB):
         yield self.perform_full_submission_actions()
         handler = self.request({'receipt': self.dummySubmission['receipt']})
         State.tenants[1].cache['https_whistleblower'] = False
-        yield self.assertFailure(handler.post(), errors.TorNetworkRequired)
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
 
     @inlineCallbacks
     def test_single_session_per_whistleblower(self):
@@ -340,6 +358,27 @@ class TestReceiptAuth(helpers.TestHandlerWithPopulatedDB):
         yield wbtip_handler.get()
 
 
+    @inlineCallbacks
+    def test_empty_receipt_login_replaces_presented_session(self):
+        """
+        Asserts that a whistleblower session used to request a new
+        submission session is consumed instead of accumulating
+        """
+        handler = self.request({'receipt': ''})
+        handler.request.client_using_tor = True
+        response = yield handler.post()
+        first_id = response['id']
+
+        handler = self.request({'receipt': ''}, headers={'x-session': first_id})
+        handler.request.client_using_tor = True
+        response = yield handler.post()
+        second_id = response['id']
+
+        self.assertNotEqual(first_id, second_id)
+        self.assertTrue(Sessions.get(first_id) is None)
+        self.assertTrue(Sessions.get(second_id) is not None)
+
+
 class TestSessionHandler(helpers.TestHandlerWithPopulatedDB):
     @inlineCallbacks
     def test_successful_admin_session_setup_renewal_and_logout(self):
@@ -380,6 +419,8 @@ class TestSessionHandler(helpers.TestHandlerWithPopulatedDB):
         handler = self.request({}, headers={'x-session': session_id})
         yield handler.delete()
 
+        yield handler.delete()
+
     @inlineCallbacks
     def test_successful_whistleblower_logout(self):
         self._handler = auth.ReceiptAuthHandler
@@ -413,6 +454,7 @@ class TestTokenAuth(helpers.TestHandlerWithPopulatedDB):
     def setUp(self):
         yield helpers.TestHandlerWithPopulatedDB.setUp(self)
         session = Sessions.new(1, self.dummyReceiver_1['id'], 1, 'receiver')
+        session.properties['authtoken'] = True
         self.authtoken = session.id
 
     @inlineCallbacks
@@ -423,3 +465,54 @@ class TestTokenAuth(helpers.TestHandlerWithPopulatedDB):
 
         response = yield handler.post()
         self.assertTrue('id' in response)
+
+        # The redirect login is single-use: the adopted session becomes a primary
+        # session that can no longer be adopted through tokenauth.
+        adopted = Sessions.get(response['id'])
+        self.assertFalse(adopted.properties.get('authtoken'))
+
+    @inlineCallbacks
+    def test_rejects_non_authtoken_session(self):
+        # A primary session id (not issued for the redirect login flow) must not
+        # be adoptable through tokenauth: this prevents a captured session id from
+        # being bound to a client-supplied key without proof of possession.
+        session = Sessions.new(1, self.dummyReceiver_1['id'], 1, 'receiver')
+
+        handler = self.request({'authtoken': session.id})
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)
+
+        # The presented session must remain intact: not rotated, its DPoP binding
+        # unchanged.
+        self.assertIsNotNone(Sessions.get(session.id))
+
+    @inlineCallbacks
+    def test_session_use_enforces_tenant_connection_policy(self):
+        # Every authenticated request must honour the session-owning tenant's
+        # connection policy, not only the login/redemption step.
+        session = Sessions.new(1, self.dummyReceiver_1['id'], 1, 'receiver')
+
+        State.tenants[1].cache['https_receiver'] = True
+        user_handler = self.request({}, headers={'x-session': session.id},
+                                        handler_cls=UserInstance)
+        yield user_handler.get()
+
+        State.tenants[1].cache['https_receiver'] = False
+        user_handler = self.request({}, headers={'x-session': session.id},
+                                        handler_cls=UserInstance)
+        yield self.assertRaises(errors.InvalidAuthentication, user_handler.get)
+
+    @inlineCallbacks
+    def test_redemption_enforces_session_tenant_connection_policy(self):
+        # A session bound to tenant 2 must be validated against tenant 2's
+        # connection policy even when redeemed through a more permissive tenant.
+        session = Sessions.new(2, self.dummyReceiver_1['id'], 2, 'receiver')
+        session.properties['authtoken'] = True
+
+        State.tenants[1].cache['https_receiver'] = True
+        State.tenants[2].cache['https_receiver'] = False
+
+        handler = self.request({
+            'authtoken': session.id,
+        })
+
+        yield self.assertFailure(handler.post(), errors.InvalidAuthentication)

@@ -5,13 +5,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GlobaLeaks\n"
-"PO-Revision-Date: 2013-05-29 17:59+0000\n"
-"Last-Translator: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>, 2021-2022\n"
-"Language-Team: Pashto (http://app.transifex.com/otf/globaleaks/language/ps/)\n"
+"PO-Revision-Date: 2026-06-22 06:07+0000\n"
+"Last-Translator: Giovanni Pellerano "
+"<evilaliv3@users.noreply.localizationlab.weblate.cloud>\n"
+"Language-Team: Pashto <https://localizationlab.weblate.cloud/projects/"
+"globaleaks/stable/ps/>\n"
+"Language: ps\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ps\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 "mime-version: 1.0\n"
 
 msgid "0 = auto"
@@ -36,14 +39,12 @@ msgid "Access requested"
 msgstr "لاسرسی غوښتل شوی"
 
 msgid ""
-"Access to the whistleblower's identity has been requested to the custodian."
+"Access to the reporting person's identity has been requested to the "
+"custodian."
 msgstr "د افشاګر پیژندګلوي ته لاسرسی لرل ساتونکي ته لیږل شوی."
 
 msgid "Account recovery key"
 msgstr "د اکاونټ د تر لاسه کولو رمز"
-
-msgid "Act on behalf of a whistleblower"
-msgstr ""
 
 msgid "Activities"
 msgstr "فعالیتونه"
@@ -90,16 +91,16 @@ msgstr ""
 msgid "Allow the recipient to delete reports"
 msgstr "تر لاسه کوونکي ته اجازه ورکړئ تر څو رپوټونه پاک کړي"
 
-msgid "Allow the whistleblower to add attachments"
+msgid "Allow the reporting person to add attachments"
 msgstr "افشاګر ته اجازه ورکړئ چې له دې رپوټ سره ضمیمې اضافه کړي"
 
-msgid "Allow the whistleblower to write comments"
+msgid "Allow the reporting person to write comments"
 msgstr "افشاګر ته اجازه ورکړئ تر څو تبصرې ولیکي"
 
 msgid "Allow users to sign up"
 msgstr "د نوم لیکنې لپاره کارنونو ته اجازه ورکول"
 
-msgid "Allow whistleblowers to select their recipients"
+msgid "Allow reporting persons to select their recipients"
 msgstr "افشاګرانو ته اجازه ورکړئ تر څو خپل تر لاسه کوونکي وټاکي"
 
 msgid "Allowed IP addresses"
@@ -159,7 +160,7 @@ msgstr "اجازه ورکول"
 msgid "Authorize"
 msgstr "جواز ورکول"
 
-msgid "Authorize access to the whistleblower's identity"
+msgid "Authorize access to the reporting person's identity"
 msgstr "د افشاګر پیژندګلوي ته د لاسرسي لرلو جواز ورکول"
 
 msgid "Authorized"
@@ -322,7 +323,7 @@ msgstr "رد شوی"
 msgid "Deny"
 msgstr "ردول"
 
-msgid "Deny access to the whistleblower's identity"
+msgid "Deny access to the reporting person's identity"
 msgstr "د افشاګر پیژندګلوي ته لاسرسی لرل ردول"
 
 msgid "Description"
@@ -445,6 +446,9 @@ msgstr "فعال"
 msgid "Enter a name for the copy"
 msgstr "د کاپي لپاره یو نوم دننه کړئ"
 
+msgid "Enter a report"
+msgstr ""
+
 msgid "Enter the two factor authentication code"
 msgstr "د دوه عامله تصدیق کوډ دننه کړئ"
 
@@ -511,7 +515,7 @@ msgstr ""
 msgid "Footer"
 msgstr "فوټر"
 
-msgid "For security reasons the code needs to be changed."
+msgid "For security reasons, the code needs to be changed."
 msgstr ""
 
 msgid ""
@@ -566,7 +570,7 @@ msgstr "د لاسرسي ورکول"
 msgid "Group of questions"
 msgstr "د پوښتنو ګروپ"
 
-msgid "Have you already filed a report? Enter your receipt."
+msgid "Have you already submitted a report? Enter your access code."
 msgstr "ایا تاسې له پخوا څخه یو رپوټ ډک کړی دی؟ خپل رسید دننه کړئ."
 
 msgid "Hidden"
@@ -581,6 +585,7 @@ msgstr "لوړ"
 msgid "Hint"
 msgstr "اشاره"
 
+#, fuzzy
 msgid "Home"
 msgstr "کور"
 
@@ -692,6 +697,9 @@ msgstr "اجازه ورکړئ چې دغه پلټفارم له Tor پرته د ل
 
 msgid "License"
 msgstr "جواز"
+
+msgid "Listen"
+msgstr ""
 
 msgid "Log accesses of internal users"
 msgstr "د داخلي کارنونو د دننه کېدو لاسرسی"
@@ -844,6 +852,9 @@ msgid ""
 "they won't be receiving reports."
 msgstr "یوه یا ګڼو تر لاسه کوونو تر اوسه پورې د لومړی ځل لپاره نه دي دننه شوي. دا په دې معنی ده چې هغوی به رپوټونه نه وي تر لاسه کړي."
 
+msgid "Open"
+msgstr ""
+
 msgid "Opened"
 msgstr "پرانیستل شوی"
 
@@ -940,7 +951,7 @@ msgstr "د پوښتې ګروپ"
 msgid "Question templates"
 msgstr "د پوښتنې ټیمپلیټونه"
 
-msgid "Question to solicit possible whistleblowers"
+msgid "Question to solicit possible reporting persons"
 msgstr "د احتمالي افشاګرانو د غوښتنې لپاره پوښتنه"
 
 msgid "Questionnaire"
@@ -954,6 +965,9 @@ msgstr "پوښتنلیکونه"
 
 msgid "Questions"
 msgstr "پوښتنې"
+
+msgid "Read receipt"
+msgstr ""
 
 msgid "Receivers"
 msgstr ""
@@ -991,7 +1005,7 @@ msgstr "منظم بیان"
 msgid "Regular expression validator"
 msgstr "د منظم بیان تایید کوونکی"
 
-msgid "Remember your receipt for this report."
+msgid "Remember your access code for this report."
 msgstr "د همدې رپوټ لپاره خپل رسید په یاد وساتئ،"
 
 msgid "Reminder date"
@@ -1021,7 +1035,7 @@ msgstr "د وضعیتونو رپوټ کول"
 msgid "Reports"
 msgstr "رپوټونه"
 
-msgid "Request access to the whistleblower's identity"
+msgid "Request access to the reporting person's identity"
 msgstr "د افشاګر پیژندګلوي ته لاسرسی لرل وغواړئ"
 
 msgid "Request date"
@@ -1066,7 +1080,7 @@ msgstr "سرچینه و نه موندل شوه"
 msgid "Restrict access to specific IP addresses"
 msgstr "مشخص د IP پتو ته لاسرسی محدود کړئ"
 
-msgid "Returning whistleblowers"
+msgid "Returning reporting persons"
 msgstr ""
 
 msgid "Revoke access"
@@ -1240,7 +1254,13 @@ msgstr "تسلیمي غیرفعالې دي"
 msgid "Submit"
 msgstr "تسلیمول"
 
+msgid "Submit a report"
+msgstr "د رپوټ ورکول"
+
 msgid "Subscribed"
+msgstr ""
+
+msgid "Subscribed later"
 msgstr ""
 
 msgid "Subscription date"
@@ -1314,10 +1334,13 @@ msgid ""
 "deselected:"
 msgstr "لاندني تر لاسه کوونکي به ستاسې رپوت تر لاسه کړي او هغوی بیرته نشئ لري کولای:"
 
+#, fuzzy
 msgid ""
 "The following step-by-step procedure will guide you through creating your "
 "whistleblowing platform."
-msgstr "لاندنی ګام په ګام پروسیجر به تاسې د خپلې افشاګري د پلټفارم د جوړولو په برخه کې راهنمايي کړي."
+msgstr ""
+"لاندنی ګام په ګام پروسیجر به تاسې د خپلې افشاګري د پلټفارم د جوړولو په برخه "
+"کې راهنمايي کړي."
 
 msgid "The link will expire in 7 days."
 msgstr ""
@@ -1350,7 +1373,7 @@ msgstr "وړاندې شوی د تر لاسه کولو رمز ناسم دی."
 msgid "The provided reset token is invalid or expired."
 msgstr "وړاندې شوی د نوي کولو ټوکین ناسم یا هم انقضاء شوی دی."
 
-msgid "The receipt is either invalid or the report has expired."
+msgid "The access code is either invalid or the report has expired."
 msgstr "یا رسید ناسم دی یا رپوټ انقضاء شوی."
 
 msgid "The specified input is not valid."
@@ -1374,10 +1397,10 @@ msgstr "کارن به اړ کړل شي تر څو خپل پټ نوم په رات�
 msgid "The validation link is either incorrect or has expired."
 msgstr "د تایید لینک یا ناسم دی یا انقضاء شوی."
 
-msgid "The whistleblower has already read the last update"
+msgid "The reporting person has already read the last update"
 msgstr "افشاګر له پخوا څخه وروستی اپډیټ لوستی"
 
-msgid "The whistleblower has not read the last update yet"
+msgid "The reporting person has not read the last update yet"
 msgstr "افشاګر تر اوسه وروستی اپډیټ نه دی لوستی"
 
 msgid "Then, copy and paste the following address into the Tor Browser:"
@@ -1464,8 +1487,8 @@ msgid "Use as default"
 msgstr "په عادي حالت کې کارول"
 
 msgid ""
-"Use the 16 digit receipt to log in. It will allow you to view any messages "
-"we sent you, and also to add extra info."
+"Use the 16 digit access code to log in. It will allow you to view any "
+"messages we sent you, and also to add extra info."
 msgstr "حساب ته د ننوتو لپاره له 16 رقمي رسید څخه کار واخلئ. دا به تاسې ته اجازه درکړي تر څو هر هغه پیغام ووینئ کوم چې موږ تاسې ته لیږلي دي، او همداشان و به کولای شئ چې اضافي معلومات پکې اضافه کړئ."
 
 msgid "Use the first site for administrative purposes only"
@@ -1516,12 +1539,18 @@ msgstr "فایل (ونو) ته منتظر یاست تر څو اپلوډینګ ب
 msgid "Warning"
 msgstr "خبرداری"
 
+#, fuzzy
 msgid ""
 "We advise selecting this option if you would like to protect data from being"
 " lost in the situation where recipients lose their passwords. On the other "
 "hand, we would not advise using this feature if you want to setup a system "
 "where only recipients are able to access submissions."
-msgstr "زموږ مشوره دا ده تر څو دغه غوراوی وټاکئ په دې خاطر که چیرته غواړئ چې خپل اطلاعات مو د تر لاسه کوونکي کس له خوا د خپل پټ نوم د ورک کېدو په صورت کې خوندي وساتل شي. په بله وینا، موږ دا مشوره نه درکوو چې تاسې دا فیچر وکاروئ که چیرته غواړئ چې داسې سیستم نصب کړئ چیرته چې یوازې تر لاسه کوونکی کسان د دې جوګه واوسي چې سبمیشنونو ته لاسرسی ولري."
+msgstr ""
+"زموږ مشوره دا ده تر څو دغه غوراوی وټاکئ په دې خاطر که چیرته غواړئ چې خپل "
+"اطلاعات مو د تر لاسه کوونکي کس له خوا د خپل پټ نوم د ورک کېدو په صورت کې خوندي "
+"وساتل شي. په بله وینا، موږ دا مشوره نه درکوو چې تاسې دا فیچر وکاروئ که چیرته "
+"غواړئ چې داسې سیستم نصب کړئ چیرته چې یوازې تر لاسه کوونکی کسان د دې جوګه "
+"واوسي چې سبمیشنونو ته لاسرسی ولري."
 
 msgid ""
 "We recommend that you access the “Preferences” section in order to retrieve "
@@ -1539,10 +1568,10 @@ msgstr "ضعیف"
 msgid "Welcome!"
 msgstr "ښه راغلاست!"
 
-msgid "Whistleblower"
+msgid "Reporting person"
 msgstr "افشاګر"
 
-msgid "Whistleblower's last access"
+msgid "Reporting person's last access"
 msgstr "د افشاګر وروستی لاسرسی"
 
 msgid "Whistleblowing Policy"
@@ -1562,7 +1591,7 @@ msgid ""
 "only anonymous submissions"
 msgstr "تاسې له سرور سره پرته له کومې ناپیژندتیا وصل شوي یاست او دغه سرور یوازې ناپیژانده تسلیمي مني"
 
-msgid "You are operating on behalf of a whistleblower."
+msgid "You are entering a report received through other channels."
 msgstr ""
 
 msgid ""
@@ -1588,6 +1617,7 @@ msgstr "ستاسې نوې برېښنالیک پته تایید شوې ده."
 msgid "Your report was successful."
 msgstr "ستاسې رپوټ بریالی و."
 
+#, fuzzy
 msgid "Your whistleblowing platform is almost ready!"
 msgstr "ستاسې د افشاګري پلټفارم چمتو دی!"
 
@@ -1611,9 +1641,6 @@ msgstr "مهرباني وکړئ یوازې شمېرې دننه کړئ."
 
 msgid "seconds"
 msgstr "ثانیې"
-
-msgid "File a report"
-msgstr "د رپوټ ورکول"
 
 msgid "Select a reporting channel:"
 msgstr ""
@@ -1730,6 +1757,7 @@ msgstr "په خورا درنښت،"
 msgid "Account activation"
 msgstr "د اکاونټ فعالول"
 
+#, fuzzy
 msgid "Your whistleblowing platform is now accessible at:"
 msgstr "ستاسې د افشاګری پلټفارم اوس دلته د لاسرسي وړ دی:"
 
@@ -1744,22 +1772,6 @@ msgstr "دغه پلټفارم به په اتومات ډول په دې نېټه �
 
 msgid "Access instructions"
 msgstr "د لاسرسي لارښوونې"
-
-msgid ""
-"The number of activities recently detected appears to be higher than usual."
-msgstr "د هغو فعالیتونو شمېر چې په دې وروستیو کې تر سترګو شوی داسې ښکاري چې تر معمول کچې ډېر لوړ دی."
-
-msgid ""
-"This could be a sign of an attack (for example, someone flooding your server"
-" with bogus information) or just a usage spike due to an increased "
-"visibility of your project."
-msgstr "دا کېدای شي د یوه برید نښه وي (د بېلګې په توګه، یو کس چې ستاسې سرور یې په جعلی اطلاعاتو سره غرق کړی وي) یا هم ستاسې د پروژې د زیات لید له کبله د زیاتې کارونې له کبله وي. "
-
-msgid "Examine the issue to determine whether it is legitimate or not."
-msgstr "دا موضوع وازمویئ تر څو په ډاګه شي چې ایا قانوني ده که نه."
-
-msgid "The activities with unusual stats are:"
-msgstr "له غیرمعمول وضعیت سره مل فعالیتونه عبارت دې له:"
 
 msgid "Available disk space: {FreeMemory}/{TotalMemory}"
 msgstr ""
@@ -1780,14 +1792,6 @@ msgid ""
 msgstr "د GlobaLeaks ټکنالوژۍ کې د سرور د وضعیت د کتلو برخه هم شامله ده چې که کله کوم شي ستاسې پاملرنې ته اړتیا درلوده نو تاسې به خبر کړي."
 
 msgid ""
-"For more information, log in to the Administration interface and look at the"
-" \"System Stats\" and \"Anomalies\" sections."
-msgstr "د لا زیاتو معلوماتو لپاره، اداري رابط ته دننه شئ او د \"سیستم وضعیت\" او \"ګډې وډې\" برخې وګورئ."
-
-msgid "Anomaly detected in {NodeName}"
-msgstr "په {NodeName} کې ګډوډ شی تشخیص شو "
-
-msgid ""
 "This is an email to inform you that the PGP key of the following users is "
 "going to expire or has already expired:"
 msgstr "دا برېښنالیک تاسې خبروي چې د لاندنیو کارنونو لپاره د PGP رمز انقضاء کېږي یا هم انقضاء شوی دی."
@@ -1800,6 +1804,7 @@ msgstr "د یوه معتبر PGP رمز پرته، سیستم نشي کولای 
 msgid "PGP key expiration alert"
 msgstr "د PGP د رمز د انقضاء خبرتیا"
 
+#, fuzzy
 msgid "A new whistleblowing site has been registered."
 msgstr "د افشاګري نوی سایټ ثبت شو."
 
@@ -1815,6 +1820,7 @@ msgstr "نوم: {Name}"
 msgid "Email: {Email}"
 msgstr "برېښنالیک: {Email}"
 
+#, fuzzy
 msgid "New whistleblowing site registered"
 msgstr "د افشاګري نوی سایټ ثبت شوی دی"
 
@@ -1852,6 +1858,7 @@ msgstr "له خوا: {Author}"
 msgid "Date: {EventTime}"
 msgstr "نېټه: {EventTime}"
 
+#, fuzzy
 msgid "From: Whistleblower"
 msgstr "له خوا: افشاګر"
 
@@ -1893,42 +1900,48 @@ msgstr "دغه سیستم به خپلو هڅو ته دوام ورکړي."
 msgid "Failed HTTPS certificate renewal"
 msgstr "د ناکامه شوي HTTPS د تصدیق لیک بیا نوی کول"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has authorized you to access"
 " to the whistleblowing identity for the report {TipNum}."
-msgstr "دا برېښنالیک تاسې خبروي چې یوه ساتونکي تاسې ته اجازه درکړي ده تر څو د همدې رپوت لپاره د افشاګر پیژندګلوي ته لاسرسی ولری {TipNum}."
+msgstr ""
+"دا برېښنالیک تاسې خبروي چې یوه ساتونکي تاسې ته اجازه درکړي ده تر څو د همدې "
+"رپوت لپاره د افشاګر پیژندګلوي ته لاسرسی ولری {TipNum}."
 
 msgid "The report can be accessed at:"
 msgstr "دغه رپوټ ته کېدای شي لاندې لاسرسی ولری:"
 
-msgid "Access to whistleblower's identity authorized"
+msgid "Access to reporting person's identity authorized"
 msgstr "د افشاګر پیژندګلوي ته لاسرسی مجاز شوی"
 
+#, fuzzy
 msgid ""
 "This is an email to notify you that a custodian has denied you access to the"
 " whistleblowing identity for the report {TipNum}."
-msgstr "دا برېښنالیک تاسې خبروي چې یوه ساتونکي د رپوت لپاره د افشاګر پیژندګلوي ته ستاسې لاسرسی رد کړی دی {TipNum}."
+msgstr ""
+"دا برېښنالیک تاسې خبروي چې یوه ساتونکي د رپوت لپاره د افشاګر پیژندګلوي ته "
+"ستاسې لاسرسی رد کړی دی {TipNum}."
 
-msgid "Access to whistleblower's identity denied"
+msgid "Access to reporting person's identity denied"
 msgstr "د افشاګر پیژندګلوي ته لاسرسی رد شو"
 
 msgid ""
 "This is an email to notify you that a recipient has requested access to the "
-"whistleblower's identity for the report {TipNum}"
+"reporting person's identity for the report {TipNum}"
 msgstr "دا برېښنالیک تاسې خبروي چې یوه تر لاسه کوونکي کس د رپوټ په خاطر د افشاګر پیژندګلوي ته د لاسرسي لرلو غوښتنه کړې ده {TipNum}"
 
 msgid "The request can be accessed at:"
 msgstr "دغې غوښتنې ته لاندې لاسرسی کېدای شي:"
 
-msgid "New request of access to a whistleblower's identity"
+msgid "New request of access to a reporting person's identity"
 msgstr "د افشاګر پیژندګلوي ته د لاسرسي لرلو لپاره نوي غوښتنه"
 
 msgid ""
-"This is an email to notify you that the whistleblower for the report "
+"This is an email to notify you that the reporting person for the report "
 "{TipNum} has provided their identity."
 msgstr "دا برېښنالیک تاسې خبروي چې د رپوټ {TipNum} افشاګر خپله پیژندګلوي درته وړاندې کړي ده."
 
-msgid "The whistleblower has provided their identity"
+msgid "The reporting person has provided their identity"
 msgstr "افشارګر خپله پیژندګلوي وړاندې کړي ده"
 
 msgid ""
@@ -2032,3 +2045,6 @@ msgstr "دنده: {Role}"
 
 msgid "Password: {Password}"
 msgstr "پټ نوم: {Password}"
+
+msgid "Reset password"
+msgstr "د پټ نوم ورکول"

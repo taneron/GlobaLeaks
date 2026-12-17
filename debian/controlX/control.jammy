@@ -3,20 +3,21 @@ Maintainer: Giovanni Pellerano <giovanni.pellerano@globaleaks.org>
 Section: web
 Priority: optional
 Build-Depends:
-  debhelper(>=10),
+  debhelper-compat (= 13),
   devscripts,
   dh-apparmor,
   dh-python,
   pybuild-plugin-pyproject,
   python3-all,
-  python3-setuptools,
-  python3-sphinx
-Homepage: https://www.globaleaks.org/
+  python3-setuptools
+Homepage: https://globaleaks.org/
 Vcs-Git: https://github.com/globaleaks/globaleaks-whistleblowing-software.git
-Standards-Version: 4.6.1
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
 
 Package: globaleaks
 Architecture: all
+Pre-Depends: ${misc:Pre-Depends}, init-system-helpers (>= 1.54~)
 Depends:
   ${misc:Depends},
   ${python3:Depends},
@@ -24,17 +25,14 @@ Depends:
   apparmor,
   apparmor-utils,
   iptables,
-  lsb-base,
   python3-acme,
   python3-brotli,
   python3-cryptography,
-  python3-h2,
+  python3-gnupg,
   python3-nacl,
   python3-openssl,
-  python3-gnupg,
-  python3-priority,
+  python3-packaging,
   python3-pyotp,
-  python3-six,
   python3-sqlalchemy,
   python3-twisted,
   python3-txtorcon,

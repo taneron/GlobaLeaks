@@ -1,21 +1,10 @@
-<div id="AttachedWBFile" class="card card-default">
-  <div class="card-header clearfix" (click)="toggleCollapse(); utilsService.stopPropagation($event);">
-    <span>{{'Files attached by recipients'|translate}}</span>
-    <span class="float-end">
-      @if (!collapsed) {
-        <i class="fa-solid fa-chevron-up" ngbTooltip="{{'Collapse' | translate}}"></i>
-      }
-      @if (collapsed) {
-        <i class="fa-solid fa-chevron-down" ngbTooltip="{{'Expand' | translate}}"></i>
-      }
-    </span>
-  </div>
+<div srcCollapsiblePanel id="AttachedWBFile" class="card" [collapsed]="collapsed" [label]="'Files attached by recipients' | translate" (toggle)="toggleCollapse()">
   @if (!collapsed) {
     <div class="card-body">
       @for (wbfile of wbTipService.tip.rfiles | orderBy: 'creation_date'; track wbfile) {
         <div>
-          <div id="rfile-{{index}}">
-            <src-wbfiles [ctx]="ctx" (dataToParent)="listenToWbfiles($event)" [receivers_by_id]="receivers_by_id" [wbFile]="wbfile"></src-wbfiles>
+          <div id="rfile-{{index()}}">
+            <src-wbfiles [ctx]="ctx()" (updated)="listenToWbfiles($event)" [receivers_by_id]="receivers_by_id()" [wbFile]="wbfile"></src-wbfiles>
           </div>
         </div>
       }
