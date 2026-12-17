@@ -1,7 +1,6 @@
 /* to upload on site for additional css */
 /* Hinweisgeber */
 #PrivacyBadge,
-#WhistleblowerLoginBox,
 #LogoutLinkBox {
   display: none !important;
   visibility: hidden !important;
